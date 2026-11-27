@@ -529,7 +529,7 @@ class TestGameEnvironment(unittest.TestCase):
         ct.vy = -4.0
         state = env._get_raw_state()
         self.assertFalse(state.monster_is_grounded)
-        self.assertEqual(state.monster_type, 2)
+        self.assertEqual(state.monster_type, "cuong_thi")
         self.assertAlmostEqual(state.monster_vy, -4.0)
         self.assertAlmostEqual(state.monster_dist_to_pit, 300.0 - 210.0)
 
@@ -540,7 +540,7 @@ class TestGameEnvironment(unittest.TestCase):
         qnt._current_speed = qnt.max_speed
         state = env._get_raw_state()
         self.assertFalse(state.monster_is_grounded)
-        self.assertEqual(state.monster_type, 1)
+        self.assertEqual(state.monster_type, "quy_nhap_trang")
         self.assertAlmostEqual(state.monster_speed_ratio, 1.0)
 
         # 4. WispGhost casting phase & WillOWisp dy/vx

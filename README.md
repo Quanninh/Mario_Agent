@@ -81,12 +81,24 @@ python play_human.py
 | `Esc` | Quit Application |
 
 ### Automated Headless Tests
-Run the 20 automated unit tests verifying deterministic resets, ghost/pit collision physics, item pickups, double jump & ledge recovery, momentum crouch/slide mechanics, grave pit flame hazards, rotating laser collisions, floating platform landings, Grave Monster ambushes and pit vaulting, and headless safety:
+Run the 25 automated unit tests verifying deterministic resets, ghost/pit collision physics, item pickups, double jump & ledge recovery, momentum crouch/slide mechanics, grave pit flame hazards, rotating laser collisions, floating platform landings, Grave Monster ambushes and pit vaulting, DQN `RawState` kinematics, and headless safety:
 ```bash
 python3 -m unittest discover tests
 # or
-pytest tests/
+python3 -m pytest tests/test_env.py -q
 ```
+
+### Running the A\* Trajectory Planner (Different Levels)
+Solve any level headlessly with Forward Weighted A\* and replay the winning trajectory in Pygame:
+```bash
+# Solve and replay Level 5 (default seed=42)
+python3 scripts/play_astar.py --level 5 --seed 42
+
+# Solve Level 7 or Level 8 with a larger expansion budget
+python3 scripts/play_astar.py --level 7 --seed 42 --max-expansions 20000
+python3 scripts/play_astar.py --level 8 --seed 42 --max-expansions 50000 --weight 1.5
+```
+Options: `--level <id>`, `--seed <int>`, `--weight <float>` (Weighted A\* factor), `--max-expansions <int>`, `--fps <int>`.
 
 ---
 

@@ -333,3 +333,15 @@ Lightweight keyboard runner (`A`/`Left`, `D`/`Right`, `Space`/`W`/`Up`, `S`/`Dow
   - `_draw_rich_ground()` slices visible ground dynamically by intersecting camera bounds $[camera\_x, camera\_x + canvas\_width]$ with visible pits, operating in $O(k)$ time complexity independent of map length.
 - **Verification**:
   - Full test suite passes 24/24 tests (`pytest tests/`). Verified visual rendering consistency across Levels 1, 2, 3, 7, and 8.
+
+### 5.12 DQN-Ready `RawState` Fixes & Weighted A\* Planner (Phase 7 — Complete)
+- **`RawState` Bug Fixes & Continuous/Cyclic Kinematics (`core/base_env.py`, `env/game_env.py`)**:
+  - **Fixed `monster_is_grounded`**: Now reads `not nearest_monster._is_jumping` for `QuyNhapTrang` and `nearest_monster._is_grounded` for `CuongThi` instead of `getattr(..., "is_grounded", True)`.
+  - **Fixed `LaserGhost` Tracking**: Always tracks the nearest upcoming `LaserGhost` ahead (`eye_cx + laser_length > player.x`) even when the beam points upward, and no longer overwrites `laser_angle` with passed ghosts.
+  - **Added Vertical/Kinematic/Cyclic Features** (backward-compatible with defaults): `obstacle_dy`, `obstacle_width`, `pit_fire_sin`/`cos`, `ghost_dy`, `ghost_float_amplitude`/`speed`, `ghost_phase_sin`/`cos`, `ghost_dist_to_left_bound`/`right_bound`, `laser_ghost_dx`/`dy`, `laser_angle_sin`/`cos`, `laser_angular_vel`, `laser_length`, `laser_sweep_amplitude`, `wisp_ghost_dx`/`dy`, `wisp_cast_progress`, `wisp_ticks_to_cast`, `wisp_next_is_high`, `wisp_dy`, `wisp_roll_ticks_left`, `monster_is_sentry`, `monster_dy`, `monster_pause_progress`, `monster_speed_ratio`, `monster_dist_to_pit`.
+- **Model-Agnostic Forward Weighted A\* Planner (`core/base_planner.py`, `planner/astar_solver.py`, `scripts/play_astar.py`)**:
+  - Defined `BasePlanner`, `TrajectoryStep`, and `TrajectoryResult` in `core/base_planner.py` so any RL agent (DQN, Q-Learning, SARSA, Hybrid) can consume expert trajectories without depending on A\*.
+  - Implemented `AStarPlanner` using `heapq` (`f = g + weight * h`, `h = dist_to_goal / 4.0`), lightly discretized `visited` state-key pruning, and `copy.deepcopy(env)` node expansion.
+  - Added `scripts/play_astar.py` for headless solving + Pygame visual replay across any `--level` and `--seed`, and wired A\* replay-buffer warm-start into `train_dqn.py`.
+- **Verification**:
+  - `python3 -m pytest tests/test_env.py -q`: **25/25 tests passing** (including `test_dqn_raw_state_bug_fixes_and_kinematics`).

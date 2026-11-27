@@ -621,18 +621,6 @@ class GameEnvironment(BaseEnvironment):
 
             left_pits = [nearest_monster.x - p.x_end for p in self.pits if p.x_end <= nearest_monster.x]
             monster_dist_to_pit = min(left_pits) if left_pits else -1.0
-=======
-            monster_vx = getattr(nearest_monster, "vx", 0.0)
-            monster_vy = getattr(nearest_monster, "vy", 0.0)
-            monster_is_grounded = getattr(nearest_monster, "is_grounded", True)
-            from .entities import CuongThi, QuyNhapTrang
-            if isinstance(nearest_monster, CuongThi):
-                monster_type = "cuong_thi"
-            elif isinstance(nearest_monster, QuyNhapTrang):
-                monster_type = "quy_nhap_trang"
-            else:
-                monster_type = "grave_monster"
->>>>>>> origin/agent
         else:
             dist_to_monster = -1.0
             monster_y = 0.0
@@ -733,18 +721,13 @@ class GameEnvironment(BaseEnvironment):
             wisp_ticks_to_cast=wisp_ticks_to_cast,
             wisp_next_is_high=wisp_next_is_high,
             wisp_dy=wisp_dy,
-            wisp_vx=wisp_vx,
             wisp_roll_ticks_left=wisp_roll_ticks_left,
-            monster_type=monster_type,
             monster_is_sentry=monster_is_sentry,
             monster_dy=monster_dy,
-            monster_vy=monster_vy,
             monster_pause_progress=monster_pause_progress,
             monster_speed_ratio=monster_speed_ratio,
             monster_dist_to_pit=monster_dist_to_pit,
-=======
             monster_type=monster_type,
->>>>>>> origin/agent
         )
 
     @staticmethod

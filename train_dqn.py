@@ -10,6 +10,7 @@ import torch
 from agent.dqn_agent import DQNAgent
 from discretizer.vector_extractor import ContinuousStateExtractor
 from env import create_env
+from planner.astar_solver import AStarPlanner
 from rewards.balanced_reward import BalancedRewardStrategy
 
 
@@ -29,6 +30,9 @@ def train_dqn_curriculum(
     checkpoint_dir: str = "checkpoints/dqn",
     pretrained_path: Optional[str] = None,
     device: Optional[str] = None,
+    use_astar: bool = True,
+    early_stop_win_rate: float = 95.0,
+    seed: Optional[int] = 42,
 ) -> Dict:
     """
     Trains a Dueling Double DQN agent across a curriculum of game levels.
@@ -72,13 +76,31 @@ def train_dqn_curriculum(
     history = []
 
     for level_id in levels:
-        env = create_env(level_id=level_id)
+        env = create_env(level_id=level_id, seed=seed)
         level_wins = []
         best_win_rate = 0.0
+        expert_transitions = []
+
+        if use_astar:
+            astar_res = AStarPlanner(weight=1.5, max_expansions=50000).solve(
+                lambda lid=level_id: create_env(level_id=lid, seed=seed)
+            )
+            if astar_res.solved:
+                if hasattr(reward_fn, "reset"):
+                    reward_fn.reset()
+                for step in astar_res.steps:
+                    s_vec = extractor.extract(step.state)
+                    ns_vec = extractor.extract(step.next_state)
+                    r = reward_fn.calculate_reward(step.state, step.action, step.next_state, step.events, step.done)
+                    expert_transitions.append((s_vec, step.action, r, ns_vec, step.done))
+                    agent.replay_buffer.push(s_vec, step.action, r, ns_vec, step.done)
+                print(f"[A*] Seeded replay buffer with {astar_res.total_steps} expert steps for Level {level_id}")
+            else:
+                print(f"[A*] No solution found within max_expansions for Level {level_id}; continuing with RL.")
 
         # Adjust exploration when advancing stages if needed
-        if level_id > levels[0] and agent.epsilon < 0.25:
-            agent.epsilon = 0.25
+        if level_id > levels[0] and agent.epsilon < 0.5:
+            agent.epsilon = 0.5
 
         for ep in range(1, episodes_per_level + 1):
             global_episode += 1
@@ -138,6 +160,11 @@ def train_dqn_curriculum(
                 best_win_rate = rolling_50
                 agent.save(ckpt_path / f"dqn_level_{level_id}_best.pt")
 
+            # Periodically re-seed A* expert transitions so FIFO never overwrites them
+            if expert_transitions and ep % 10 == 0:
+                for t in expert_transitions:
+                    agent.replay_buffer.push(*t)
+
             # Progress logging
             if ep == 1 or ep % 25 == 0 or ep == episodes_per_level:
                 elapsed = time.time() - start_time
@@ -149,6 +176,15 @@ def train_dqn_curriculum(
                     f"Loss: {avg_loss:6.4f} | eps: {agent.epsilon:.3f} | "
                     f"Buffer: {len(agent.replay_buffer):5d} | Time: {int(elapsed)}s"
                 )
+
+            # Early advance to next level once mastered
+            if early_stop_win_rate > 0 and len(level_wins) >= 50 and rolling_50 >= early_stop_win_rate:
+                agent.save(ckpt_path / f"dqn_level_{level_id}_best.pt")
+                print(
+                    f"[EARLY STOP] Level {level_id} mastered at Ep {ep} "
+                    f"(Win50: {rolling_50:.1f}% >= {early_stop_win_rate:.1f}%). Advancing to next level."
+                )
+                break
 
         env.close()
 
@@ -168,6 +204,9 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint-dir", type=str, default="checkpoints/dqn", help="Checkpoint output folder")
     parser.add_argument("--pretrained", type=str, default=None, help="Path to pretrained .pt checkpoint to resume/warm-start from")
     parser.add_argument("--device", type=str, default=None, help="Device (cpu, cuda, mps)")
+    parser.add_argument("--no-astar", action="store_true", help="Disable A* replay buffer warm-start")
+    parser.add_argument("--early-stop-win-rate", type=float, default=95.0, help="Advance level early when Win50 >= this %% (0 to disable)")
+    parser.add_argument("--seed", type=int, default=42, help="Level seed (default: 42)")
     args = parser.parse_args()
 
     train_dqn_curriculum(
@@ -179,4 +218,7 @@ if __name__ == "__main__":
         checkpoint_dir=args.checkpoint_dir,
         pretrained_path=args.pretrained,
         device=args.device,
+        use_astar=not args.no_astar,
+        early_stop_win_rate=args.early_stop_win_rate,
+        seed=args.seed,
     )
