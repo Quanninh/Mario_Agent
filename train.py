@@ -1,9 +1,4 @@
 import argparse
-import copy
-from dataclasses import dataclass
-import multiprocessing as mp
-import os
-from pathlib import Path
 import random
 import sys
 import time
@@ -27,14 +22,12 @@ class ProgressTracker:
         reward: str,
         total_episodes: int,
         use_inline: bool,
-        seed: Optional[int] = None,
     ) -> None:
         self.agent_tag = agent_tag
         self.mode = mode
         self.reward = reward
         self.total_episodes = total_episodes
         self.use_inline = use_inline
-        self.seed = seed
         self.start_time = time.time()
         self.last_update_time = 0.0
 
@@ -54,7 +47,6 @@ class ProgressTracker:
             eta_str = "--"
 
         is_level_end = lvl_ep == ep_per_lvl
-        seed_str = f" | Seed {self.seed}" if self.seed is not None else ""
 
         if self.use_inline:
             # Update inline every 10 episodes or at level completion
@@ -67,9 +59,9 @@ class ProgressTracker:
                 pct_str = f"{pct * 100.0:5.1f}%"
 
                 line = (
-                    f"\r[{bar}] {pct_str} | {self.agent_tag} | {self.mode.capitalize()} | {self.reward.upper()}{seed_str} | "
+                    f"\r[{bar}] {pct_str} | {self.agent_tag} | {self.mode.capitalize()} | {self.reward.upper()} | "
                     f"Lvl {data['level_id']} ({lvl_ep}/{ep_per_lvl}) | "
-                    f"Win100: {data.get('rolling_win_rate_100', data.get('rolling_win_rate_50', 0.0)):5.1f}% | "
+                    f"Win50: {data['rolling_win_rate_50']:5.1f}% | "
                     f"R: {data['total_reward']:+7.1f} | eps: {data['epsilon']:.3f} | "
                     f"States: {data['states_discovered']:4d}/1152 | ETA: {eta_str}"
                 )
@@ -81,53 +73,47 @@ class ProgressTracker:
             # Clean newline logs every 100 episodes, episode 1, or level completion
             if current_ep == 1 or current_ep % 100 == 0 or is_level_end:
                 print(
-                    f"[{self.agent_tag.upper()} | {self.mode.capitalize()} | {self.reward.upper()}{seed_str}] "
+                    f"[{self.agent_tag.upper()} | {self.mode.capitalize()} | {self.reward.upper()}] "
                     f"Global Ep {current_ep:4d}/{total_ep:4d} | "
                     f"Lvl {data['level_id']} ({lvl_ep:4d}/{ep_per_lvl:4d}) | "
-                    f"Win100: {data.get('rolling_win_rate_100', data.get('rolling_win_rate_50', 0.0)):5.1f}% | "
+                    f"Win50: {data['rolling_win_rate_50']:5.1f}% | "
                     f"R: {data['total_reward']:+7.1f} | eps: {data['epsilon']:.3f} | "
                     f"States: {data['states_discovered']:4d}/1152 | ETA: {eta_str}"
                 )
                 sys.stdout.flush()
 
 
-def print_comparison_table(
-    all_results: Dict[Tuple[str, str, str, Optional[int]], Dict],
-    levels: List[int],
-    is_multi_seed: bool = False,
-) -> None:
-    """Prints a clear comparison table across all completed (agent, mode, reward, seed) experiments."""
-    print("\n" + "=" * 140)
-    print(" " * 50 + "EXPERIMENT EVALUATION COMPARISON SUMMARY")
-    print("=" * 140)
-    
-    if not is_multi_seed:
-        header = (
-            f"{'Agent':<16} {'Mode':<12} {'Reward':<10} {'Level':<14} {'Untrained Win%':<16} "
-            f"{'Trained Win%':<14} {'Untrained R':<14} {'Trained R':<14} {'Clear Steps':<14} {'Items'}"
-        )
-        print(header)
-        print("-" * 140)
+def print_comparison_table(all_results: Dict[Tuple[str, str, str], Dict], levels: List[int]) -> None:
+    """Prints a clear comparison table across all completed (agent, mode, reward) experiments."""
+    print("\n" + "=" * 135)
+    print(" " * 48 + "EXPERIMENT EVALUATION COMPARISON SUMMARY")
+    print("=" * 135)
+    header = (
+        f"{'Agent':<16} {'Mode':<12} {'Reward':<10} {'Level':<14} {'Untrained Win%':<16} "
+        f"{'Trained Win%':<14} {'Untrained R':<14} {'Trained R':<14} {'Clear Steps':<14} {'Items'}"
+    )
+    print(header)
+    print("-" * 135)
 
-        for (agent_tag, mode, reward_name, seed), res in all_results.items():
-            summary = res.get("evaluation_summary", {})
-            for lvl in levels:
-                lvl_key = f"level_{lvl}"
-                stats = summary.get(lvl_key, {})
+    for (agent_tag, mode, reward_name), res in all_results.items():
+        summary = res.get("evaluation_summary", {})
+        for lvl in levels:
+            lvl_key = f"level_{lvl}"
+            stats = summary.get(lvl_key, {})
 
-                untrained_win = f"{stats.get('untrained_win_rate', 0.0):.1f}%"
-                trained_win = f"{stats.get('trained_win_rate', 0.0):.1f}%"
-                untrained_r = f"{stats.get('untrained_avg_reward', 0.0):+.1f}"
-                trained_r = f"{stats.get('trained_avg_reward', 0.0):+.1f}"
+            untrained_win = f"{stats.get('untrained_win_rate', 0.0):.1f}%"
+            trained_win = f"{stats.get('trained_win_rate', 0.0):.1f}%"
+            untrained_r = f"{stats.get('untrained_avg_reward', 0.0):+.1f}"
+            trained_r = f"{stats.get('trained_avg_reward', 0.0):+.1f}"
 
-                clear_steps_val = stats.get("avg_completion_steps", -1.0)
-                clear_steps = f"{clear_steps_val:.1f}" if clear_steps_val > 0 else "N/A"
-                items = f"{stats.get('avg_items_collected', 0.0):.1f}"
+            clear_steps_val = stats.get("avg_completion_steps", -1.0)
+            clear_steps = f"{clear_steps_val:.1f}" if clear_steps_val > 0 else "N/A"
+            items = f"{stats.get('avg_items_collected', 0.0):.1f}"
 
-                print(
-                    f"{agent_tag:<16} {mode:<12} {reward_name:<10} {f'Level {lvl}':<14} {untrained_win:<16} "
-                    f"{trained_win:<14} {untrained_r:<14} {trained_r:<14} {clear_steps:<14} {items}"
-                )
+            print(
+                f"{agent_tag:<16} {mode:<12} {reward_name:<10} {f'Level {lvl}':<14} {untrained_win:<16} "
+                f"{trained_win:<14} {untrained_r:<14} {trained_r:<14} {clear_steps:<14} {items}"
+            )
 
             if "blind_eval" in stats:
                 be = stats["blind_eval"]
@@ -213,27 +199,7 @@ def parse_args() -> argparse.Namespace:
         "--seed",
         type=int,
         default=42,
-        help="Default random seed if --seeds is not given (default: 42)",
-    )
-    parser.add_argument(
-        "--seeds",
-        nargs="+",
-        type=int,
-        default=None,
-        help="List of random seeds to run (e.g. --seeds 1 2 3 4 ...)",
-    )
-    parser.add_argument(
-        "--num-seeds",
-        type=int,
-        default=None,
-        help="Number of seeds to generate starting from --seed (e.g. --num-seeds 16)",
-    )
-    parser.add_argument(
-        "--workers",
-        "-j",
-        type=int,
-        default=1,
-        help="Number of parallel worker processes to use across CPU cores (default: 1)",
+        help="Random seed for reproducibility across runs (default: 42)",
     )
     parser.add_argument(
         "--action-repeat",
@@ -360,14 +326,6 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
-    # Determine seeds list
-    if args.seeds is not None:
-        seeds = args.seeds
-    elif args.num_seeds is not None:
-        seeds = [args.seed + i for i in range(args.num_seeds)]
-    else:
-        seeds = [args.seed]
-
     # Smoke-test parameter overrides
     if args.smoke_test:
         print("[train.py] Smoke-test mode active: overriding parameters for fast verification.")
@@ -392,33 +350,44 @@ def main() -> None:
     modes = ["curriculum", "separate"] if args.mode == "all" else [args.mode]
     rewards = ["balanced", "sparse", "dense"] if args.reward == "all" else [args.reward]
 
+    total_experiments = len(agents) * len(modes) * len(rewards)
+    print(
+        f"[train.py] Executing {total_experiments} experiment(s): "
+        f"Agents={agents}, Modes={modes}, Rewards={rewards}, Levels={args.levels}, "
+        f"MapSeed={args.map_seed if args.map_seed is not None else (f'random(seed={args.seed})' if args.map_seed_interval > 0 else None)}, "
+        f"MapRotateInterval={args.map_seed_interval}"
+    )
+    if (args.map_seed is not None or args.map_seed_interval > 0) and any(lvl > 7 for lvl in args.levels):
+        print("[train.py] Note: Procedural map seeds apply to Levels 1-7; Level 8 remains a fixed handcrafted layout.")
+
     use_inline = sys.stdout.isatty() and not args.no_progress_bar
 
-    # Build job list
-    jobs: List[JobConfig] = []
+    all_results: Dict[Tuple[str, str, str], Dict] = {}
+    exp_idx = 0
+
     for agent_type in agents:
         agent_tag = "tabular" if agent_type == "tabular" else f"hybrid_{args.hybrid_mode}"
         for mode in modes:
             for reward_name in rewards:
-                for seed in seeds:
-                    jobs.append(
-                        JobConfig(
-                            agent_type=agent_type,
-                            agent_tag=agent_tag,
-                            mode=mode,
-                            reward_name=reward_name,
-                            seed=seed,
-                            levels=args.levels,
-                            episodes_per_level=episodes_per_level,
-                            eval_interval=eval_interval,
-                            eval_episodes_periodic=eval_episodes_periodic,
-                            final_eval_episodes=final_eval_episodes,
-                            untrained_eval_episodes=untrained_eval_episodes,
-                            checkpoint_interval=checkpoint_interval,
-                            alpha=args.alpha,
-                            alpha_min=args.alpha_min,
-                            gamma=args.gamma,
-                            epsilon_start=args.epsilon_start,
+                exp_idx += 1
+                print(f"\n{'='*75}")
+                print(
+                    f"[{exp_idx}/{total_experiments}] Starting: Agent={agent_tag.upper()} | "
+                    f"Mode={mode.upper()} | Reward={reward_name.upper()}"
+                )
+                print(f"{'='*75}")
+
+                # Deterministic per-experiment seed
+                random.seed(args.seed)
+                np.random.seed(args.seed)
+
+                # Factory for agents with exact seed and hyperparameters
+                if agent_type == "tabular":
+                    def make_agent() -> TabularQAgent:
+                        return TabularQAgent(
+                            learning_rate=args.alpha,
+                            discount_factor=args.gamma,
+                            epsilon=args.epsilon_start,
                             epsilon_min=args.epsilon_min,
                             epsilon_decay=args.epsilon_decay,
                             seed=args.seed,
