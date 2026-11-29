@@ -115,6 +115,16 @@ def print_comparison_table(all_results: Dict[Tuple[str, str, str], Dict], levels
                 f"{trained_win:<14} {untrained_r:<14} {trained_r:<14} {clear_steps:<14} {items}"
             )
 
+            if "blind_eval" in stats:
+                be = stats["blind_eval"]
+                be_win = f"{be.get('wins', 0)}/{be.get('total_seeds', 0)} ({be.get('win_rate', 0.0):.1f}%)"
+                be_prog = f"{be.get('avg_progress_pct', 0.0):.1f}%"
+                be_seeds = be.get("winning_seeds", [])
+                print(
+                    f"{'':<16} {'':<12} {'':<10} {'  -> BlindSeeds':<14} {'--':<16} "
+                    f"{be_win:<14} {'AvgProg: '+be_prog:<14} Winning: {be_seeds}"
+                )
+
             # Print zero-shot notes for curriculum
             if mode == "curriculum":
                 if lvl == 2 and "level_3_zero_shot" in summary:
@@ -276,6 +286,24 @@ def parse_args() -> argparse.Namespace:
         help="Directory to save JSON/CSV Member 4 data boards (default: 'outputs')",
     )
     parser.add_argument(
+        "--map-seed",
+        type=int,
+        default=None,
+        help=(
+            "Starting procedural map seed for Levels 1-7 "
+            "(default: None = fixed handcrafted maps; defaults to --seed if --map-seed-interval > 0)"
+        ),
+    )
+    parser.add_argument(
+        "--map-seed-interval",
+        type=int,
+        default=0,
+        help=(
+            "Rotate to a new random procedural map seed every N episodes per level for Levels 1-7 "
+            "(e.g. 3000 or 5000; 0 disables rotation)"
+        ),
+    )
+    parser.add_argument(
         "--smoke-test",
         action="store_true",
         help="Fast verification flag (5 eps/lvl, eval_interval=2, completes in seconds)",
@@ -284,6 +312,13 @@ def parse_args() -> argparse.Namespace:
         "--no-progress-bar",
         action="store_true",
         help="Disable in-place carriage return progress updates and use plain newline logs",
+    )
+    parser.add_argument(
+        "--blind-seeds",
+        type=int,
+        nargs="*",
+        default=list(range(100)),
+        help="Held-out procedural blind test seeds evaluated after each level (default: 0..99 for Levels 1-7). Pass --blind-seeds with no values to disable.",
     )
     return parser.parse_args()
 
@@ -300,6 +335,7 @@ def main() -> None:
         final_eval_episodes = 3
         untrained_eval_episodes = 2
         checkpoint_interval = 5
+        blind_eval_seeds = list(args.blind_seeds[:2]) if args.blind_seeds else []
     else:
         episodes_per_level = args.episodes
         eval_interval = args.eval_interval
@@ -307,6 +343,7 @@ def main() -> None:
         final_eval_episodes = 50
         untrained_eval_episodes = 30
         checkpoint_interval = args.checkpoint_interval
+        blind_eval_seeds = list(args.blind_seeds) if args.blind_seeds else []
 
     # Determine experiment grid
     agents = ["tabular", "hybrid"] if args.agent == "all" else [args.agent]
@@ -316,8 +353,12 @@ def main() -> None:
     total_experiments = len(agents) * len(modes) * len(rewards)
     print(
         f"[train.py] Executing {total_experiments} experiment(s): "
-        f"Agents={agents}, Modes={modes}, Rewards={rewards}, Levels={args.levels}"
+        f"Agents={agents}, Modes={modes}, Rewards={rewards}, Levels={args.levels}, "
+        f"MapSeed={args.map_seed if args.map_seed is not None else (f'random(seed={args.seed})' if args.map_seed_interval > 0 else None)}, "
+        f"MapRotateInterval={args.map_seed_interval}"
     )
+    if (args.map_seed is not None or args.map_seed_interval > 0) and any(lvl > 7 for lvl in args.levels):
+        print("[train.py] Note: Procedural map seeds apply to Levels 1-7; Level 8 remains a fixed handcrafted layout.")
 
     use_inline = sys.stdout.isatty() and not args.no_progress_bar
 
@@ -387,6 +428,10 @@ def main() -> None:
                     checkpoint_interval=checkpoint_interval,
                     checkpoints_dir=args.checkpoints_dir,
                     outputs_dir=args.outputs_dir,
+                    blind_eval_seeds=blind_eval_seeds,
+                    map_seed=args.map_seed,
+                    map_seed_interval=args.map_seed_interval,
+                    seed=args.seed,
                 )
 
                 total_eps = len(args.levels) * episodes_per_level
