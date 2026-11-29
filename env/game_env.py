@@ -5,7 +5,7 @@ import pygame
 from core.base_env import Action, BaseEnvironment, GameEvents, RawState
 from env.entities import (
     Ghost, LaserGhost, WispGhost, WillOWisp, GoalFlag, Obstacle, Pit, Player, WarmthItem,
-    GraveMonster, GraveMonsterState
+    GraveMonster, GraveMonsterState, QuyNhapTrang, CuongThi
 )
 from .game_renderer import GameRenderer
 
@@ -384,9 +384,13 @@ class GameEnvironment(BaseEnvironment):
             nearest_obs = min(upcoming_obs, key=lambda o: o.x)
             dist_to_obstacle = max(0.0, nearest_obs.x - self.player.right)
             obstacle_height = nearest_obs.height
+            obstacle_dy = nearest_obs.y - self.player.y
+            obstacle_width = nearest_obs.width
         else:
             dist_to_obstacle = -1.0
             obstacle_height = 0.0
+            obstacle_dy = 0.0
+            obstacle_width = 0.0
 
         # 1. Nearest upcoming pit & fire timing
         upcoming_pits = [pit for pit in self.pits if pit.x_end > self.player.x]
@@ -430,24 +434,40 @@ class GameEnvironment(BaseEnvironment):
             ghost_vx = 0.0
             ghost_vy = 0.0
 
-        # 3. Nearest upcoming rotating laser hazard
+        # 3. Nearest upcoming rotating laser hazard (continuous tracking even when pointed upward)
         dist_to_laser = -1.0
         laser_angle = -1.0
         laser_rot_speed = 0.0
         laser_is_blocking = False
-        for g in self.ghosts:
-            if not isinstance(g, LaserGhost):
-                continue
+
+        upcoming_lasers = [
+            g for g in self.ghosts
+            if isinstance(g, LaserGhost) and (g.x + g.width / 2.0 + g.laser_length) > self.player.x
+        ]
+        if upcoming_lasers:
+            nearest_laser_ghost = min(upcoming_lasers, key=lambda g: g.x)
+            if nearest_laser_ghost.laser_sweep_amplitude > 0.0:
+                phase = self.step_count * nearest_laser_ghost.laser_rotation_speed
+                laser_angle = (
+                    nearest_laser_ghost.laser_initial_angle
+                    + nearest_laser_ghost.laser_sweep_amplitude * math.sin(phase)
+                ) % (2.0 * math.pi)
+                laser_rot_speed = (
+                    nearest_laser_ghost.laser_sweep_amplitude
+                    * nearest_laser_ghost.laser_rotation_speed
+                    * math.cos(phase)
+                )
+            else:
+                laser_angle = (
+                    nearest_laser_ghost.laser_initial_angle
+                    + self.step_count * nearest_laser_ghost.laser_rotation_speed
+                ) % (2.0 * math.pi)
+                laser_rot_speed = nearest_laser_ghost.laser_rotation_speed
+
+        for g in upcoming_lasers:
             seg = g.get_laser_segment(self.step_count)
             if seg is None:
                 continue
-
-            # Calculate current laser angle
-            if g.laser_sweep_amplitude > 0.0:
-                cur_angle = g.laser_initial_angle + g.laser_sweep_amplitude * math.sin(self.step_count * g.laser_rotation_speed)
-            else:
-                cur_angle = (g.laser_initial_angle + self.step_count * g.laser_rotation_speed) % (2.0 * math.pi)
-            laser_angle = cur_angle
 
             (sx, sy), (ex, ey) = seg
             laser_min_x = min(sx, ex)
@@ -473,7 +493,7 @@ class GameEnvironment(BaseEnvironment):
                     if laser_max_y >= (self.floor_y - 48.0):
                         laser_is_blocking = True
 
-        # 4. Nearest upcoming wisp & WispGhost charging
+        # 4. Nearest upcoming wisp & WispGhost casting
         threatening_wisps = []
         for w in self.wisps:
             if not w.is_alive:
@@ -499,19 +519,16 @@ class GameEnvironment(BaseEnvironment):
             wisp_y = 0.0
             wisp_is_grounded = False
 
+        # Nearest upcoming WispGhost ahead (telegraphing)
+        upcoming_wisp_ghosts = [
+            g for g in self.ghosts
+            if isinstance(g, WispGhost) and g.right > self.player.x
+        ]
         wisp_charging = any(
-            isinstance(g, WispGhost)
-            and g.right > self.player.x
-            and (g.x - self.player.right) <= 150.0
-            and g.is_charging_wisp(self.step_count)
-            for g in self.ghosts
+            (g.x - self.player.right) <= 150.0 and g.is_charging_wisp(self.step_count)
+            for g in upcoming_wisp_ghosts
         )
-
-        # Check if any nearby WispGhost ahead is charging a projectile
-        wisp_ghost_charging = any(
-            isinstance(g, WispGhost) and g.right > self.player.x and g.is_charging_wisp(self.step_count)
-            for g in self.ghosts
-        )
+        wisp_ghost_charging = any(g.is_charging_wisp(self.step_count) for g in upcoming_wisp_ghosts)
 
         # 5. Grave Monsters (Active, Emerging & Dormant Triggers)
         upcoming_active_monsters = [
@@ -525,16 +542,17 @@ class GameEnvironment(BaseEnvironment):
             dist_to_monster = max(0.0, nearest_monster.x - self.player.right)
             monster_y = nearest_monster.y
             monster_state = nearest_monster.state
-            monster_vx = getattr(nearest_monster, "vx", 0.0)
-            monster_vy = getattr(nearest_monster, "vy", 0.0)
-            monster_is_grounded = getattr(nearest_monster, "is_grounded", True)
-            from .entities import CuongThi, QuyNhapTrang
-            if isinstance(nearest_monster, CuongThi):
-                monster_type = "cuong_thi"
-            elif isinstance(nearest_monster, QuyNhapTrang):
+            monster_vx = nearest_monster.vx
+            monster_vy = nearest_monster.vy
+            if isinstance(nearest_monster, QuyNhapTrang):
                 monster_type = "quy_nhap_trang"
+                monster_is_grounded = not nearest_monster._is_jumping
+            elif isinstance(nearest_monster, CuongThi):
+                monster_type = "cuong_thi"
+                monster_is_grounded = nearest_monster._is_grounded
             else:
-                monster_type = "grave_monster"
+                monster_type = None
+                monster_is_grounded = True
         else:
             dist_to_monster = -1.0
             monster_y = 0.0
@@ -567,6 +585,7 @@ class GameEnvironment(BaseEnvironment):
         dist_to_goal = max(0.0, self.goal.x - self.player.right)
 
         return RawState(
+            # 1. Player Kinematics & Posture
             player_x=self.player.x,
             player_y=self.player.y,
             velocity_x=self.player.vx,
@@ -574,39 +593,48 @@ class GameEnvironment(BaseEnvironment):
             is_grounded=self.player.is_grounded,
             can_double_jump=self.player.can_double_jump,
             is_crouching=self.player.is_crouching,
+            # 2. Obstacles & Platforms
             dist_to_obstacle=dist_to_obstacle,
             obstacle_height=obstacle_height,
+            obstacle_width=obstacle_width,
+            obstacle_dy=obstacle_dy,
+            # 3. Pit & Flame Hazards
             dist_to_pit=dist_to_pit,
-            pit_fire_state=pit_fire_state,
-            dist_to_ghost=dist_to_ghost,
-            ghost_y=ghost_y,
-            dist_to_item=dist_to_item,
-            dist_to_laser=dist_to_laser,
-            dist_to_wisp=dist_to_wisp,
-            wisp_dir=wisp_dir,
-            dist_to_monster=dist_to_monster,
-            monster_y=monster_y,
-            dist_to_goal=dist_to_goal,
             pit_width=pit_width,
+            pit_fire_state=pit_fire_state,
             pit_fire_cycle=pit_fire_cycle,
             pit_fire_countdown=pit_fire_countdown,
+            # 4. Ghost Patrol & Wave Kinematics
+            dist_to_ghost=dist_to_ghost,
+            ghost_y=ghost_y,
             ghost_vx=ghost_vx,
             ghost_vy=ghost_vy,
+            # 5. Rotating Laser Specter Hazard
+            dist_to_laser=dist_to_laser,
             laser_angle=laser_angle,
             laser_rot_speed=laser_rot_speed,
             laser_is_blocking=laser_is_blocking,
+            # 6. Will-o'-the-Wisp Projectiles & WispGhost
+            dist_to_wisp=dist_to_wisp,
+            wisp_dir=wisp_dir,
+            wisp_y=wisp_y,
             wisp_vx=wisp_vx,
             wisp_vy=wisp_vy,
-            wisp_y=wisp_y,
             wisp_is_grounded=wisp_is_grounded,
             wisp_charging=wisp_charging,
             wisp_ghost_charging=wisp_ghost_charging,
+            # 7. Grave Monsters
+            dist_to_monster=dist_to_monster,
+            monster_type=monster_type,
             monster_state=monster_state,
+            monster_y=monster_y,
             monster_vx=monster_vx,
             monster_vy=monster_vy,
             monster_is_grounded=monster_is_grounded,
             dist_to_monster_trigger=dist_to_monster_trigger,
-            monster_type=monster_type,
+            # 8. Items & Destination
+            dist_to_item=dist_to_item,
+            dist_to_goal=dist_to_goal,
         )
 
     @staticmethod

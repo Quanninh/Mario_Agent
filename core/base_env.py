@@ -16,51 +16,64 @@ class Action:
 @dataclass
 class RawState:
     """Continuous physical state of the game world."""
-    # Player Kinematics & Posture
-    player_x: float          # Hoá's current horizontal position
-    player_y: float          # Hoá's current vertical position
-    velocity_x: float        # Current horizontal velocity (momentum / slide)
-    velocity_y: float        # Current vertical velocity (gravity / jump)
-    is_grounded: bool        # True if standing on ground or tombstone
-    can_double_jump: bool    # True ONLY when in mid-air with second jump available
-    is_crouching: bool       # True when Hoá is ducking or sliding with low hitbox
 
-    # Proximity features (what Hoá "sees" ahead)
-    dist_to_obstacle: float  # Distance to nearest tombstone ahead (-1 if none)
-    obstacle_height: float   # Height of the nearest tombstone ahead
-    dist_to_pit: float       # Distance to nearest grave pit ahead (-1 if none)
-    pit_fire_state: int      # 0: Safe/Off, 1: Warning embers, 2: Lethal flame
-    dist_to_ghost: float     # Distance to nearest hovering ghost ahead (-1 if none)
-    ghost_y: float           # Y-position of that ghost (0 if none; low vs high)
-    dist_to_item: float      # Distance to nearest warmth item ahead (-1 if none)
-    dist_to_laser: float     # Distance to nearest active laser beam ahead (-1 if none)
-    dist_to_wisp: float      # Distance to nearest active will-o'-the-wisp projectile ahead
-    wisp_dir: int            # 1: Ahead (in front), -1: Behind (chasing from left), 0: None
-    dist_to_monster: float   # Distance to active/emerging monster ahead (-1 if none)
-    monster_y: float         # Y-position of that monster (ground sprint vs airborne hop)
-    dist_to_goal: float      # Distance remaining to Hoá's home
+    # 1. Player Kinematics & Posture
+    player_x: float = 0.0                   # Hoá's current horizontal position
+    player_y: float = 0.0                   # Hoá's current vertical position
+    velocity_x: float = 0.0                 # Current horizontal velocity (momentum / slide)
+    velocity_y: float = 0.0                 # Current vertical velocity (gravity / jump)
+    is_grounded: bool = True                # True if standing on ground or tombstone
+    can_double_jump: bool = False           # True ONLY when in mid-air with second jump available
+    is_crouching: bool = False              # True when Hoá is ducking or sliding with low hitbox
 
-    # Extended Pit, Kinematics, Laser, Wisp & Monster State (Levels 4-8 / game_frontend_v4)
+    # 2. Obstacles & Platforms
+    dist_to_obstacle: float = -1.0          # Distance to nearest obstacle ahead (-1 if none)
+    obstacle_height: float = 0.0            # Height of the nearest obstacle ahead
+    obstacle_width: float = 0.0             # Width of the nearest obstacle ahead
+    obstacle_dy: float = 0.0                # nearest_obs.y - player.y (0 if none)
+
+    # 3. Pit & Flame Hazards
+    dist_to_pit: float = -1.0               # Distance to nearest grave pit ahead (-1 if none)
     pit_width: float = 0.0                  # Width of nearest pit (px) (0 if none)
+    pit_fire_state: int = 0                 # 0: Safe/Off, 1: Warning embers, 2: Lethal flame
     pit_fire_cycle: float = 0.0             # Progress in 100-tick fire cycle: [0.0 -> 1.0]
     pit_fire_countdown: float = 0.0         # Exact ticks remaining until next phase change
+
+    # 4. Ghost Patrol & Wave Kinematics
+    dist_to_ghost: float = -1.0             # Distance to nearest hovering ghost ahead (-1 if none)
+    ghost_y: float = 0.0                    # Y-position of that ghost (0 if none)
     ghost_vx: float = 0.0                   # Ghost horizontal velocity (<0 = advancing, >0 = retreating)
     ghost_vy: float = 0.0                   # Ghost vertical sinusoidal velocity (<0 = ascending)
-    laser_angle: float = -1.0               # Current angle of rotating laser [0, 2pi), -1 if none
+
+    # 5. Rotating Laser Specter Hazard
+    dist_to_laser: float = -1.0             # Distance to nearest overlapping laser beam (-1 if none)
+    laser_angle: float = -1.0               # Current angle of nearest upcoming laser [0, 2pi), -1 if none
     laser_rot_speed: float = 0.0            # Laser rotation speed & direction (rad/tick)
     laser_is_blocking: bool = False         # True if laser beam is sweeping across ground/jumping path
+
+    # 6. Will-o'-the-Wisp Projectiles & WispGhost
+    dist_to_wisp: float = -1.0              # Distance to nearest threatening wisp (-1 if none)
+    wisp_dir: int = 0                       # 1: Ahead (in front), -1: Behind (chasing), 0: None
+    wisp_y: float = 0.0                     # Y-position of nearest threatening wisp (0 if none)
     wisp_vx: float = 0.0                    # Horizontal velocity of nearest threatening wisp
     wisp_vy: float = 0.0                    # Vertical velocity of nearest threatening wisp
-    wisp_y: float = 0.0                     # Y-position of nearest threatening wisp (0 if none)
     wisp_is_grounded: bool = False          # True if wisp is rolling along the grass floor
-    wisp_charging: bool = False             # True if an upcoming WispGhost is charging a cast
-    wisp_ghost_charging: bool = False       # Alias for nearby WispGhost charging state
+    wisp_charging: bool = False             # True if a nearby WispGhost (<=150px) is charging
+    wisp_ghost_charging: bool = False       # True if any upcoming WispGhost is charging a cast
+
+    # 7. Grave Monsters (Cương Thi & Quỷ Nhập Tràng)
+    dist_to_monster: float = -1.0           # Distance to active/emerging monster ahead (-1 if none)
+    monster_type: Optional[str] = None      # "cuong_thi" or "quy_nhap_trang" or None
     monster_state: int = 0                  # 0: DORMANT, 1: EMERGING, 2: ACTIVE
-    monster_vx: float = 0.0                 # Horizontal velocity of nearest monster (<0 = charging)
-    monster_vy: float = 0.0                 # Vertical velocity of nearest monster (<0 = hopping/airborne)
+    monster_y: float = 0.0                  # Y-position of that monster
+    monster_vx: float = 0.0                 # Horizontal velocity (<0 = charging left)
+    monster_vy: float = 0.0                 # Vertical velocity (<0 = hopping/airborne)
     monster_is_grounded: bool = True        # True if monster is on ground, False if airborne
     dist_to_monster_trigger: float = -1.0   # Distance to sleeping monster's grave trigger (<0 if none)
-    monster_type: Optional[str] = None      # "cuong_thi" or "quy_nhap_trang" or None
+
+    # 8. Items & Destination
+    dist_to_item: float = -1.0              # Distance to nearest warmth item ahead (-1 if none)
+    dist_to_goal: float = 0.0               # Distance remaining to Hoá's home
 
     
 

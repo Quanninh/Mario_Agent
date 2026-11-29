@@ -16,20 +16,29 @@ The system strictly decouples the physics environment from the machine learning 
 
 ```
 Mario_Agent/
-├── core/                   # [Contract] Abstract MDP definitions & interfaces
+├── core/                   # [Contract] Abstract MDP & planner interfaces
 │   ├── base_env.py         # Action, RawState, GameEvents, BaseEnvironment (ABC)
+│   ├── base_planner.py     # BasePlanner (ABC), TrajectoryStep, TrajectoryResult
+│   ├── interfaces.py       # BaseAgent, BaseDiscretizer, BaseRewardStrategy
 │   └── __init__.py
 ├── env/                    # [Physics & Graphics] 2D platformer implementation
 │   ├── entities.py         # Player, Obstacle, Pit, Ghost, LaserGhost, WispGhost, GraveMonster, QuyNhapTrang, CuongThi, WarmthItem, GoalFlag
 │   ├── game_env.py         # GameEnvironment (Physics simulation, AABB collisions, headless mode, God Mode)
 │   ├── game_renderer.py    # GameRenderer (Pygame graphics, camera tracking, HUD, pixel art, overlay banners)
-│   ├── map_levels.py       # 7 progressive curriculum stages (LevelConfig & registry)
+│   ├── map_levels.py       # Progressive curriculum stages & procedural LevelGenerator (Levels 1–8)
 │   └── __init__.py
-├── agent/                  # [RL Agent] Tabular Q-Learning implementation
+├── planner/                # [Search Planner] Forward Weighted A* trajectory solver
+│   └── astar_solver.py     # AStarPlanner (heapq search + state deduplication)
+├── agent/                  # [RL Agents] Tabular Q-Learning & Hybrid Q-SARSA agents
 ├── discretizer/            # [State Discretizer] Continuous -> discrete state space mapping
-├── rewards/                # [Reward Strategy] Balanced & customized reward shaping
-├── tests/                  # [Verification] Headless unit tests (20 automated unit tests)
-└── play_human.py           # Interactive keyboard runner for manual playtesting (God Mode & Level Switcher)
+├── rewards/                # [Reward Strategy] Balanced, Sparse, and Dense reward shaping
+├── training/               # [Training Loop] Curriculum & separate training harness + metrics export
+├── scripts/                # [Utilities] A* solver & visual replay runner
+│   └── play_astar.py
+├── tests/                  # [Verification] Headless unit & integration tests
+├── play_human.py           # Interactive keyboard runner for manual playtesting (God Mode & Level Switcher)
+├── train.py                # CLI training runner for Tabular Q-Learning & Hybrid Q-SARSA
+└── play_agent.py           # Interactive 60 FPS Pygame playback for trained RL checkpoints
 ```
 
 ### Key Architectural Highlights:
@@ -61,13 +70,62 @@ The environment supports a progressive 7-stage curriculum designed for staged re
 
 ### Prerequisites
 - Python 3.9+
-- `pygame` (required only for GUI playtesting; headless training runs with zero external dependencies)
+- `pygame` (required only for GUI playtesting & playback; headless training/planning runs without opening a window)
 
-### Manual Playtesting
-To explore the environment and test level mechanics directly:
-```bash
-python play_human.py
-```
+---
+
+### Commands by Team Member & Task
+
+#### Member 1 — Environment, Physics & A\* Trajectory Planner (`env/`, `planner/`, `scripts/`)
+1. **Manual Playtesting (God Mode & Level Switcher):**
+   ```bash
+   python3 play_human.py
+   ```
+2. **Headless Environment & Invariant Tests (25 env tests):**
+   ```bash
+   python3 -m pytest tests/test_env.py -q
+   # or
+   python3 -m unittest discover tests -p "test_env.py"
+   ```
+3. **A\* Trajectory Planner & Pygame Replay (any level / seed):**
+   ```bash
+   # Solve and replay Level 5 (default seed=42)
+   python3 scripts/play_astar.py --level 5 --seed 42
+
+   # Solve Level 7 or Level 8 with custom expansion budget & weight
+   python3 scripts/play_astar.py --level 7 --seed 42 --max-expansions 20000
+   python3 scripts/play_astar.py --level 8 --seed 42 --max-expansions 50000 --weight 1.5
+   ```
+   Options: `--level <id>`, `--seed <int>`, `--weight <float>`, `--max-expansions <int>`, `--fps <int>`.
+
+#### Member 2 & Member 3 — RL Agents, Discretizer, Rewards & Training (`agent/`, `discretizer/`, `rewards/`, `training/`)
+1. **Train Tabular Q-Learning or Hybrid Q-SARSA:**
+   ```bash
+   # Fast smoke test (5 episodes/level)
+   python3 train.py --smoke-test
+
+   # Full curriculum training (Hybrid Q-SARSA, Balanced reward, Levels 1–5)
+   python3 train.py --agent hybrid --mode curriculum --reward balanced --levels 1 2 3 4 5 --episodes 2000
+
+   # Train all agents, modes, and reward profiles
+   python3 train.py --agent all --mode all --reward all
+   ```
+2. **Run Agent & Invariant Tests:**
+   ```bash
+   python3 -m pytest tests/test_hybrid_agent.py tests/test_stage1_invariants.py -q
+   ```
+
+#### Member 4 — Playback, Evaluation & Visualization (`play_agent.py`, `outputs/`)
+1. **Watch Trained Checkpoints Live at 60 FPS:**
+   ```bash
+   # Auto-detect checkpoint and play Level 1
+   python3 play_agent.py --agent hybrid --level 1 --mode curriculum --reward balanced
+
+   # Load a specific checkpoint file
+   python3 play_agent.py --checkpoint checkpoints/hybrid_expected/curriculum_balanced/q_table_best.pkl --level 5
+   ```
+
+### Keyboard Controls (`play_human.py`)
 
 | Key | Action |
 | :--- | :--- |
@@ -79,14 +137,6 @@ python play_human.py
 | `G` | Toggle **God Mode** (Invincibility mode: pits bounce you up, hazards ignored, golden halo over Hoá, HUD badge) |
 | `R` / `Enter` | Reset Level / Skip Game Over or Win Overlay |
 | `Esc` | Quit Application |
-
-### Automated Headless Tests
-Run the 20 automated unit tests verifying deterministic resets, ghost/pit collision physics, item pickups, double jump & ledge recovery, momentum crouch/slide mechanics, grave pit flame hazards, rotating laser collisions, floating platform landings, Grave Monster ambushes and pit vaulting, and headless safety:
-```bash
-python3 -m unittest discover tests
-# or
-pytest tests/
-```
 
 ---
 
