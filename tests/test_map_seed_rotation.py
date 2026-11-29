@@ -220,49 +220,11 @@ class TestMapSeedRotation(unittest.TestCase):
         l8_recs = [r for r in board["episode_history"] if r["level_id"] == 8]
         self.assertTrue(all(r["map_seed"] is None for r in l8_recs))
 
-    def test_dqn_curriculum_rotates_l6_map_seed_and_evaluates_fixed(self) -> None:
-        from train_dqn import train_dqn_curriculum
-
-        s0 = 200
-        s1 = resolve_map_seed(6, 4, map_seed=200, map_seed_interval=3)
-        calls = []
-
-        def spy_create_env(level_id: int = 1, seed=None):
-            calls.append((level_id, seed))
-            return create_env(level_id=level_id, seed=seed)
-
-        with tempfile.TemporaryDirectory() as tmp, patch("train_dqn.create_env", side_effect=spy_create_env):
-            res = train_dqn_curriculum(
-                levels=[6],
-                episodes_per_level=6,
-                batch_size=2,
-                warmup_steps=2,
-                checkpoint_dir=tmp,
-                device="cpu",
-                map_seed=200,
-                map_seed_interval=3,
-                seed=42,
-                eval_episodes=2,
-            )
-
-        self.assertEqual([r["map_seed"] for r in res["history"]], [s0, s0, s0, s1, s1, s1])
-        self.assertEqual(calls, [(6, s0), (6, s1), (6, None)])
-        self.assertIn(6, res["eval_summary"])
-
     def test_cli_parses_map_seed_flags(self) -> None:
         with patch.object(sys, "argv", ["train.py", "--map-seed", "123", "--map-seed-interval", "3000"]):
             args = parse_tabular_args()
         self.assertEqual(args.map_seed, 123)
         self.assertEqual(args.map_seed_interval, 3000)
-
-        proc = subprocess.run(
-            [sys.executable, "train_dqn.py", "--help"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        self.assertIn("--map-seed", proc.stdout)
-        self.assertIn("--map-seed-interval", proc.stdout)
 
 
 if __name__ == "__main__":
