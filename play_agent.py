@@ -8,11 +8,9 @@ import pygame
 
 from agent.tabular_q_agent import TabularQAgent
 from agent.hybrid_q_sarsa_agent import HybridQSARSAAgent, HybridAgent
-from agent.dqn_agent import DQNAgent
 from core.base_env import Action
 from core.interfaces import BaseAgent
 from discretizer.state_discretizer import MarioStateDiscretizer
-from discretizer.vector_extractor import ContinuousStateExtractor
 from env import create_env, get_level
 
 ACTION_NAMES = {
@@ -35,9 +33,6 @@ def resolve_agent_class(
     """
     clean_type = agent_type.strip().lower() if agent_type else "auto"
 
-    if clean_type in ("dqn", "dqn_agent", "deep_q", "d3qn"):
-        return DQNAgent
-
     if clean_type in ("hybrid", "hybridagent", "hybrid_agent", "hybrid_q_sarsa", "sarsa"):
         return HybridQSARSAAgent
 
@@ -48,10 +43,6 @@ def resolve_agent_class(
     if checkpoint_path:
         path = Path(checkpoint_path)
         parts = [p.lower() for p in path.parts]
-
-        # PyTorch checkpoint detection
-        if path.suffix == ".pt" or any("dqn" in p for p in parts):
-            return DQNAgent
 
         # Directory / Filename hints
         if any("hybrid" in p or "sarsa" in p for p in parts):
@@ -81,8 +72,6 @@ def resolve_agent_class(
 
 def make_agent_instance(agent_cls: Type[BaseAgent], hybrid_mode: str = "expected") -> BaseAgent:
     """Helper to instantiate agent class with hybrid mode if applicable."""
-    if issubclass(agent_cls, DQNAgent):
-        return agent_cls()
     if issubclass(agent_cls, HybridQSARSAAgent):
         return agent_cls(mode=hybrid_mode)
     return agent_cls()
@@ -186,18 +175,14 @@ def load_agent_policy(
     )
     if cp_path.exists():
         agent.load(str(cp_path))
-        if isinstance(agent, DQNAgent):
-            arch_name = "DQNAgent (Dueling Double DQN)"
-            print(f"[AI Player] Loaded neural policy ({arch_name}) from {cp_path}.")
+        arch_name = "HybridAgent" if isinstance(agent, (HybridAgent, HybridQSARSAAgent)) else "TabularQAgent"
+        if len(getattr(agent, "q_table", {})) == 0:
+            print(
+                f"[AI Player] Warning: Loaded '{cp_path}' but Q-table has 0 states (empty/uninitialized policy)."
+            )
         else:
-            arch_name = "HybridAgent" if isinstance(agent, (HybridAgent, HybridQSARSAAgent)) else "TabularQAgent"
-            if len(getattr(agent, "q_table", {})) == 0:
-                print(
-                    f"[AI Player] Warning: Loaded '{cp_path}' but Q-table has 0 states (empty/uninitialized policy)."
-                )
-            else:
-                print(
-                    f"[AI Player] Loaded {mode.upper()} {reward.upper()} [{variant.upper()}] "
+            print(
+                f"[AI Player] Loaded {mode.upper()} {reward.upper()} [{variant.upper()}] "
                     f"({arch_name}) from {cp_path} ({len(agent.q_table)} states)."
                 )
     else:
@@ -212,8 +197,8 @@ def parse_args() -> argparse.Namespace:
         "--agent",
         type=str,
         default="auto",
-        choices=["auto", "tabular", "hybrid", "tabular_q", "hybrid_agent", "dqn", "dqn_agent"],
-        help="Agent architecture to use: 'tabular', 'hybrid', 'dqn', or 'auto' (default: 'auto')",
+        choices=["auto", "tabular", "hybrid", "tabular_q", "hybrid_agent"],
+        help="Agent architecture to use: 'tabular', 'hybrid', or 'auto' (default: 'auto')",
     )
     parser.add_argument(
         "--hybrid-mode",
@@ -288,11 +273,8 @@ def play_autonomous(
     explicit_checkpoint = checkpoint_path
 
     discretizer = MarioStateDiscretizer()
-    vector_extractor = ContinuousStateExtractor()
 
     def get_agent_state(rs):
-        if isinstance(agent, DQNAgent):
-            return vector_extractor.extract(rs)
         return discretizer.discretize(rs)
 
     # Determine initial checkpoint and agent class
@@ -320,9 +302,7 @@ def play_autonomous(
     cfg = get_level(current_level)
     items_total = len(getattr(env, "items", []))
 
-    if isinstance(agent, DQNAgent):
-        agent_display_name = "DQNAgent (Dueling Double DQN)"
-    elif isinstance(agent, (HybridAgent, HybridQSARSAAgent)):
+    if isinstance(agent, (HybridAgent, HybridQSARSAAgent)):
         agent_display_name = f"HybridAgent (Hybrid Q-SARSA: {current_hybrid_mode})"
     else:
         agent_display_name = "TabularQAgent (Pure Q-Learning)"
