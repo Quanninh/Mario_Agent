@@ -50,27 +50,35 @@ Directly indexing a lookup table with floating-point values leads to an infinite
 
 Furthermore, using **absolute global coordinates** ($x_{\text{world}}$) destroys level-to-level generalization. The `MarioStateDiscretizer` discards absolute coordinates in favor of **relative hazard proximity features**.
 
-### 2.2 Feature Representation (The 7-Tuple)
-Every continuous `RawState` is projected into a compact, discrete 7-tuple:
+### 2.2 Feature Representation (The 15-Tuple)
+Every continuous `RawState` is projected into a compact, hashable discrete 15-tuple:
 
-$$\mathcal{S} = \langle \text{is\_grounded}, \; V_{y\text{-sign}}, \; \text{Obstacle}_{\text{dist}}, \; \text{Obstacle}_{\text{height}}, \; \text{Pit}_{\text{dist}}, \; \text{Ghost}_{\text{dist}}, \; \text{Ghost}_{\text{alt}} \rangle$$
+$$\mathcal{S} = \langle \text{grounded}, \; \text{vy}, \; \text{obs\_dist}, \; \text{obs\_height}, \; \text{pit\_dist}, \; \text{ghost\_dist}, \; \text{ghost\_alt}, \; \text{laser}, \; \text{wisp}, \; \text{crouch}, \; \text{double\_jump}, \; \text{monster}, \; \text{pit\_width}, \; \text{ghost\_vx}, \; \text{vx} \rangle$$
 
-| Feature | Type / Range | Partition Logic & Thresholds | Physical & Navigational Meaning |
-| :--- | :--- | :--- | :--- |
-| **`is_grounded`** | `0` or `1` | `1 if raw_state.is_grounded else 0` | Informs the agent if a jump can be initiated, preventing invalid mid-air jump attempts. |
-| **`vy_sign`** | `-1, 0, 1` | `1` if $v_y < -0.1$ (ascending jump in Pygame coordinates)<br>`-1` if $v_y > 0.1$ (falling downwards)<br>`0` otherwise (flat / grounded) | Distinguishes upward jump trajectory from downward descent. |
-| **`obstacle_dist`** | `0, 1, 2, 3` | `0`: `NONE` ($> 80\text{ px}$, $< 0\text{ px}$, or obstacle already cleared vertically)<br>`1`: `FAR` ($40\text{--}80\text{ px}$)<br>`2`: `CLOSE` ($15\text{--}40\text{ px}$)<br>`3`: `IMMEDIATE` ($\le 15\text{ px}$) | Resolves **perceptual aliasing**. If Hoá's feet are at or above the tombstone top ($\text{feet} \le 320 - h + 2\text{px}$), the obstacle is treated as cleared (`0 = NONE`). |
-| **`obstacle_height`** | `0` or `1` | `0`: `LOW / NONE` ($\le 50\text{ px}$ or cleared)<br>`1`: `HIGH` ($> 50\text{ px}$) | Calibrated for level heights ($44\text{--}68\text{ px}$): $44\text{--}48\text{ px}$ tombstones are `0 = Low`, while $56\text{--}68\text{ px}$ tombstones are `1 = High`. |
-| **`pit_dist`** | `0, 1, 2` | `0`: `NONE` ($> 80\text{ px}$ or $< 0\text{ px}$ / no pit)<br>`1`: `FAR` ($32\text{--}80\text{ px}$, approach zone)<br>`2`: `IMMEDIATE` ($\le 32\text{ px}$, safe take-off zone) | Calibrated for $65\text{--}75\text{ px}$ wide grave pits to ensure Hoá initiates jumps within the safe take-off window without falling short. |
-| **`ghost_dist`** | `0, 1, 2` | `0`: `NONE` ($> 80\text{ px}$, $< 0\text{ px}$, or vertically cleared)<br>`1`: `FAR` ($35\text{--}80\text{ px}$)<br>`2`: `CLOSE` ($\le 35\text{ px}$, avoidance zone) | Provides sensory perception of floating ghosts in Levels 4 & 5, resolving lethal ghost collision aliasing. |
-| **`ghost_alt`** | `0` or `1` | `0`: `LOW / NONE` ($y_{\text{ghost}} \ge \text{floor\_y} - 60\text{px}$)<br>`1`: `HIGH` ($y_{\text{ghost}} < \text{floor\_y} - 60\text{px}$) | Distinguishes whether Hoá must jump over a low ghost (`0`) or stay grounded and walk under a high ghost (`1`). |
+| Index | Feature | Type / Range | Partition Logic & Thresholds | Physical & Navigational Meaning |
+| :--- | :--- | :--- | :--- | :--- |
+| `0` | **`grounded_bin`** | `0, 1` | `1` if `raw_state.is_grounded` else `0` | Informs the agent if a grounded takeoff jump can be initiated. |
+| `1` | **`vy_bin`** | `-1, 0, 1` | `1` if $v_y < -0.1$ (ascending)<br>`-1` if $v_y > 0.1$ (falling)<br>`0` otherwise (flat / stationary) | Distinguishes upward jump trajectory from downward descent. |
+| `2` | **`obs_dist_bin`** | `0, 1, 2, 3` | `0`: `NONE` ($> 80\text{ px}$, $< 0\text{ px}$, or vertically cleared)<br>`1`: `FAR` ($45\text{--}80\text{ px}$)<br>`2`: `CLOSE` ($15\text{--}45\text{ px}$)<br>`3`: `IMMEDIATE` ($< 15\text{ px}$) | Resolves **perceptual aliasing**. If Hoá's feet are at or above the obstacle top ($\text{feet} \le 320 - h + 2\text{ px}$), it is treated as cleared (`0`). |
+| `3` | **`obs_height_bin`** | `0, 1` | `0`: `LOW / NONE` ($\le 50\text{ px}$ or cleared)<br>`1`: `HIGH` ($> 50\text{ px}$) | Distinguishes low obstacles from tall obstacles requiring higher/timed leaps. |
+| `4` | **`pit_dist_bin`** | `0, 1, 2, 3` | `0`: `NONE` ($> 100\text{ px}$ or $< 0\text{ px}$)<br>`1`: `FAR` ($(\text{takeoff\_dist}, 100\text{ px}]$)<br>`2`: `IMMEDIATE SAFE` ($\le \text{takeoff\_dist}$)<br>`3`: `IMMEDIATE/IMMINENT FIRE` ($\le \text{takeoff\_dist}$ with active/imminent fire)<br>*(where $\text{takeoff\_dist} = 42\text{ px}$ if $\text{pit\_width} > 70\text{ px}$ else $32\text{ px}$)* | Calibrated for standard and wide/fire grave pits so Hoá initiates jumps within the safe take-off window and waits out active/imminent flames. |
+| `5` | **`ghost_dist_bin`** | `0, 1, 2, 3` | `0`: `NONE` ($> 80\text{ px}$ or $< 0\text{ px}$)<br>`1`: `FAR` ($35 < d \le 80\text{ px}$)<br>`2`: `CLOSE` ($0 < d \le 35\text{ px}$)<br>`3`: `OVERLAP` ($d = 0\text{ px}$) | Provides sensory perception of floating ghosts, distinguishing approach, takeoff, and horizontal overlap. |
+| `6` | **`ghost_alt_bin`** | `0, 1` | `1`: `HIGH` (`ghost_dist_bin != 0`, `ghost_y > 0`, and $\text{ghost\_y} + 28 \le \text{player\_y} - 4\text{ px}$)<br>`0`: `LOW / NONE` | Distinguishes whether Hoá must jump over a low ghost (`0`) or stay grounded / crouch under an overhead ghost (`1`). |
+| `7` | **`laser_bin`** | `0, 1, 2, 3` | Within $75\text{ px}$:<br>`0`: `SAFE / NONE` ($> 75\text{ px}$ or $< 0\text{ px}$)<br>`1`: `OVERHEAD SAFE WINDOW` ($\text{angle} \in [\pi, 2\pi)$)<br>`2`: `GROUND SWEEP DANGER` (`blocking` or $\text{angle} \in [0, \pi)$)<br>`3`: `CLOSING WINDOW` ($\text{angle} \in [\pi, 2\pi)$ entering $[0, \pi)$ within $8$ ticks) | Encodes rotating laser threat phase and lookahead timing. |
+| `8` | **`wisp_bin`** | `0, 1, 2, 3, 4` | Within $65\text{ px}$ (or charging):<br>`0`: `SAFE / NONE`<br>`1`: `INCOMING LOW` (grounded or low arc)<br>`2`: `CHASING BEHIND` (`wisp_dir < 0`)<br>`3`: `INCOMING HIGH` ($\text{wisp\_y} + 6 \le \text{player\_y} - 4\text{ px}$)<br>`4`: `CHARGING` (`wisp_charging` / `wisp_ghost_charging`) | Guides whether to jump over low wisps, walk under high arcs, sprint ahead of chasing wisps, or avoid leaping into a cast. |
+| `9` | **`crouch_bin`** | `0, 1` | `1` if `raw_state.is_crouching` else `0` | Tracks whether Hoá is currently crouching/sliding. |
+| `10` | **`double_jump_bin`** | `0, 1` | `1` if `raw_state.can_double_jump` else `0` | Tracks mid-air double-jump availability. |
+| `11` | **`monster_bin`** | `0, 1, 2, 3` | Within $75\text{ px}$:<br>`0`: `SAFE / NONE`<br>`1`: `AIRBORNE HOP / GENERIC` (`cuong_thi` airborne)<br>`2`: `PAUSED / EMERGING` (`cuong_thi` on ground)<br>`3`: `GROUND SPRINT` (`quy_nhap_trang` or $v_x < -2.0$) | Distinguishes grave monster types and movement phases for jump timing. |
+| `12` | **`pit_width_bin`** | `0, 1` | `1`: `WIDE` (`pit_dist_bin != 0` and $\text{pit\_width} > 70\text{ px}$)<br>`0`: `NONE / NARROW` ($\le 70\text{ px}$) | Signals wide pits requiring earlier takeoff (`42 px`) and full `RIGHT_JUMP` momentum. |
+| `13` | **`ghost_vx_bin`** | `0, 1, 2` | `0`: `NONE / STATIONARY` (`ghost_dist_bin == 0` or $|v_x| \le 0.05$)<br>`1`: `ADVANCING` ($v_x < 0$)<br>`2`: `RETREATING` ($v_x > 0$) | Captures patrolling ghost direction for runway timing near pits. |
+| `14` | **`vx_bin`** | `-1, 0, 1` | `-1`: `MOVING LEFT` ($v_x < -0.5$)<br>`0`: `STATIONARY` ($|v_x| \le 0.5$)<br>`1`: `MOVING RIGHT` ($v_x > 0.5$) | Encodes Hoá's horizontal momentum direction. |
 
 
 ### 2.3 State Space Cardinality Calculation
 
-$$|\mathcal{S}| = 2 \times 3 \times 4 \times 2 \times 3 \times 3 \times 2 = 864 \text{ maximum discrete states}$$
+$$|\mathcal{S}| = 2 \times 3 \times 4 \times 2 \times 4 \times 4 \times 2 \times 4 \times 5 \times 2 \times 2 \times 4 \times 2 \times 3 \times 3 = 8{,}847{,}360 \text{ theoretical states}$$
 
-* **Level Invariance**: In Levels 1–3 where ghosts do not appear, `ghost_dist` and `ghost_alt` collapse to `(0, 0)`, operating at exactly $144$ effective states. In Levels 4–5 with patrolling ghosts, the state space expands up to 864 states, which converges rapidly under tabular Q-learning while remaining fully Markovian.
+* **Sparse Reachability**: Because hazards are spatially localized and most hazard-specific bins collapse to `0` outside their respective threat radii (e.g., in early levels without ghosts, lasers, wisps, or monsters), the Q-table (`defaultdict`) only allocates entries for states actually visited during training.
 
 ---
 
