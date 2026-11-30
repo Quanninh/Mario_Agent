@@ -27,7 +27,7 @@ flowchart TD
     State["Next State S_{t+1}, Reward R_{t+1}"] --> ModeSwitch{"Hybrid Mode Selector"}
     ModeSwitch -->|"mode='linear'"| Linear["Q(σ) Linear Interpolation\nβ · Q(S', A') + (1 - β) · max Q(S', a')"]
     ModeSwitch -->|"mode='expected'"| Expected["Expected SARSA\n(1 - ε) · max Q(S', a') + (ε / |A|) · Σ Q(S', a')"]
-    ModeSwitch -->|"mode='hazard_gated'"| Gated["Hazard-Gated Context-Aware\nNear Pit: Q-Learning | Safe: Linear Blend"]
+    ModeSwitch -->|"mode='hazard_gated'"| Gated["Hazard-Gated Context-Aware\nLethal Hazard: Q-Learning | Safe: Linear Blend"]
 ```
 
 ### 2.1 Paradigm 1: Linear Hybrid Formulation ($Q(\sigma)$ Framework)
@@ -62,9 +62,24 @@ $$\text{TD Target}_{\text{Exp-SARSA}} = r_{t+1} + \gamma \left[ (1 - \epsilon) \
 
 ### 2.3 Paradigm 3: Context-Aware / Hazard-Gated Hybrid
 
-In platformers, hazards are localized. We condition the algorithm choice dynamically on the state's proximity sensors (index 4 `pit_dist_bin` and index 5 `ghost_dist_bin`):
+In platformers, hazards are localized. We condition the algorithm choice dynamically on the next state's five lethal-hazard proximity sensors:
+* Index 4: `pit_dist_bin` (`0`: `NONE`)
+* Index 5: `ghost_dist_bin` (`0`: `NONE`)
+* Index 7: `laser_bin` (`0`: `SAFE`)
+* Index 8: `wisp_bin` (`0`: `SAFE`)
+* Index 11: `monster_bin` (`0`: `SAFE`)
 
-$$\text{Next-Value}(S_{t+1}) = \begin{cases} \max_{a'} Q(S_{t+1}, a'), & \text{if } (\text{pit\_dist} \ne \text{NONE}) \lor (\text{ghost\_dist} \ne \text{NONE}) \quad \text{(Lethal Zone: Q-Learning)} \\ \beta \cdot Q(S_{t+1}, A_{t+1}) + (1 - \beta) \max_{a'} Q(S_{t+1}, a'), & \text{if } (\text{pit\_dist} = \text{NONE}) \land (\text{ghost\_dist} = \text{NONE}) \quad \text{(Safe Corridor: Blend)} \end{cases}$$
+Let $\text{Hazard}(S_{t+1})$ denote whether any lethal hazard sensor is active in $S_{t+1}$ (missing indices default to `0`):
+
+$$\text{Hazard}(S_{t+1}) \equiv (\text{pit\_dist\_bin} \ne 0) \lor (\text{ghost\_dist\_bin} \ne 0) \lor (\text{laser\_bin} \ne 0) \lor (\text{wisp\_bin} \ne 0) \lor (\text{monster\_bin} \ne 0)$$
+
+The TD target is then:
+
+$$\text{TD Target}_{\text{Hazard-Gated}} = r_{t+1} + \gamma \cdot Q(S_{t+1})$$
+
+where:
+
+$$Q(S_{t+1}) = \begin{cases} \max_{a'} Q(S_{t+1}, a'), & \text{if } \text{Hazard}(S_{t+1}) \quad \text{(Lethal Zone: Pure Q-Learning)} \\ \beta \cdot Q(S_{t+1}, A_{t+1}) + (1 - \beta) \max_{a'} Q(S_{t+1}, a'), & \text{otherwise} \quad \text{(Safe Corridor: Linear Blend)} \end{cases}$$
 
 ---
 

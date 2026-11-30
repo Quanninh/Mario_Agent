@@ -98,31 +98,41 @@ flowchart TD
 
 #### Mathematical Formulation
 
-$$r_{t+1} = r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\text{reached\_goal}} + r_{\text{pit}} \cdot \mathbb{I}_{\text{fell\_in\_pit}} + r_{\text{ghost}} \cdot \mathbb{I}_{\text{hit\_ghost}} + r_{\text{obstacle}} \cdot \mathbb{I}_{\text{hit\_obstacle}} + r_{\text{item}} \cdot \mathbb{I}_{\text{collected\_item}} + r_{\text{step}}$$
+$$r_{t+1} = r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\text{reached\_goal}} + r_{\text{death}} \cdot \mathbb{I}_{\text{died}} + r_{\text{obstacle}} \cdot \mathbb{I}_{\text{hit\_obstacle}} + r_{\text{item}} \cdot \mathbb{I}_{\text{collected\_item}} + r_{\text{step}} + r_{\text{unnecessary\_jump}} + r_{\text{timing}} + r_{\text{timeout}}$$
 
-#### Key Architectural Features:
-1. **Asymmetric Horizontal Progress ($r_{\text{progress}}$)**:
-   $$r_{\text{progress}}(\Delta x) = \begin{cases} w_{\text{progress}} \cdot \Delta x = 1.0 \cdot \Delta x, & \text{if } \Delta x > 0 \\ w_{\text{regress}} \cdot \Delta x = 1.5 \cdot \Delta x, & \text{if } \Delta x \le 0 \end{cases}$$
-   * **Problem solved**: In symmetric systems ($+1.0$ forward, $-1.0$ backward), agents can oscillate back-and-forth without penalty. Asymmetric regression penalty ($1.5 \times$) makes retreating mathematically unprofitable.
+#### Key Architectural Features & Default Configuration:
+1. **Horizontal Progress / Regression Shaping ($r_{\text{progress}}$)**:
+   - Default mode (`use_max_x = False`):
+     $$r_{\text{progress}}(\Delta x) = \begin{cases} w_{\text{progress}} \cdot \Delta x = 1.0 \cdot \Delta x, & \text{if } \Delta x > 0 \\ w_{\text{regress}} \cdot \Delta x = 1.0 \cdot \Delta x, & \text{if } \Delta x \le 0 \end{cases}$$
+   - Optional frontier mode (`use_max_x = True`): rewards only new forward frontier progress $\max(0, x_{t+1} - x_{\max})$ with $w_{\text{progress}} = 1.0$, and penalizes backward steps ($\Delta x < 0$) by $w_{\text{regress}} \cdot \Delta x$.
 2. **Terminal Goal Bonus ($r_{\text{goal}} = +200.0$)**:
-   Establishes a high-value global attractor that anchors the Bellman backups across preceding states when reaching Hoá's home.
-3. **Pit Fall Penalty ($r_{\text{pit}} = -75.0$)**:
-   Severely punishes falling into open grave pits, driving negative value propagation back into the pre-pit jump states.
-4. **Ghost Collision Death Penalty ($r_{\text{ghost}} = -75.0$)**:
-   Severely punishes touching floating ghosts in Levels 4 & 5, ensuring the agent learns to jump over low ghosts or walk under high ghosts.
-5. **Warmth Item Collection Bonus ($r_{\text{item}} = +25.0$)**:
-   Provides an explicit positive incentive upon collecting warmth items along the journey.
-6. **Obstacle Collision Penalty ($r_{\text{obstacle}} = -3.0$)**:
-   Teaches the agent that running into the side of a tombstone delays forward progress compared to clearing it via a jump.
-7. **Living Cost ($r_{\text{step}} = -0.1$)**:
+   Establishes a high-value global attractor when reaching Hoá's home (`events.reached_goal`).
+3. **Unified Death Penalty ($r_{\text{death}} = -75.0$)**:
+   Checked once per step across all lethal hazards (`fell_in_pit`, `hit_ghost`, `hit_fire`, `hit_laser`, `hit_wisp`, `hit_monster`, `died`, `is_death`), preventing double-counting when simultaneous hazard flags fire. Optional per-hazard overrides (`pit_penalty`, `ghost_penalty`, `fire_penalty`, `laser_penalty`, `wisp_penalty`, `monster_penalty`) default to `death_penalty`.
+4. **Warmth Item Collection Bonus ($r_{\text{item}} = +30.0$)**:
+   Provides an explicit positive incentive upon collecting warmth/garlic items (`events.collected_item`).
+5. **Obstacle Collision Penalty ($r_{\text{obstacle}} = -3.0$)**:
+   Applied only when `events.hit_obstacle` occurs while grounded or descending (`prev_state.is_grounded or prev_state.velocity_y >= 0.0`), so upward leaps clearing the top of an obstacle are not penalized.
+6. **Living Cost ($r_{\text{step}} = -0.1$)**:
    Applies a minor penalty every tick, deterring hesitation, standing still (`Action.STAY`), or excessive stalling.
+7. **Takeoff-Only Unnecessary Jump Penalty ($r_{\text{unnecessary\_jump}} = -1.5$)**:
+   Evaluated strictly on grounded takeoff (`prev_state.is_grounded` and `action in {JUMP, RIGHT_JUMP}`). Penalizes jumping when no obstacle ($\le 50.0\text{ px}$), pit ($\le 45.0\text{ px}$), low/non-cleared ghost ($\le 80.0\text{ px}$), laser ($\le 75.0\text{ px}$), low/non-cleared wisp ($\le 65.0\text{ px}$), or monster ($\le 75.0\text{ px}$) is within threat distance; mid-air frames are never penalized.
+8. **Dynamic Timing & Kinematics Guidance ($r_{\text{timing}}$, Levels 4–8, non-death steps)**:
+   - **Rotating Laser** ($\le 75.0\text{ px}$): `laser_danger_penalty = -3.0` on `RIGHT`/`RIGHT_JUMP` when blocking, sweeping the floor, or closing the skyward window within `laser_lookahead_ticks = 8`.
+   - **Patrolling Ghost over Pit** ($\text{dist\_ghost} \le 80.0\text{ px}$, $\text{dist\_pit} \le 85.0\text{ px}$): `ghost_advance_penalty = -3.0` on `JUMP`/`RIGHT_JUMP` if `ghost_vx < 0`, or `evasion_bonus = +1.5` if `ghost_vx > 0`.
+   - **Grave Monsters** ($\le 75.0\text{ px}$): for `quy_nhap_trang`, `monster_ground_rush_penalty = -3.0` on grounded `STAY`/`CROUCH`/`RIGHT` and `evasion_bonus = +1.5` on `JUMP`/`RIGHT_JUMP`; for `cuong_thi`, `monster_airborne_jump_penalty = -3.0` on `JUMP`/`RIGHT_JUMP` while airborne and `evasion_bonus = +1.5` on grounded `JUMP`/`RIGHT_JUMP` when paused on ground.
+   - **Fire Pit & Wide-Pit Timing** ($\le 45.0\text{ px}$): `laser_danger_penalty = -3.0` on `RIGHT`/`RIGHT_JUMP`/`JUMP` when fire is active/warning/imminent; for safe wide pits ($\text{pit\_width} > 70.0\text{ px}$, grounded, $\text{dist\_pit} \le 35.0\text{ px}$), `evasion_bonus = +1.5` on `RIGHT_JUMP` and `-3.0` on `RIGHT` within $12.0\text{ px}$.
+   - **Will-o'-the-Wisp** ($\le 65.0\text{ px}$): `wisp_danger_penalty = -3.0` / `evasion_bonus = +1.5` based on chasing direction, overhead arc clearance, and ground-rolling trajectory, plus $0.5 \times \text{wisp\_danger\_penalty} = -1.5$ on `RIGHT_JUMP` when `wisp_charging` is active.
+9. **Timeout Penalty ($r_{\text{timeout}} = -100.0$)**:
+   Applied when `done` is `True` without `reached_goal` or `is_death`.
 
 ---
 
 ### 3.3 Strategy 2: `SparseRewardStrategy` (Evaluation Baseline)
 
-* **Formulation**:
-  $$r_{t+1} = \begin{cases} +100.0, & \text{if reached\_goal} \\ -50.0, & \text{if fell\_in\_pit} \\ 0.0, & \text{otherwise} \end{cases}$$
+* **Formulation** (checked in priority order):
+  $$r_{t+1} = \begin{cases} +100.0, & \text{if } \text{reached\_goal} \\ -50.0, & \text{if } \text{fell\_in\_pit} \lor \text{hit\_ghost} \lor \text{hit\_fire} \lor \text{hit\_laser} \lor \text{hit\_wisp} \lor \text{hit\_monster} \\ +10.0, & \text{if } \text{collected\_item} \\ 0.0, & \text{otherwise} \end{cases}$$
+  *(Each hazard penalty defaults to `death_penalty = -50.0` and supports per-hazard overrides.)*
 * **Purpose**: Serves as the unshaped RL theoretical benchmark.
 * **Characteristics**: Zero risk of reward hacking, but suffers from the **Credit Assignment Problem**. Mario receives no guidance during mid-level traversal, making learning extremely slow.
 
@@ -131,7 +141,16 @@ $$r_{t+1} = r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\t
 ### 3.4 Strategy 3: `DenseRewardStrategy` (Evaluation Ablation)
 
 * **Formulation**:
-  $$r_{t+1} = 1.2 \cdot (\text{dist\_to\_goal}_{t} - \text{dist\_to\_goal}_{t+1}) + r_{\text{terminal}} + r_{\text{idle}}$$
+  $$r_{t+1} = 1.2 \cdot (\text{dist\_to\_goal}_{t} - \text{dist\_to\_goal}_{t+1}) + r_{\text{events}} + r_{\text{jump}} + r_{\text{idle}} + r_{\text{timeout}}$$
+  where defaults are:
+  * `progress_mult = 1.2`
+  * `goal_bonus = +150.0`
+  * `death_penalty = -60.0` (applied additively per triggered hazard: `fell_in_pit`, `hit_ghost`, `hit_fire`, `hit_laser`, `hit_wisp`, `hit_monster`)
+  * `obstacle_penalty = -2.0` (`hit_obstacle`)
+  * `item_bonus = +30.0` (`collected_item`)
+  * `jump_penalty = -0.75` (`prev_state.is_grounded` and `action in {JUMP, RIGHT_JUMP}`)
+  * `idle_penalty = -0.15` (`|dx| < 0.05`)
+  * `timeout_penalty = -40.0` (`done` without `reached_goal` or hazard death)
 * **Purpose**: Tests aggressive continuous shaping based on Euclidean distance reduction to the flagpole.
 * **Characteristics**: Produces fast initial forward movement, but can cause greedy local traps (e.g., Mario rushes directly toward obstacles rather than timing jumps early).
 
