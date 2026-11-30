@@ -50,27 +50,35 @@ Directly indexing a lookup table with floating-point values leads to an infinite
 
 Furthermore, using **absolute global coordinates** ($x_{\text{world}}$) destroys level-to-level generalization. The `MarioStateDiscretizer` discards absolute coordinates in favor of **relative hazard proximity features**.
 
-### 2.2 Feature Representation (The 7-Tuple)
-Every continuous `RawState` is projected into a compact, discrete 7-tuple:
+### 2.2 Feature Representation (The 15-Tuple)
+Every continuous `RawState` is projected into a compact, hashable discrete 15-tuple:
 
-$$\mathcal{S} = \langle \text{is\_grounded}, \; V_{y\text{-sign}}, \; \text{Obstacle}_{\text{dist}}, \; \text{Obstacle}_{\text{height}}, \; \text{Pit}_{\text{dist}}, \; \text{Ghost}_{\text{dist}}, \; \text{Ghost}_{\text{alt}} \rangle$$
+$$\mathcal{S} = \langle \text{grounded}, \; \text{vy}, \; \text{obs\_dist}, \; \text{obs\_height}, \; \text{pit\_dist}, \; \text{ghost\_dist}, \; \text{ghost\_alt}, \; \text{laser}, \; \text{wisp}, \; \text{crouch}, \; \text{double\_jump}, \; \text{monster}, \; \text{pit\_width}, \; \text{ghost\_vx}, \; \text{vx} \rangle$$
 
-| Feature | Type / Range | Partition Logic & Thresholds | Physical & Navigational Meaning |
-| :--- | :--- | :--- | :--- |
-| **`is_grounded`** | `0` or `1` | `1 if raw_state.is_grounded else 0` | Informs the agent if a jump can be initiated, preventing invalid mid-air jump attempts. |
-| **`vy_sign`** | `-1, 0, 1` | `1` if $v_y < -0.1$ (ascending jump in Pygame coordinates)<br>`-1` if $v_y > 0.1$ (falling downwards)<br>`0` otherwise (flat / grounded) | Distinguishes upward jump trajectory from downward descent. |
-| **`obstacle_dist`** | `0, 1, 2, 3` | `0`: `NONE` ($> 80\text{ px}$, $< 0\text{ px}$, or obstacle already cleared vertically)<br>`1`: `FAR` ($40\text{--}80\text{ px}$)<br>`2`: `CLOSE` ($15\text{--}40\text{ px}$)<br>`3`: `IMMEDIATE` ($\le 15\text{ px}$) | Resolves **perceptual aliasing**. If Hoá's feet are at or above the tombstone top ($\text{feet} \le 320 - h + 2\text{px}$), the obstacle is treated as cleared (`0 = NONE`). |
-| **`obstacle_height`** | `0` or `1` | `0`: `LOW / NONE` ($\le 50\text{ px}$ or cleared)<br>`1`: `HIGH` ($> 50\text{ px}$) | Calibrated for level heights ($44\text{--}68\text{ px}$): $44\text{--}48\text{ px}$ tombstones are `0 = Low`, while $56\text{--}68\text{ px}$ tombstones are `1 = High`. |
-| **`pit_dist`** | `0, 1, 2` | `0`: `NONE` ($> 80\text{ px}$ or $< 0\text{ px}$ / no pit)<br>`1`: `FAR` ($32\text{--}80\text{ px}$, approach zone)<br>`2`: `IMMEDIATE` ($\le 32\text{ px}$, safe take-off zone) | Calibrated for $65\text{--}75\text{ px}$ wide grave pits to ensure Hoá initiates jumps within the safe take-off window without falling short. |
-| **`ghost_dist`** | `0, 1, 2` | `0`: `NONE` ($> 80\text{ px}$, $< 0\text{ px}$, or vertically cleared)<br>`1`: `FAR` ($35\text{--}80\text{ px}$)<br>`2`: `CLOSE` ($\le 35\text{ px}$, avoidance zone) | Provides sensory perception of floating ghosts in Levels 4 & 5, resolving lethal ghost collision aliasing. |
-| **`ghost_alt`** | `0` or `1` | `0`: `LOW / NONE` ($y_{\text{ghost}} \ge \text{floor\_y} - 60\text{px}$)<br>`1`: `HIGH` ($y_{\text{ghost}} < \text{floor\_y} - 60\text{px}$) | Distinguishes whether Hoá must jump over a low ghost (`0`) or stay grounded and walk under a high ghost (`1`). |
+| Index | Feature | Type / Range | Partition Logic & Thresholds | Physical & Navigational Meaning |
+| :--- | :--- | :--- | :--- | :--- |
+| `0` | **`grounded_bin`** | `0, 1` | `1` if `raw_state.is_grounded` else `0` | Informs the agent if a grounded takeoff jump can be initiated. |
+| `1` | **`vy_bin`** | `-1, 0, 1` | `1` if $v_y < -0.1$ (ascending)<br>`-1` if $v_y > 0.1$ (falling)<br>`0` otherwise (flat / stationary) | Distinguishes upward jump trajectory from downward descent. |
+| `2` | **`obs_dist_bin`** | `0, 1, 2, 3` | `0`: `NONE` ($> 80\text{ px}$, $< 0\text{ px}$, or vertically cleared)<br>`1`: `FAR` ($45\text{--}80\text{ px}$)<br>`2`: `CLOSE` ($15\text{--}45\text{ px}$)<br>`3`: `IMMEDIATE` ($< 15\text{ px}$) | Resolves **perceptual aliasing**. If Hoá's feet are at or above the obstacle top ($\text{feet} \le 320 - h + 2\text{ px}$), it is treated as cleared (`0`). |
+| `3` | **`obs_height_bin`** | `0, 1` | `0`: `LOW / NONE` ($\le 50\text{ px}$ or cleared)<br>`1`: `HIGH` ($> 50\text{ px}$) | Distinguishes low obstacles from tall obstacles requiring higher/timed leaps. |
+| `4` | **`pit_dist_bin`** | `0, 1, 2, 3` | `0`: `NONE` ($> 100\text{ px}$ or $< 0\text{ px}$)<br>`1`: `FAR` ($(\text{takeoff\_dist}, 100\text{ px}]$)<br>`2`: `IMMEDIATE SAFE` ($\le \text{takeoff\_dist}$)<br>`3`: `IMMEDIATE/IMMINENT FIRE` ($\le \text{takeoff\_dist}$ with active/imminent fire)<br>*(where $\text{takeoff\_dist} = 42\text{ px}$ if $\text{pit\_width} > 70\text{ px}$ else $32\text{ px}$)* | Calibrated for standard and wide/fire grave pits so Hoá initiates jumps within the safe take-off window and waits out active/imminent flames. |
+| `5` | **`ghost_dist_bin`** | `0, 1, 2, 3` | `0`: `NONE` ($> 80\text{ px}$ or $< 0\text{ px}$)<br>`1`: `FAR` ($35 < d \le 80\text{ px}$)<br>`2`: `CLOSE` ($0 < d \le 35\text{ px}$)<br>`3`: `OVERLAP` ($d = 0\text{ px}$) | Provides sensory perception of floating ghosts, distinguishing approach, takeoff, and horizontal overlap. |
+| `6` | **`ghost_alt_bin`** | `0, 1` | `1`: `HIGH` (`ghost_dist_bin != 0`, `ghost_y > 0`, and $\text{ghost\_y} + 28 \le \text{player\_y} - 4\text{ px}$)<br>`0`: `LOW / NONE` | Distinguishes whether Hoá must jump over a low ghost (`0`) or stay grounded / crouch under an overhead ghost (`1`). |
+| `7` | **`laser_bin`** | `0, 1, 2, 3` | Within $75\text{ px}$:<br>`0`: `SAFE / NONE` ($> 75\text{ px}$ or $< 0\text{ px}$)<br>`1`: `OVERHEAD SAFE WINDOW` ($\text{angle} \in [\pi, 2\pi)$)<br>`2`: `GROUND SWEEP DANGER` (`blocking` or $\text{angle} \in [0, \pi)$)<br>`3`: `CLOSING WINDOW` ($\text{angle} \in [\pi, 2\pi)$ entering $[0, \pi)$ within $8$ ticks) | Encodes rotating laser threat phase and lookahead timing. |
+| `8` | **`wisp_bin`** | `0, 1, 2, 3, 4` | Within $65\text{ px}$ (or charging):<br>`0`: `SAFE / NONE`<br>`1`: `INCOMING LOW` (grounded or low arc)<br>`2`: `CHASING BEHIND` (`wisp_dir < 0`)<br>`3`: `INCOMING HIGH` ($\text{wisp\_y} + 6 \le \text{player\_y} - 4\text{ px}$)<br>`4`: `CHARGING` (`wisp_charging` / `wisp_ghost_charging`) | Guides whether to jump over low wisps, walk under high arcs, sprint ahead of chasing wisps, or avoid leaping into a cast. |
+| `9` | **`crouch_bin`** | `0, 1` | `1` if `raw_state.is_crouching` else `0` | Tracks whether Hoá is currently crouching/sliding. |
+| `10` | **`double_jump_bin`** | `0, 1` | `1` if `raw_state.can_double_jump` else `0` | Tracks mid-air double-jump availability. |
+| `11` | **`monster_bin`** | `0, 1, 2, 3` | Within $75\text{ px}$:<br>`0`: `SAFE / NONE`<br>`1`: `AIRBORNE HOP / GENERIC` (`cuong_thi` airborne)<br>`2`: `PAUSED / EMERGING` (`cuong_thi` on ground)<br>`3`: `GROUND SPRINT` (`quy_nhap_trang` or $v_x < -2.0$) | Distinguishes grave monster types and movement phases for jump timing. |
+| `12` | **`pit_width_bin`** | `0, 1` | `1`: `WIDE` (`pit_dist_bin != 0` and $\text{pit\_width} > 70\text{ px}$)<br>`0`: `NONE / NARROW` ($\le 70\text{ px}$) | Signals wide pits requiring earlier takeoff (`42 px`) and full `RIGHT_JUMP` momentum. |
+| `13` | **`ghost_vx_bin`** | `0, 1, 2` | `0`: `NONE / STATIONARY` (`ghost_dist_bin == 0` or $|v_x| \le 0.05$)<br>`1`: `ADVANCING` ($v_x < 0$)<br>`2`: `RETREATING` ($v_x > 0$) | Captures patrolling ghost direction for runway timing near pits. |
+| `14` | **`vx_bin`** | `-1, 0, 1` | `-1`: `MOVING LEFT` ($v_x < -0.5$)<br>`0`: `STATIONARY` ($|v_x| \le 0.5$)<br>`1`: `MOVING RIGHT` ($v_x > 0.5$) | Encodes Hoá's horizontal momentum direction. |
 
 
 ### 2.3 State Space Cardinality Calculation
 
-$$|\mathcal{S}| = 2 \times 3 \times 4 \times 2 \times 3 \times 3 \times 2 = 864 \text{ maximum discrete states}$$
+$$|\mathcal{S}| = 2 \times 3 \times 4 \times 2 \times 4 \times 4 \times 2 \times 4 \times 5 \times 2 \times 2 \times 4 \times 2 \times 3 \times 3 = 8{,}847{,}360 \text{ theoretical states}$$
 
-* **Level Invariance**: In Levels 1–3 where ghosts do not appear, `ghost_dist` and `ghost_alt` collapse to `(0, 0)`, operating at exactly $144$ effective states. In Levels 4–5 with patrolling ghosts, the state space expands up to 864 states, which converges rapidly under tabular Q-learning while remaining fully Markovian.
+* **Sparse Reachability**: Because hazards are spatially localized and most hazard-specific bins collapse to `0` outside their respective threat radii (e.g., in early levels without ghosts, lasers, wisps, or monsters), the Q-table (`defaultdict`) only allocates entries for states actually visited during training.
 
 ---
 
@@ -98,31 +106,41 @@ flowchart TD
 
 #### Mathematical Formulation
 
-$$r_{t+1} = r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\text{reached\_goal}} + r_{\text{pit}} \cdot \mathbb{I}_{\text{fell\_in\_pit}} + r_{\text{ghost}} \cdot \mathbb{I}_{\text{hit\_ghost}} + r_{\text{obstacle}} \cdot \mathbb{I}_{\text{hit\_obstacle}} + r_{\text{item}} \cdot \mathbb{I}_{\text{collected\_item}} + r_{\text{step}}$$
+$$r_{t+1} = r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\text{reached\_goal}} + r_{\text{death}} \cdot \mathbb{I}_{\text{died}} + r_{\text{obstacle}} \cdot \mathbb{I}_{\text{hit\_obstacle}} + r_{\text{item}} \cdot \mathbb{I}_{\text{collected\_item}} + r_{\text{step}} + r_{\text{unnecessary\_jump}} + r_{\text{timing}} + r_{\text{timeout}}$$
 
-#### Key Architectural Features:
-1. **Asymmetric Horizontal Progress ($r_{\text{progress}}$)**:
-   $$r_{\text{progress}}(\Delta x) = \begin{cases} w_{\text{progress}} \cdot \Delta x = 1.0 \cdot \Delta x, & \text{if } \Delta x > 0 \\ w_{\text{regress}} \cdot \Delta x = 1.5 \cdot \Delta x, & \text{if } \Delta x \le 0 \end{cases}$$
-   * **Problem solved**: In symmetric systems ($+1.0$ forward, $-1.0$ backward), agents can oscillate back-and-forth without penalty. Asymmetric regression penalty ($1.5 \times$) makes retreating mathematically unprofitable.
+#### Key Architectural Features & Default Configuration:
+1. **Horizontal Progress / Regression Shaping ($r_{\text{progress}}$)**:
+   - Default mode (`use_max_x = False`):
+     $$r_{\text{progress}}(\Delta x) = \begin{cases} w_{\text{progress}} \cdot \Delta x = 1.0 \cdot \Delta x, & \text{if } \Delta x > 0 \\ w_{\text{regress}} \cdot \Delta x = 1.0 \cdot \Delta x, & \text{if } \Delta x \le 0 \end{cases}$$
+   - Optional frontier mode (`use_max_x = True`): rewards only new forward frontier progress $\max(0, x_{t+1} - x_{\max})$ with $w_{\text{progress}} = 1.0$, and penalizes backward steps ($\Delta x < 0$) by $w_{\text{regress}} \cdot \Delta x$.
 2. **Terminal Goal Bonus ($r_{\text{goal}} = +200.0$)**:
-   Establishes a high-value global attractor that anchors the Bellman backups across preceding states when reaching Hoá's home.
-3. **Pit Fall Penalty ($r_{\text{pit}} = -75.0$)**:
-   Severely punishes falling into open grave pits, driving negative value propagation back into the pre-pit jump states.
-4. **Ghost Collision Death Penalty ($r_{\text{ghost}} = -75.0$)**:
-   Severely punishes touching floating ghosts in Levels 4 & 5, ensuring the agent learns to jump over low ghosts or walk under high ghosts.
-5. **Warmth Item Collection Bonus ($r_{\text{item}} = +25.0$)**:
-   Provides an explicit positive incentive upon collecting warmth items along the journey.
-6. **Obstacle Collision Penalty ($r_{\text{obstacle}} = -3.0$)**:
-   Teaches the agent that running into the side of a tombstone delays forward progress compared to clearing it via a jump.
-7. **Living Cost ($r_{\text{step}} = -0.1$)**:
+   Establishes a high-value global attractor when reaching Hoá's home (`events.reached_goal`).
+3. **Unified Death Penalty ($r_{\text{death}} = -75.0$)**:
+   Checked once per step across all lethal hazards (`fell_in_pit`, `hit_ghost`, `hit_fire`, `hit_laser`, `hit_wisp`, `hit_monster`, `died`, `is_death`), preventing double-counting when simultaneous hazard flags fire. Optional per-hazard overrides (`pit_penalty`, `ghost_penalty`, `fire_penalty`, `laser_penalty`, `wisp_penalty`, `monster_penalty`) default to `death_penalty`.
+4. **Warmth Item Collection Bonus ($r_{\text{item}} = +30.0$)**:
+   Provides an explicit positive incentive upon collecting warmth/garlic items (`events.collected_item`).
+5. **Obstacle Collision Penalty ($r_{\text{obstacle}} = -3.0$)**:
+   Applied only when `events.hit_obstacle` occurs while grounded or descending (`prev_state.is_grounded or prev_state.velocity_y >= 0.0`), so upward leaps clearing the top of an obstacle are not penalized.
+6. **Living Cost ($r_{\text{step}} = -0.1$)**:
    Applies a minor penalty every tick, deterring hesitation, standing still (`Action.STAY`), or excessive stalling.
+7. **Takeoff-Only Unnecessary Jump Penalty ($r_{\text{unnecessary\_jump}} = -1.5$)**:
+   Evaluated strictly on grounded takeoff (`prev_state.is_grounded` and `action in {JUMP, RIGHT_JUMP}`). Penalizes jumping when no obstacle ($\le 50.0\text{ px}$), pit ($\le 45.0\text{ px}$), low/non-cleared ghost ($\le 80.0\text{ px}$), laser ($\le 75.0\text{ px}$), low/non-cleared wisp ($\le 65.0\text{ px}$), or monster ($\le 75.0\text{ px}$) is within threat distance; mid-air frames are never penalized.
+8. **Dynamic Timing & Kinematics Guidance ($r_{\text{timing}}$, Levels 4–8, non-death steps)**:
+   - **Rotating Laser** ($\le 75.0\text{ px}$): `laser_danger_penalty = -3.0` on `RIGHT`/`RIGHT_JUMP` when blocking, sweeping the floor, or closing the skyward window within `laser_lookahead_ticks = 8`.
+   - **Patrolling Ghost over Pit** ($\text{dist\_ghost} \le 80.0\text{ px}$, $\text{dist\_pit} \le 85.0\text{ px}$): `ghost_advance_penalty = -3.0` on `JUMP`/`RIGHT_JUMP` if `ghost_vx < 0`, or `evasion_bonus = +1.5` if `ghost_vx > 0`.
+   - **Grave Monsters** ($\le 75.0\text{ px}$): for `quy_nhap_trang`, `monster_ground_rush_penalty = -3.0` on grounded `STAY`/`CROUCH`/`RIGHT` and `evasion_bonus = +1.5` on `JUMP`/`RIGHT_JUMP`; for `cuong_thi`, `monster_airborne_jump_penalty = -3.0` on `JUMP`/`RIGHT_JUMP` while airborne and `evasion_bonus = +1.5` on grounded `JUMP`/`RIGHT_JUMP` when paused on ground.
+   - **Fire Pit & Wide-Pit Timing** ($\le 45.0\text{ px}$): `laser_danger_penalty = -3.0` on `RIGHT`/`RIGHT_JUMP`/`JUMP` when fire is active/warning/imminent; for safe wide pits ($\text{pit\_width} > 70.0\text{ px}$, grounded, $\text{dist\_pit} \le 35.0\text{ px}$), `evasion_bonus = +1.5` on `RIGHT_JUMP` and `-3.0` on `RIGHT` within $12.0\text{ px}$.
+   - **Will-o'-the-Wisp** ($\le 65.0\text{ px}$): `wisp_danger_penalty = -3.0` / `evasion_bonus = +1.5` based on chasing direction, overhead arc clearance, and ground-rolling trajectory, plus $0.5 \times \text{wisp\_danger\_penalty} = -1.5$ on `RIGHT_JUMP` when `wisp_charging` is active.
+9. **Timeout Penalty ($r_{\text{timeout}} = -100.0$)**:
+   Applied when `done` is `True` without `reached_goal` or `is_death`.
 
 ---
 
 ### 3.3 Strategy 2: `SparseRewardStrategy` (Evaluation Baseline)
 
-* **Formulation**:
-  $$r_{t+1} = \begin{cases} +100.0, & \text{if reached\_goal} \\ -50.0, & \text{if fell\_in\_pit} \\ 0.0, & \text{otherwise} \end{cases}$$
+* **Formulation** (checked in priority order):
+  $$r_{t+1} = \begin{cases} +100.0, & \text{if } \text{reached\_goal} \\ -50.0, & \text{if } \text{fell\_in\_pit} \lor \text{hit\_ghost} \lor \text{hit\_fire} \lor \text{hit\_laser} \lor \text{hit\_wisp} \lor \text{hit\_monster} \\ +10.0, & \text{if } \text{collected\_item} \\ 0.0, & \text{otherwise} \end{cases}$$
+  *(Each hazard penalty defaults to `death_penalty = -50.0` and supports per-hazard overrides.)*
 * **Purpose**: Serves as the unshaped RL theoretical benchmark.
 * **Characteristics**: Zero risk of reward hacking, but suffers from the **Credit Assignment Problem**. Mario receives no guidance during mid-level traversal, making learning extremely slow.
 
@@ -131,7 +149,16 @@ $$r_{t+1} = r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\t
 ### 3.4 Strategy 3: `DenseRewardStrategy` (Evaluation Ablation)
 
 * **Formulation**:
-  $$r_{t+1} = 1.2 \cdot (\text{dist\_to\_goal}_{t} - \text{dist\_to\_goal}_{t+1}) + r_{\text{terminal}} + r_{\text{idle}}$$
+  $$r_{t+1} = 1.2 \cdot (\text{dist\_to\_goal}_{t} - \text{dist\_to\_goal}_{t+1}) + r_{\text{events}} + r_{\text{jump}} + r_{\text{idle}} + r_{\text{timeout}}$$
+  where defaults are:
+  * `progress_mult = 1.2`
+  * `goal_bonus = +150.0`
+  * `death_penalty = -60.0` (applied additively per triggered hazard: `fell_in_pit`, `hit_ghost`, `hit_fire`, `hit_laser`, `hit_wisp`, `hit_monster`)
+  * `obstacle_penalty = -2.0` (`hit_obstacle`)
+  * `item_bonus = +30.0` (`collected_item`)
+  * `jump_penalty = -0.75` (`prev_state.is_grounded` and `action in {JUMP, RIGHT_JUMP}`)
+  * `idle_penalty = -0.15` (`|dx| < 0.05`)
+  * `timeout_penalty = -40.0` (`done` without `reached_goal` or hazard death)
 * **Purpose**: Tests aggressive continuous shaping based on Euclidean distance reduction to the flagpole.
 * **Characteristics**: Produces fast initial forward movement, but can cause greedy local traps (e.g., Mario rushes directly toward obstacles rather than timing jumps early).
 
