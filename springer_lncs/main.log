@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.6.25)  29 NOV 2026 21:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.6.25)  1 DEC 2026 20:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -553,19 +553,13 @@ ne 84.
 
 
 [12]
-<figures/fig2_balanced_overview.pdf, id=68, 916.0857pt x 565.79674pt>
+<figures/fig2_balanced_overview.pdf, id=67, 916.0857pt x 565.79674pt>
 File: figures/fig2_balanced_overview.pdf Graphic file (type pdf)
 <use figures/fig2_balanced_overview.pdf>
 Package pdftex.def Info: figures/fig2_balanced_overview.pdf  used on input line
  103.
 (pdftex.def)             Requested size: 347.12354pt x 214.39201pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[13 <./figures/fig1_reward_trajectories.pdf>]
-<figures/fig3_spotlight_l3_l4_l6.pdf, id=171, 1086.56882pt x 548.78304pt>
+<figures/fig3_spotlight_l3_l4_l6.pdf, id=68, 1086.56882pt x 548.78304pt>
 File: figures/fig3_spotlight_l3_l4_l6.pdf Graphic file (type pdf)
 <use figures/fig3_spotlight_l3_l4_l6.pdf>
 Package pdftex.def Info: figures/fig3_spotlight_l3_l4_l6.pdf  used on input lin
@@ -581,8 +575,10 @@ m/it/10 :\OT1/cmr/m/n/10 1%$ \T1/cmr/m/n/10 Blind WR, $\OML/cmm/m/it/10 ^^A \OT
 
 
 
+[13 <./figures/fig1_reward_trajectories.pdf>]
+
 [14 <./figures/fig2_balanced_overview.pdf>]
-<figures/fig4_sample_efficiency.pdf, id=289, 1004.78456pt x 610.05908pt>
+<figures/fig4_sample_efficiency.pdf, id=288, 1004.78456pt x 610.05908pt>
 File: figures/fig4_sample_efficiency.pdf Graphic file (type pdf)
 <use figures/fig4_sample_efficiency.pdf>
 Package pdftex.def Info: figures/fig4_sample_efficiency.pdf  used on input line
@@ -601,25 +597,31 @@ Overfull \hbox (35.79015pt too wide) in paragraph at lines 292--293
 /cmm/m/it/10 :\OT1/cmr/m/n/10 0%$ \T1/cmr/bx/n/10 un-der Bal-anced/Dense).
  []
 
+) (sections/08_conclusion_future_work/conclusion.tex
+Underfull \vbox (badness 3514) has occurred while \output is active []
 
 
-[18]) (sections/08_conclusion_future_work/conclusion.tex
 
-[19]
+[18]
 Overfull \hbox (0.32306pt too wide) in paragraph at lines 6--7
 []\T1/cmr/m/n/10 Crucially, our com-par-a-tive bench-mark be-tween off-policy T
 ab-u-lar Q-Learning
  []
 
-) (main.bbl
 
-[20]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[19]) (main.bbl
 Underfull \hbox (badness 1365) in paragraph at lines 17--20
 []\T1/cmr/m/n/9 Chen, L., Wang, Y.: Adap-tive cur-ricu-lum learn-ing for dis-cr
 ete con-trol in
  []
 
-)
+
+
+[20])
 
 [21] (main.aux)
  ***********
@@ -666,13 +668,12 @@ anh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/U
 sers/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.
 pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
 m/cmsy5.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
-sfonts/cm/cmsy6.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/p
-ublic/amsfonts/cm/cmsy7.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (21 pages, 750544 bytes).
+sfonts/cm/cmsy7.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmsy9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (21 pages, 742634 bytes).
 PDF statistics:
- 1163 PDF objects out of 1200 (max. 8388607)
+ 1158 PDF objects out of 1200 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  21 words of extra memory for PDF output out of 10000 (max. 10000000)
 

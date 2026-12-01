@@ -267,7 +267,7 @@ def parse_args() -> argparse.Namespace:
         "--seed",
         type=int,
         default=None,
-        help="Optional procedural LevelGenerator seed (Levels 1-5)",
+        help="Optional procedural LevelGenerator seed (Levels 1-7)",
     )
     parser.add_argument(
         "--seeds",
@@ -279,7 +279,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--random-seed",
         action="store_true",
-        help="Automatically pick a new random procedural seed after each episode (Levels 1-5)",
+        help="Automatically pick a new random procedural seed after each episode (Levels 1-7)",
     )
     return parser.parse_args()
 
@@ -311,7 +311,7 @@ def play_autonomous(
     seed_idx = 0
     if seed_list:
         current_seed: Optional[int] = seed_list[0]
-    elif random_seed and seed is None and 1 <= current_level <= 5:
+    elif random_seed and seed is None and 1 <= current_level <= 7:
         current_seed = random.randint(1, 999999)
     else:
         current_seed = seed
@@ -631,7 +631,7 @@ def play_autonomous(
                 f"[AI Player] Episode {episode}: {outcome_str} in {steps} steps | "
                 f"Items: {items_collected}/{items_total} | Seed: {current_seed}"
             )
-            if (seed_list or random_seed) and 1 <= current_level <= 5:
+            if (seed_list or random_seed) and 1 <= current_level <= 7:
                 if seed_list:
                     seed_idx = (seed_idx + 1) % len(seed_list)
                     next_seed = seed_list[seed_idx]
