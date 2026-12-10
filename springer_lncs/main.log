@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.6.25)  10 DEC 2026 21:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.6.25)  10 DEC 2026 21:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -939,8 +939,8 @@ File: lstlang1.sty 2024/09/23 1.10c listings language file
 tex.def
 File: l3backend-pdftex.def 2025-04-14 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count388
-) (main_tmp.aux)
-\openout1 = `main_tmp.aux'.
+) (main.aux)
+\openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 46.
 LaTeX Font Info:    ... okay on input line 46.
@@ -1013,9 +1013,9 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 )
 Package hyperref Info: Link coloring OFF on input line 46.
 
-(main_tmp.out) (main_tmp.out)
+(main.out) (main.out)
 \@outlinefile=\write5
-\openout5 = `main_tmp.out'.
+\openout5 = `main.out'.
 
 LaTeX Font Info:    Trying to load font information for U+msa on input line 63.
 
@@ -1052,9 +1052,9 @@ Package microtype Info: Loading generic protrusion settings for font family
 [3]
 
 [4]
-Underfull \hbox (badness 1337) in paragraph at lines 30--31
-[]\T1/cmr/m/n/10 Formulate and com-par-a-tively bench-mark a uni-fied Hy-brid Q
--SARSA
+Overfull \hbox (7.98502pt too wide) in paragraph at lines 28--29
+[]\T1/cmr/m/n/10 Implement a mod-u-lar pro-gres-sion re-ward func-tion (\T1/cmt
+t/m/n/10 BalancedRewardStrategy\T1/cmr/m/n/10 )
  []
 
 ) (sections/04_teamwork_project_management/teamwork.tex
@@ -1071,6 +1071,8 @@ tt/m/n/10 evaluation_v3 \T1/cmr/m/n/10 and \T1/cmtt/m/n/10 report\T1/cmr/m/n/10
  []
 
 
+
+[5]
 Underfull \hbox (badness 2990) in paragraph at lines 34--35
 \T1/cmr/m/n/10 through ab-stract in-ter-faces in \T1/cmtt/m/n/10 core/base_env.
 py \T1/cmr/m/n/10 (\T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 ,
@@ -1090,11 +1092,9 @@ zer\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseRewardStrategy\T1/cmr/m/n/10 , \T1/cmtt
 /m/n/10 BaseAgent\T1/cmr/m/n/10 ),
  []
 
+)
 
-
-[5]) (sections/05_proposed_approach/approach.tex
-
-[6]
+[6] (sections/05_proposed_approach/approach.tex
 Underfull \hbox (badness 2846) in paragraph at lines 8--9
 \T1/cmr/m/n/10 Our re-in-force-ment learn-ing plat-former agent op-er-ates as a
  closed-loop
@@ -1625,7 +1625,7 @@ d-/over-lay events (lazy-
 [43]
 
 [44]
-<figures/fig1_reward_trajectories.pdf, id=679, 1021.9763pt x 690.60701pt>
+<figures/fig1_reward_trajectories.pdf, id=681, 1021.9763pt x 690.60701pt>
 File: figures/fig1_reward_trajectories.pdf Graphic file (type pdf)
 <use figures/fig1_reward_trajectories.pdf>
 Package pdftex.def Info: figures/fig1_reward_trajectories.pdf  used on input li
@@ -1634,13 +1634,13 @@ ne 133.
 
 
 [45]
-<figures/fig2_balanced_overview.pdf, id=691, 916.0857pt x 565.79674pt>
+<figures/fig2_balanced_overview.pdf, id=693, 916.0857pt x 565.79674pt>
 File: figures/fig2_balanced_overview.pdf Graphic file (type pdf)
 <use figures/fig2_balanced_overview.pdf>
 Package pdftex.def Info: figures/fig2_balanced_overview.pdf  used on input line
  152.
 (pdftex.def)             Requested size: 347.12354pt x 214.39201pt.
-<figures/fig3_spotlight_l3_l4_l6.pdf, id=692, 1086.56882pt x 548.78304pt>
+<figures/fig3_spotlight_l3_l4_l6.pdf, id=694, 1086.56882pt x 548.78304pt>
 File: figures/fig3_spotlight_l3_l4_l6.pdf Graphic file (type pdf)
 <use figures/fig3_spotlight_l3_l4_l6.pdf>
 Package pdftex.def Info: figures/fig3_spotlight_l3_l4_l6.pdf  used on input lin
@@ -1652,29 +1652,16 @@ e 159.
 
 [47 <./figures/fig2_balanced_overview.pdf> <./figures/fig3_spotlight_l3_l4_l6.p
 df>]
-<figures/fig4_sample_efficiency.pdf, id=1019, 1004.78456pt x 610.05908pt>
-File: figures/fig4_sample_efficiency.pdf Graphic file (type pdf)
-<use figures/fig4_sample_efficiency.pdf>
-Package pdftex.def Info: figures/fig4_sample_efficiency.pdf  used on input line
- 226.
-(pdftex.def)             Requested size: 347.12354pt x 210.74986pt.
 
+[48]
 
-[48 <./figures/fig4_sample_efficiency.pdf>]
-
-[49]
+[49]) (sections/08_conclusion_future_work/conclusion.tex
 
 [50]
 
-[51]) (sections/08_conclusion_future_work/conclusion.tex
-Underfull \hbox (badness 2073) in paragraph at lines 6--7
-[]\T1/cmr/m/n/10 Crucially, our com-par-a-tive bench-mark be-tween off-policy T
-ab-u-lar Q-
- []
+[51]) (main.bbl
 
-
-
-[52]) (main_tmp.bbl
+[52]
 Underfull \hbox (badness 4328) in paragraph at lines 33--36
 []\T1/cmr/m/n/9 Da My Nghe Quang Trung: An-cient Viet-namese ar-chi-tec-ture an
 d tra-
@@ -1687,14 +1674,14 @@ mynghequangtrung . com /
  []
 
 
-
-[53]
 Underfull \hbox (badness 2269) in paragraph at lines 63--65
 []\T1/cmr/m/n/9 Pinterest Archive: Catholic cross stone tomb-stone ref-er-ence.
  []$\T1/cmtt/m/n/9 https : / / www .
  []
 
 
+
+[53]
 Underfull \hbox (badness 10000) in paragraph at lines 106--109
 []\T1/cmr/m/n/9 TheSmartLocal Viet-nam: Viet-namese ghosts and demons: Ma
  []
@@ -1736,19 +1723,19 @@ va-[]trang-[]mau-[]i5006064 .
 
 )
 
-[54] (main_tmp.aux)
+[54] (main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-05-26>
  ***********
-Package rerunfilecheck Info: File `main_tmp.out' has not changed.
+Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 46468B9E5CB30B31BE1AC7521CE274E7;690.
  ) 
 Here is how much of TeX's memory you used:
- 28814 strings out of 468219
- 532354 string characters out of 5432869
- 1413203 words of memory out of 5000000
- 56572 multiletter control sequences out of 15000+600000
+ 28805 strings out of 468219
+ 531916 string characters out of 5432869
+ 1413191 words of memory out of 5000000
+ 56564 multiletter control sequences out of 15000+600000
  654972 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  88i,17n,94p,1709b,1314s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1802,9 +1789,9 @@ Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/k
 hanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:
 /Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/
 msbm10.pfb>
-Output written on main_tmp.pdf (54 pages, 6480796 bytes).
+Output written on main.pdf (54 pages, 6439061 bytes).
 PDF statistics:
- 2472 PDF objects out of 2487 (max. 8388607)
- 273 named destinations out of 1000 (max. 500000)
- 20591 words of extra memory for PDF output out of 20736 (max. 10000000)
+ 2354 PDF objects out of 2487 (max. 8388607)
+ 272 named destinations out of 1000 (max. 500000)
+ 20586 words of extra memory for PDF output out of 20736 (max. 10000000)
 

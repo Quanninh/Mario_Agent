@@ -5,11 +5,11 @@
 We formulate the platformer navigation challenge as a discrete-time Markov Decision Process (MDP) defined by the 5-tuple $(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$:
 \begin{itemize}
     \item \textbf{Environment}: A 2D side-scrolling platformer with continuous kinematic physics ($60\text{ FPS}$), featuring variable-height tombstones, lethal open chasms, dynamic airborne ghosts, warmth collectibles, and a terminal goal house.
-    \item \textbf{Continuous State Space}: In raw game physics, the agent is governed by real-valued kinematics $\mathbf{s}_{\text{raw}} = (x, y, v_x, v_y) \in \mathbb{R}^4$, along with arbitrary obstacle and pit coordinates. Because this space is uncountably infinite ($|\mathcal{S}_{\text{raw}}| \to \infty$), exact table lookup is intractable.
-    \item \textbf{Action Space ($\mathcal{A}$)}: Five discrete actions: $\text{STAY} (0)$, $\text{LEFT} (1)$, $\text{JUMP} (2)$, $\text{RIGHT} (3)$, and $\text{RIGHT\_JUMP} (4)$.
-    \item \textbf{Transition Function ($\mathcal{P}$)}: Governed by the underlying game engine kinematics including gravitational acceleration ($g = 0.5\text{ px/tick}^2$), terminal velocity, and AABB collision resolution.
+    \item \textbf{Continuous State Space}: At each simulation tick, the physics engine emits a 40-field local-vision observation (\texttt{RawState}) containing player kinematics and posture ($x, y, v_x, v_y$, grounded, double-jump, and crouch flags), relative distances and heights to upcoming obstacles, pits, collectibles, and the goal, and dynamic hazard timing and velocity fields (ghosts, lasers, wisps, and grave monsters). Because these continuous measurements form an uncountably infinite state space ($|\mathcal{S}_{\text{raw}}| \to \infty$), exact table lookup is intractable.
+    \item \textbf{Action Space ($\mathcal{A}$)}: Six discrete actions: $\text{STAY} (0)$, $\text{LEFT} (1)$, $\text{JUMP} (2)$, $\text{RIGHT} (3)$, $\text{RIGHT\_JUMP} (4)$, and $\text{CROUCH} (5)$.
+    \item \textbf{Transition Function ($\mathcal{P}$)}: Governed by deterministic game engine kinematics including gravitational acceleration ($g = 0.8\text{ px/tick}^2$), terminal velocity, crouch-slide dynamics, and axis-separated AABB collision resolution.
     \item \textbf{Reward Signal ($\mathcal{R}$)}: Environmental reinforcement scalar driving the agent toward the goal while avoiding hazards.
-    \item \textbf{Discount Factor ($\gamma$)}: Set to $\gamma = 0.99$ to prioritize long-term survival and eventual goal attainment.
+    \item \textbf{Discount Factor ($\gamma$)}: Set to $\gamma = 0.95$ to balance immediate hazard avoidance with long-term goal completion.
 \end{itemize}
 
 \subsection{Identified Research Gaps and Technical Challenges}
@@ -24,8 +24,8 @@ Current approaches to platformer reinforcement learning face four major limitati
 \subsection{Project Objectives}
 To address these gaps, our team established four concrete engineering and research objectives:
 \begin{enumerate}
-    \item Design a compact, spatially invariant 7-tuple discretization model ($\le 1{,}152$ discrete states) that abstracts continuous kinematics into relative hazard proximities without perceptual aliasing.
-    \item Implement a modular, asymmetric progression reward function that discourages backward regression and policy dithering.
-    \item Validate that curriculum-based policy transfer across a 5-tier environment enables tabular reinforcement learning to master increasingly complex platforming stages, resolving hard exploration bottlenecks where training from scratch fails.
-    \item Formulate and comparatively benchmark a unified Hybrid Q-SARSA framework against pure off-policy Q-learning, demonstrating how policy-expectation bootstrapping (Expected SARSA) mitigates maximization bias near dynamic adversaries and lethal chasms.
+    \item Design a spatially invariant 15-tuple discretization model ($35{,}389{,}440$ theoretical states, stored lazily via a hash map so only visited states are allocated) that supports cross-map transfer on static and single-hazard stages while evaluating perceptual-aliasing and state-growth limits on compound hazards.
+    \item Implement a modular progression reward function (\texttt{BalancedRewardStrategy}) combining linear $\Delta x$ shaping ($w_{\text{prog}} = 1.0$, symmetric default $w_{\text{reg}} = 1.0$ with $-0.1$ per-step cost and optional $w_{\text{reg}} = 1.5$ asymmetric anti-dithering), takeoff-only jump regulation, and dynamic hazard-timing guidance.
+    \item Evaluate Curriculum and Separate training regimes across Levels~1--7 of the 8-level platformer (excluding Level~8 as an un-evaluated showcase stage) under procedural map rotation, alongside deterministic Weighted A* solvability verification.
+    \item Formulate and comparatively evaluate off-policy Tabular Q-Learning against the unified Hybrid Q-SARSA family (Expected SARSA, Linear $Q(\sigma)$, and Hazard-Gated switching) across static, single-hazard, and multi-hazard stages.
 \end{enumerate}
