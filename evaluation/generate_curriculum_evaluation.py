@@ -1,7 +1,7 @@
 """
-Mario RL Agent — Section 7 Evaluation Figure Suite (v2 Logs, Levels 1-7)
-========================================================================
-Parses all training logs from outputs_v2/train_*.log and aggregated metrics
+Mario RL Agent — Section 7 Evaluation Figure Suite (Levels 1-7)
+===============================================================
+Parses all training logs from outputs/train_*.log and aggregated metrics
 from evaluation/paper_evaluation_tables.json across Levels 1-7 (strictly
 excluding Level 8) and produces:
 
@@ -36,7 +36,7 @@ import matplotlib.ticker as ticker
 import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_LOG_DIR = PROJECT_ROOT / "outputs_v2"
+DEFAULT_LOG_DIR = PROJECT_ROOT / "outputs"
 DEFAULT_EVAL_DIR = PROJECT_ROOT / "evaluation"
 DEFAULT_TABLES_JSON = DEFAULT_EVAL_DIR / "paper_evaluation_tables.json"
 
@@ -665,14 +665,14 @@ def plot_fig4_sample_efficiency(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Section 7 Mario RL evaluation figures from v2 logs.")
+    parser = argparse.ArgumentParser(description="Generate Section 7 Mario RL evaluation figures from outputs logs.")
     parser.add_argument("--log-dir", type=Path, default=DEFAULT_LOG_DIR)
     parser.add_argument("--eval-dir", type=Path, default=DEFAULT_EVAL_DIR)
     parser.add_argument("--tables-json", type=Path, default=DEFAULT_TABLES_JSON)
     args = parser.parse_args()
 
     store = load_v2_trajectories(args.log_dir)
-    print(f"Loaded {len(store)} v2 run trajectories from {args.log_dir}.")
+    print(f"Loaded {len(store)} run trajectories from {args.log_dir}.")
 
     eval_dir: Path = args.eval_dir
     plot_fig1_reward_trajectories(

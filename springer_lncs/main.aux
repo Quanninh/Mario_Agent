@@ -115,15 +115,15 @@
 \newlabel{sec:eval}{{7}{16}{}{section.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Setup}{16}{}\protected@file@percent }
 \newlabel{subsec:setup}{{7.1}{16}{}{subsection.7.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$). $^{\dagger }$Level~7 Hybrid Separate Dense has 0/8 logs. $^{\ddagger }$Level~7 Sparse logs are partial ($0/8$ finished 100k eps; final greedy and blind evals did not run).}}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Overall Results \& Reward Choice}{16}{}\protected@file@percent }
+\newlabel{subsec:overall_rewards}{{7.2}{16}{}{subsection.7.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$).}}{17}{}\protected@file@percent }
 \newlabel{tab:overall_winrates}{{4}{17}{}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Overall Results \& Reward Choice}{17}{}\protected@file@percent }
-\newlabel{subsec:overall_rewards}{{7.2}{17}{}{subsection.7.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Curriculum vs.\ Separate \& Agent Comparison}{17}{}\protected@file@percent }
+\newlabel{subsec:curr_vs_sep}{{7.3}{17}{}{subsection.7.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Smoothed training return trajectories (mean $\pm $ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}}{18}{}\protected@file@percent }
 \newlabel{fig:reward_trajectories}{{2}{18}{}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Curriculum vs.\ Separate \& Agent Comparison}{18}{}\protected@file@percent }
-\newlabel{subsec:curr_vs_sep}{{7.3}{18}{}{subsection.7.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Balanced-reward training \texttt  {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum Transfer (top) and Separate Training (bottom).}}{19}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Balanced-reward training \texttt  {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum (top; within-level replay and gated spawns) and Separate Training (bottom).}}{19}{}\protected@file@percent }
 \newlabel{fig:balanced_overview}{{3}{19}{}{figure.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Sample Efficiency \& Compute Budget}{19}{}\protected@file@percent }
 \newlabel{subsec:sample_efficiency}{{7.4}{19}{}{subsection.7.4}{}}
@@ -137,11 +137,11 @@
 \newlabel{fig:sample_efficiency}{{5}{22}{}{figure.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Procedural Map Generalization \& 100-Seed Blind Testing}{22}{}\protected@file@percent }
 \newlabel{subsec:blind_eval}{{7.6}{22}{}{subsection.7.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7. $^{\dagger }$Level~7 Hybrid Separate Dense has 0/8 logs. $^{\ddagger }$Level~7 Sparse values reflect mid-run partial logs (0/8 finished 100k eps; Hybrid Separate has 6/8 partial logs).}}{23}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7.}}{23}{}\protected@file@percent }
 \newlabel{tab:discovered_states}{{6}{23}{}{table.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion and Future Work}{23}{}\protected@file@percent }
 \newlabel{sec:conclusion}{{8}{23}{}{section.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 100-Seed Blind Evaluation Generalization Benchmark across Levels~1--7 (mean $\pm $ SD Win Rate \% / Avg Progress \%). $^{\dagger }$Level~7 Hybrid Separate Dense has 0/8 logs. $^{\ddagger }$Level~7 Sparse logs are partial ($0/8$ finished 100k eps; blind eval did not run).}}{24}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 100-Seed Blind Evaluation Generalization Benchmark across Levels~1--7 (mean $\pm $ SD Win Rate \% / Avg Progress \%).}}{24}{}\protected@file@percent }
 \newlabel{tab:blind_eval}{{7}{24}{}{table.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Team Reflections and Collaborative Takeaways}{24}{}\protected@file@percent }
 \bibstyle{splncs04}
@@ -153,10 +153,10 @@
 \bibcite{chen2024curriculum}{5}
 \bibcite{isele2018selective}{6}
 \bibcite{khalid2024mario}{7}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Future Scope and Research Directions}{25}{}\protected@file@percent }
 \bibcite{mnih2015human}{8}
 \bibcite{narvekar2020curriculum}{9}
 \bibcite{ray2024dynamic}{10}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Future Scope and Research Directions}{25}{}\protected@file@percent }
 \bibcite{rolnick2019experience}{11}
 \bibcite{schulman2017proximal}{12}
 \bibcite{van2009theoretical}{13}
