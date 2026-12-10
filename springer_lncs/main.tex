@@ -2,7 +2,7 @@
 % Modular Multi-Author Setup for 4-Member Team Project
 % Course: Machine Learning - Project 5: Reinforcement Learning-Based Game Agent
 
-\documentclass[runningheads]{llncs}
+\documentclass{llncs}
 
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
@@ -13,22 +13,46 @@
 \usepackage{cite}
 \usepackage{tabularx}
 \usepackage{subcaption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=tb,
+  aboveskip=4pt,
+  belowskip=4pt,
+  captionpos=b,
+  breaklines=true
+}
+
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
 
 \begin{document}
 
 \title{Autonomous Navigation in 2D Platformers: A Curriculum-Driven Evaluation of Tabular Q-Learning and Hybrid Expected Q-SARSA}
 \titlerunning{Evaluation of Tabular and Hybrid Q-SARSA in 2D Platformers}
 
-\author{Member 1\inst{1} \and
-Member 2\inst{1} \and
-Member 3\inst{1} \and
-Member 4\inst{1}\thanks{Corresponding evaluation author: responsible for empirical evaluation, statistical verification, and Section 7.}}
+\author{Tran Ninh Nhat Minh (10423077) \and
+Ninh Hoang Quan (10423097) \and
+Nguyen Duy Khanh (10423056) \and
+Nguyen Vu Minh Khoi (10423144)}
 
-\authorrunning{Team Mario Agent et al.}
+\authorrunning{T. N. N. Minh et al.}
 
-\institute{Department of Computer Science and Engineering\\
-University Team Project --- Reinforcement Learning Course\\
-\email{evaluation-member4@university.edu}}
+\institute{Vietnamese-German University (VGU)\\
+Course: Games and Artificial Intelligence\\
+Instructor: Prof. Dr. Doina Logof{\u{a}}tu}
 
 \maketitle
 
