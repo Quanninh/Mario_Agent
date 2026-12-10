@@ -1,49 +1,51 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
+This is BibTeX, Version 0.99d
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
 The style file: splncs04.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
 Database file #1: references.bib
 Warning--can't use both volume and number fields in de2018multi
 Warning--can't use both volume and number fields in isele2018selective
-You've used 17 entries,
+You've used 25 entries,
             2850 wiz_defined-function locations,
-            711 strings with 8236 characters,
-and the built_in function-call counts, 11113 in all, are:
-= -- 939
-> -- 374
+            742 strings with 9551 characters,
+and the built_in function-call counts, 13271 in all, are:
+= -- 1078
+> -- 430
 < -- 22
-+ -- 154
-- -- 136
-* -- 725
-:= -- 1409
-add.period$ -- 38
-call.type$ -- 17
-change.case$ -- 131
++ -- 178
+- -- 152
+* -- 791
+:= -- 1690
+add.period$ -- 46
+call.type$ -- 25
+change.case$ -- 164
 chr.to.int$ -- 0
-cite$ -- 19
-duplicate$ -- 952
-empty$ -- 950
-format.name$ -- 153
-if$ -- 2429
+cite$ -- 27
+duplicate$ -- 1147
+empty$ -- 1215
+format.name$ -- 169
+if$ -- 2906
 int.to.chr$ -- 0
-int.to.str$ -- 17
-missing$ -- 200
-newline$ -- 57
-num.names$ -- 34
-pop$ -- 378
+int.to.str$ -- 25
+missing$ -- 241
+newline$ -- 81
+num.names$ -- 50
+pop$ -- 509
 preamble$ -- 1
-purify$ -- 100
+purify$ -- 124
 quote$ -- 0
-skip$ -- 303
+skip$ -- 380
 stack$ -- 0
-substring$ -- 628
-swap$ -- 548
+substring$ -- 670
+swap$ -- 630
 text.length$ -- 22
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 66
+type$ -- 98
 warning$ -- 2
-while$ -- 90
-width$ -- 19
-write$ -- 200
+while$ -- 106
+width$ -- 27
+write$ -- 265
 (There were 2 warnings)

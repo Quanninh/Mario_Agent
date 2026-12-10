@@ -1,9 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.6.25)  24 NOV 2026 15:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.6.25)  10 DEC 2026 16:15
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**./samplepaper.tex
-(samplepaper.tex
+**"d:/Winter 2026/AI for game/Mario_Agent/springer_lncs/samplepaper.tex"
+(d:/Winter 2026/AI for game/Mario_Agent/springer_lncs/samplepaper.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-05-26>
 (llncs.cls
@@ -25,8 +26,7 @@ File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen148
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
 Package: multicol 2025/05/25 v2.0a multicolumn formatting (FMi)
 \c@tracingmulticols=\count283
 \mult@box=\box53
@@ -96,8 +96,7 @@ Package: multicol 2025/05/25 v2.0a multicolumn formatting (FMi)
 \colbreak@box=\box98
 \mc@col@check@num=\count292
 \g__mc_curr_col_int=\count293
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\aliascnt.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\aliascnt.sty
 Package: aliascnt 2018/09/07 v1.5 Alias counters (HO)
 )
 \c@chapter=\count294
@@ -157,33 +156,25 @@ LaTeX Info: Redefining \vec on input line 394.
 \c@Dfigchecks=\count314
 ) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2024/12/21 v2.1c Standard LaTeX package
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks21
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
-fg
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen171
 \Gin@req@width=\dimen172
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen173
 \lightrulewidth=\dimen174
@@ -202,25 +193,21 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count317
 \@lastruleclass=\count318
 \@thisrulewidth=\dimen185
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2025/06/16 v2.17y AMS math features
 \@mathmargin=\skip53
 
 For additional information on amsmath, use the `?' option.
 (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks22
 \ex@=\dimen186
-))
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+)) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen187
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count319
@@ -276,8 +263,7 @@ LaTeX Info: Redefining \[ on input line 2949.
 LaTeX Info: Redefining \] on input line 2950.
 ) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
@@ -287,16 +273,13 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 )) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \col@sep=\dimen195
 \ar@mcellbox=\box103
@@ -313,14 +296,11 @@ Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \TX@delta=\dimen257
 \TX@cols=\count331
 \TX@ftn=\toks28
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen258
 \captionmargin=\dimen259
@@ -332,10 +312,7 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen265
 Package caption Info: Unknown document class (or package),
 (caption)             standard defaults will be used.
-Package caption Info: \@makecaption = \long macro:#1#2->\small \vskip \abovecap
-tionskip \sbox \@tempboxa {{\bfseries #1.} #2}\ifdim \wd \@tempboxa >\hsize {\b
-fseries #1.} #2\par \else \global \@minipagefalse \hb@xt@ \hsize {\hfil \box \@
-tempboxa \hfil }\fi \vskip \belowcaptionskip  on input line 1175.
+Package caption Info: \@makecaption = \long macro:#1#2->\small \vskip \abovecaptionskip \sbox \@tempboxa {{\bfseries #1.} #2}\ifdim \wd \@tempboxa >\hsize {\bfseries #1.} #2\par \else \global \@minipagefalse \hb@xt@ \hsize {\hfil \box \@tempboxa \hfil }\fi \vskip \belowcaptionskip  on input line 1175.
 )
 
 Package caption Warning: Unknown document class (or package),
@@ -349,9 +326,7 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count334
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count335
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
-tex.def
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-04-14 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count336
 ) (samplepaper.aux)
@@ -371,9 +346,7 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 17.
 LaTeX Font Info:    ... okay on input line 17.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 17.
 LaTeX Font Info:    ... okay on input line 17.
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
-ii
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count337
 \scratchdimen=\dimen266
@@ -386,45 +359,41 @@ ii
 \MPnumerator=\count341
 \makeMPintoPDFobject=\count342
 \everyMPtoPDFconversion=\toks30
-)
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
-ase.sty
+) (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
-fg
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 33.
-
  (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 33.
-
-
-(C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+ (C:\Users\khanh\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-(sections/00_abstract/abstract.tex) (sections/01_introduction/introduction.tex
-Overfull \hbox (7.7887pt too wide) in paragraph at lines 4--5
-\T1/cmr/m/n/10 Reinforcement learn-ing (RL) has emerged as a cor-ner-stone of a
-u-tonomous decision-
+) (sections/00_abstract/abstract.tex
+Overfull \hbox (9.04263pt too wide) in paragraph at lines 2--3
+\T1/cmr/m/n/9 els 1--7). We bench-mark two tab-u-lar re-in-force-ment learn-ing paradigms^^Voff-
  []
 
 
-Underfull \vbox (badness 4217) has occurred while \output is active []
+Overfull \hbox (9.59106pt too wide) in paragraph at lines 2--3
+\T1/cmr/m/n/9 policy \T1/cmr/bx/n/9 Tab-u-lar Q-Learning \T1/cmr/m/n/9 and \T1/cmr/bx/n/9 Hy-brid Ex-pected SARSA\T1/cmr/m/n/9 ^^Valongside
+ []
+
+) (sections/01_introduction/introduction.tex
+Overfull \hbox (7.7887pt too wide) in paragraph at lines 4--5
+\T1/cmr/m/n/10 Reinforcement learn-ing (RL) has emerged as a cor-ner-stone of au-tonomous decision-
+ []
 
 
 
 [1
 
-{C:/Users/khanh/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}])
-(sections/02_related_work/related_work.tex
+{C:/Users/khanh/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]) (sections/02_related_work/related_work.tex
 
 [2]) (sections/03_objectives_problem_gaps/objectives.tex
 
@@ -432,274 +401,2546 @@ Underfull \vbox (badness 4217) has occurred while \output is active []
 
 [4]
 Overfull \hbox (6.6831pt too wide) in paragraph at lines 30--31
-\T1/cmr/m/n/10 work against pure off-policy Q-learning, demon-strat-ing how pol
-icy-expectation
+\T1/cmr/m/n/10 work against pure off-policy Q-learning, demon-strat-ing how policy-expectation
  []
 
 ) (sections/04_teamwork_project_management/teamwork.tex
-Overfull \hbox (0.62488pt too wide) in paragraph at lines 17--18
-\T1/cmr/m/n/10 To avoid code con-flicts and en-sure seam-less mod-ule in-te-gra
--tion, the team adopted
+sections/04_teamwork_project_management/teamwork.tex:7: Undefined control sequence.
+l.7 ...system boundaries as summarized in \autoref
+                                                  {tab:team_roles}.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/04_teamwork_project_management/teamwork.tex:7: Missing $ inserted.
+<inserted text> 
+                $
+l.7 ...ndaries as summarized in \autoref{tab:team_
+                                                  roles}.
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/04_teamwork_project_management/teamwork.tex:7: Extra }, or forgotten $.
+l.7 ...s as summarized in \autoref{tab:team_roles}
+                                                  .
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/04_teamwork_project_management/teamwork.tex:8: Missing $ inserted.
+<inserted text> 
+                $
+l.8 
+    
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (3.37726pt too wide) in paragraph at lines 34--35
+\T1/cmr/m/n/10 ad-heres to SOLID prin-ci-ples, par-tic-u-larly Sin-gle Re-spon-si-bil-ity, Open/Closed,
+ []
+
+
+Overfull \hbox (31.09381pt too wide) in paragraph at lines 34--35
+\T1/cmr/m/n/10 stract in-ter-faces in \T1/cmtt/m/n/10 core/base_env.py \T1/cmr/m/n/10 (\T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 RawState\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 GameEvents\T1/cmr/m/n/10 ),
+ []
+
+
+Overfull \hbox (48.00635pt too wide) in paragraph at lines 34--35
+\T1/cmtt/m/n/10 core/base_planner.py \T1/cmr/m/n/10 (\T1/cmtt/m/n/10 BasePlanner\T1/cmr/m/n/10 ), and \T1/cmtt/m/n/10 core/interfaces.py \T1/cmr/m/n/10 (\T1/cmtt/m/n/10 BaseDiscretizer\T1/cmr/m/n/10 ,
  []
 
 
 
-[5]
-Overfull \hbox (25.42853pt too wide) in paragraph at lines 20--21
-\T1/cmr/m/n/10 stract base classes in \T1/cmtt/m/n/10 core/interfaces.py \T1/cm
-r/m/n/10 (\T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseD
-iscretizer\T1/cmr/m/n/10 ,
- []
+[5]) (sections/05_proposed_approach/approach.tex
 
-) (sections/05_proposed_approach/approach.tex
-Overfull \hbox (20.26476pt too wide) detected at line 10
-[]\OMS/cmsy/m/n/10 S \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 h[]\OML/cmm/m/it/10 ;  
-V[];  [][];  [][];  [][];  [][];  [][]\OMS/cmsy/m/n/10 i
- []
+LaTeX Warning: Citation `singh2000convergence' on page 6 undefined on input line 4.
+
+
+LaTeX Warning: Citation `alshiekh2017safe' on page 6 undefined on input line 4.
+
+
+LaTeX Warning: Citation `ahmed2025combining' on page 6 undefined on input line 4.
+
+
+Underfull \vbox (badness 1442) has occurred while \output is active []
 
 
 
 [6]
-Overfull \hbox (64.25214pt too wide) in paragraph at lines 16--17
-\T1/cmr/m/n/10 the near-est up-com-ing ob-sta-cle: $[]\OT1/cmr/m/n/10 (0\OML/cm
-m/m/it/10 ; > \OT1/cmr/m/n/10 80[])$\T1/cmr/m/n/10 , $[]\OT1/cmr/m/n/10 (1\OML/
-cmm/m/it/10 ; \OT1/cmr/m/n/10 45[]80[])$\T1/cmr/m/n/10 , $[]\OT1/cmr/m/n/10 (2\
-OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 15[]45[])$\T1/cmr/m/n/10 ,
- []
-
-
-Overfull \hbox (2.83531pt too wide) in paragraph at lines 16--17
-\T1/cmr/m/n/10 and $[]\OT1/cmr/m/n/10 (3\OML/cmm/m/it/10 ; < \OT1/cmr/m/n/10 15
-[])$\T1/cmr/m/n/10 . Ver-ti-cally cleared ob-sta-cles re-set to $[]\OT1/cmr/m/n
-/10 (0)$\T1/cmr/m/n/10 . 
- []
-
-
-Overfull \hbox (22.52881pt too wide) in paragraph at lines 17--18
-[]\T1/cmr/bx/n/10 Obstacle Height ($[][] \OMS/cmsy/m/n/10 2 f\OT1/cmr/m/n/10 0\
-OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1\OMS/cmsy/m/n/10 g$\T1/cmr/bx/n/10 )\T1/cmr/
-m/n/10 : Bi-nary height thresh-old: $[]\OT1/cmr/m/n/10 (0\OML/cmm/m/it/10 ; \OM
-S/cmsy/m/n/10 ^^T
- []
-
-
-Overfull \hbox (0.10367pt too wide) in paragraph at lines 18--19
-\T1/cmr/m/n/10 into $[]\OT1/cmr/m/n/10 (0\OML/cmm/m/it/10 ; > \OT1/cmr/m/n/10 1
-00[])$\T1/cmr/m/n/10 , $[]\OT1/cmr/m/n/10 (1\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 
-32[]100[])$\T1/cmr/m/n/10 , and $[]\OT1/cmr/m/n/10 (2\OML/cmm/m/it/10 ; \OMS/cm
-sy/m/n/10 ^^T \OT1/cmr/m/n/10 32[])$\T1/cmr/m/n/10 ,
- []
-
-
 
 [7]
-Overfull \hbox (78.8702pt too wide) detected at line 76
-[]\OMS/cmsy/m/n/10 T[] \OT1/cmr/m/n/10 = []
+
+LaTeX Warning: Citation `ahmed2025combining' on page 8 undefined on input line 62.
+
+
+LaTeX Warning: Citation `ahmed2025combining' on page 8 undefined on input line 71.
+
+
+Overfull \hbox (10.48917pt too wide) detected at line 75
+[]\OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10   \OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) + \OML/cmm/m/it/10  [] ;  [] \OMS/cmsy/m/n/10 2 f[]\OML/cmm/m/it/10 ;  [];  []\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
  []
+
+
+LaTeX Warning: Citation `ahmed2025combining' on page 8 undefined on input line 92.
+
+
+LaTeX Warning: Citation `alshiekh2017safe' on page 8 undefined on input line 92.
 
 
 
 [8]
-Overfull \hbox (18.99945pt too wide) detected at line 91
-[]\OML/cmm/m/it/10 r[] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 r[]\OT1/cmr/m/n/10 (\
-OML/cmm/m/it/10 ^^Ax\OT1/cmr/m/n/10 ) + \OML/cmm/m/it/10 r[] \OMS/cmsy/m/n/10 ^
-^A \U/msb/m/n/10 I[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 r[] \OMS/cmsy/m/n/10 ^^
-A \U/msb/m/n/10 I[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 r[] \OMS/cmsy/m/n/10 ^^A
- \U/msb/m/n/10 I[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 r[] \OMS/cmsy/m/n/10 ^^A 
-\U/msb/m/n/10 I[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 r[] \OMS/cmsy/m/n/10 ^^A \
-U/msb/m/n/10 I[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 r[]
- []
 
-) (sections/06_implementation_details/implementation.tex
+LaTeX Warning: Citation `singh2000convergence' on page 9 undefined on input line 95.
+
+
+LaTeX Warning: Citation `singh2000convergence' on page 9 undefined on input line 97.
+
+
 
 [9]
-Overfull \hbox (21.75948pt too wide) in paragraph at lines 19--20
-\T1/cmr/m/n/10 tu-ple $\OMS/cmsy/m/n/10 h\OML/cmm/m/it/10 s[]; [] ; s[]\OMS/cms
-y/m/n/10 i$\T1/cmr/m/n/10 , and se-lected ac-tion. A man-ual key-board mode (\T
-1/cmtt/m/n/10 play_human.py\T1/cmr/m/n/10 )
+Overfull \hbox (1.43582pt too wide) detected at line 140
+[][]
  []
 
 
-Overfull \hbox (2.89127pt too wide) in paragraph at lines 26--27
-[]\T1/cmr/bx/n/10 Pygame 2.5\T1/cmr/m/n/10 : Man-ages 2D sprite ren-der-ing, wi
-n-dow events, delta-time clocks,
+Overfull \hbox (13.03096pt too wide) in paragraph at lines 156--158
+\T1/cmr/m/n/10 where the first term sat-is-fies $\OMS/cmsy/m/n/10 k\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 ([][] \OML/cmm/m/it/10 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ [][] \OML/cmm/m/it/10 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )) \OMS/cmsy/m/n/10 j P[]\OT1/cmr/m/n/10 ]\OMS/cmsy/m/n/10 k[] ^^T
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-) (sections/07_experimental_results_evaluation/evaluation.tex
 
 [10]
-Overfull \hbox (1.47458pt too wide) in paragraph at lines 11--12
-\T1/cmr/m/n/10 tance $\OML/cmm/m/it/10 x[] \OT1/cmr/m/n/10 = 1100\OML/cmm/m/it/
-10 :\OT1/cmr/m/n/10 0[]$ \T1/cmr/m/n/10 ($\OML/cmm/m/it/10 T[] \OT1/cmr/m/n/10 
-= 1000$\T1/cmr/m/n/10 ), in-tro-duc-ing mixed hur-dles ($\OT1/cmr/m/n/10 44[]68
-[]$\T1/cmr/m/n/10 )
+Overfull \hbox (17.8398pt too wide) in paragraph at lines 163--164
+[]\T1/cmr/m/it/10 Part (b). \T1/cmr/m/n/10 By the law of to-tal ex-pec-ta-tion, $\U/msb/m/n/10 E\OT1/cmr/m/n/10 [[] \OMS/cmsy/m/n/10 j \OML/cmm/m/it/10 s; a\OT1/cmr/m/n/10 ] = \U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 r[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^M\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 j
  []
 
 
-Overfull \hbox (0.21536pt too wide) in paragraph at lines 14--15
-\T1/cmr/m/n/10 ($\OML/cmm/m/it/10 T[] \OT1/cmr/m/n/10 = 1000$\T1/cmr/m/n/10 ). 
-The com-plete gaunt-let com-bin-ing multi-tier hur-dles, variable-
+LaTeX Warning: Citation `ahmed2025combining' on page 11 undefined on input line 175.
+
+
+LaTeX Warning: Citation `ahmed2025combining' on page 11 undefined on input line 182.
+
+
+LaTeX Warning: Citation `ahmed2025combining' on page 11 undefined on input line 184.
+
+
+LaTeX Warning: Citation `ahmed2025combining' on page 11 undefined on input line 188.
+
+
+Overfull \hbox (23.85475pt too wide) in paragraph at lines 188--189
+[]\T1/cmr/m/n/10 Setting $\OML/cmm/m/it/10 ^^U \OT1/cmr/m/n/10 = 1 \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 ^^L$ \T1/cmr/m/n/10 in [] yields $\OML/cmm/m/it/10 r[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^U [][] Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) + (1 \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 ^^U\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )]$\T1/cmr/m/n/10 ,
  []
 
 
 
 [11]
-<figures/tabular_figure_1_win_rate.pdf, id=63, 832.583pt x 585.5871pt>
-File: figures/tabular_figure_1_win_rate.pdf Graphic file (type pdf)
-<use figures/tabular_figure_1_win_rate.pdf>
-Package pdftex.def Info: figures/tabular_figure_1_win_rate.pdf  used on input l
-ine 72.
-(pdftex.def)             Requested size: 170.09244pt x 119.62616pt.
-<figures/hybrid_figure_1_win_rate.pdf, id=64, 832.583pt x 585.5871pt>
-File: figures/hybrid_figure_1_win_rate.pdf Graphic file (type pdf)
-<use figures/hybrid_figure_1_win_rate.pdf>
-Package pdftex.def Info: figures/hybrid_figure_1_win_rate.pdf  used on input li
-ne 79.
-(pdftex.def)             Requested size: 170.09244pt x 119.62616pt.
+Overfull \hbox (0.5138pt too wide) in paragraph at lines 212--214
+\T1/cmr/m/n/10 The hazard-gated tar-get switches dy-nam-i-cally be-tween pure off-policy Q-learning
+ []
+
+
+LaTeX Warning: Citation `alshiekh2017safe' on page 12 undefined on input line 225.
+
+
+Overfull \hbox (11.34636pt too wide) in paragraph at lines 225--228
+[]\T1/cmr/bx/n/10 (Convergence and Safety-Abstraction In-vari-ance of $\OMS/cmsy/m/n/10 T[]$ \T1/cmr/bx/n/10 [?,
+ []
+
+
+LaTeX Warning: Citation `alshiekh2017safe' on page 12 undefined on input line 230.
+
 
 
 [12]
-Overfull \hbox (2.95763pt too wide) in paragraph at lines 90--91
-\T1/cmr/m/n/10 steps) for Sep-a-rate train-ing. This rep-re-sents a \T1/cmr/bx/
-n/10 24.5% re-duc-tion in episodes
- []
 
+LaTeX Warning: Citation `alshiekh2017safe' on page 13 undefined on input line 245.
 
-Overfull \hbox (3.6033pt too wide) in paragraph at lines 91--92
-\T1/cmr/bx/n/10 adap-ta-tion steps\T1/cmr/m/n/10 . Un-der Dense re-wards, Cur-r
-icu-lum sim-i-larly re-duces adap-
- []
-
-<figures/tabular_figure_2_rewards.pdf, id=68, 1007.22423pt x 690.8122pt>
-File: figures/tabular_figure_2_rewards.pdf Graphic file (type pdf)
-<use figures/tabular_figure_2_rewards.pdf>
-Package pdftex.def Info: figures/tabular_figure_2_rewards.pdf  used on input li
-ne 101.
-(pdftex.def)             Requested size: 170.09244pt x 116.65648pt.
-<figures/hybrid_figure_2_rewards.pdf, id=69, 1007.22423pt x 690.8122pt>
-File: figures/hybrid_figure_2_rewards.pdf Graphic file (type pdf)
-<use figures/hybrid_figure_2_rewards.pdf>
-Package pdftex.def Info: figures/hybrid_figure_2_rewards.pdf  used on input lin
-e 108.
-(pdftex.def)             Requested size: 170.09244pt x 116.65648pt.
 
 
 [13]
 
-[14 <./figures/tabular_figure_1_win_rate.pdf> <./figures/hybrid_figure_1_win_ra
-te.pdf>]
+LaTeX Warning: Citation `singh2000convergence' on page 14 undefined on input line 276.
 
-[15 <./figures/tabular_figure_2_rewards.pdf> <./figures/hybrid_figure_2_rewards
-.pdf>]
+) (sections/06_implementation_details/implementation.tex
+sections/06_implementation_details/implementation.tex:9: Undefined control sequence.
+l.9 ...nd reinforcement learning control (\autoref
+                                                  {fig:arch_uml}). Specifica...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:9: Missing $ inserted.
+<inserted text> 
+                $
+l.9 ...cement learning control (\autoref{fig:arch_
+                                                  uml}). Specifically, \text...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:9: Extra }, or forgotten $.
+l.9 ...nt learning control (\autoref{fig:arch_uml}
+                                                  ). Specifically, \texttt{B...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:10: Missing $ inserted.
+<inserted text> 
+                $
+l.10 
+     
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (1393.39806pt too wide) in paragraph at lines 9--10
+\T1/cmr/m/n/10 ing con-trol (fig:arch$[]\OML/cmm/m/it/10 ml\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 :Specifically; []\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 specifiesthesimulationcontract\OT1/cmr/m/n/10 ([]\OML/cmm/m/it/10 and[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 usingshareddatastructures\OT1/cmr/m/n/10 ([]\OML/cmm/m/it/10 ; []; and[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; []\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 definesthedeterministicsearchcontract\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 ; and[]specifies[]; []; and[]:$ 
+ []
+
+
+
+[14]
+<figures/fig_overall_architecture.png, id=82, 700.6175pt x 564.1075pt>
+File: figures/fig_overall_architecture.png Graphic file (type png)
+<use figures/fig_overall_architecture.png>
+Package pdftex.def Info: figures/fig_overall_architecture.png  used on input line 13.
+(pdftex.def)             Requested size: 347.12354pt x 279.4966pt.
+
+sections/06_implementation_details/implementation.tex:18: Undefined control sequence.
+l.18 As shown in \autoref
+                         {fig:arch_uml}, concrete implementations realize th...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:18: Missing $ inserted.
+<inserted text> 
+                $
+l.18 As shown in \autoref{fig:arch_
+                                   uml}, concrete implementations realize th...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:18: Extra }, or forgotten $.
+l.18 As shown in \autoref{fig:arch_uml}
+                                       , concrete implementations realize th...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:19: Missing $ inserted.
+<inserted text> 
+                $
+l.19 \begin{enumerate}
+                      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:19: Missing \endgroup inserted.
+<inserted text> 
+                \endgroup 
+l.19 \begin{enumerate}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Overfull \hbox (85.54785pt too wide) in paragraph at lines 18--19
+[]\T1/cmr/m/n/10 As shown in fig:arch$[]\OML/cmm/m/it/10 ml; concreteimplementationsrealizetheseabstractcontractswithoutcross \OMS/cmsy/m/n/10 ^^@
+ []
+
+
+sections/06_implementation_details/implementation.tex:20: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.20     \item \textbf
+                      {Simulation and Search (\texttt{env/}, \texttt{planner...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 20.
+
+
+[15 <./figures/fig_overall_architecture.png>]
+
+sections/06_implementation_details/implementation.tex:21: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.21     \item \textbf
+                      {RL Abstraction and Control (\texttt{discretizer/}, \t...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Overfull \hbox (83.71303pt too wide) in paragraph at lines 21--22
+[]\T1/cmr/bx/n/10 RL Ab-strac-tion and Con-trol (\T1/cmtt/m/n/10 discretizer/\T1/cmr/bx/n/10 , \T1/cmtt/m/n/10 rewards/\T1/cmr/bx/n/10 , \T1/cmtt/m/n/10 agent/\T1/cmr/bx/n/10 )\T1/cmr/m/n/10 : \T1/cmtt/m/n/10 MarioStateDiscretizer
+ []
+
+
+Overfull \hbox (28.56665pt too wide) in paragraph at lines 21--22
+\T1/cmr/m/n/10 im-ple-ments \T1/cmtt/m/n/10 BaseDiscretizer\T1/cmr/m/n/10 ; \T1/cmtt/m/n/10 BalancedRewardStrategy\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 DenseRewardStrategy\T1/cmr/m/n/10 ,
+ []
+
+
+Overfull \hbox (3.73938pt too wide) in paragraph at lines 21--22
+\T1/cmr/m/n/10 pat-tern; and \T1/cmtt/m/n/10 TabularQAgent \T1/cmr/m/n/10 and \T1/cmtt/m/n/10 HybridQSARSAAgent \T1/cmr/m/n/10 im-ple-ment \T1/cmtt/m/n/10 BaseAgent\T1/cmr/m/n/10 . 
+ []
+
+
+sections/06_implementation_details/implementation.tex:22: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.22     \item \textbf
+                      {Training Orchestration (\texttt{training/})}: \texttt...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Overfull \hbox (10.15448pt too wide) in paragraph at lines 22--23
+\T1/cmr/m/n/10 (\T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseDiscretizer\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseRewardStrategy\T1/cmr/m/n/10 , and \T1/cmtt/m/n/10 BaseAgent\T1/cmr/m/n/10 )
+ []
+
+
+sections/06_implementation_details/implementation.tex:23: LaTeX Error: \begin{document} ended by \end{enumerate}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.23 \end{enumerate}
+                    
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+sections/06_implementation_details/implementation.tex:23: Missing } inserted.
+<inserted text> 
+                }
+l.23 \end{enumerate}
+                    
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:23: Missing } inserted.
+<inserted text> 
+                }
+l.23 \end{enumerate}
+                    
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:23: Missing } inserted.
+<inserted text> 
+                }
+l.23 \end{enumerate}
+                    
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:23: Extra \endgroup.
+<recently read> \endgroup 
+                          
+l.23 \end{enumerate}
+                    
+Things are pretty mixed up, but I think the worst is over.
+
+sections/06_implementation_details/implementation.tex:28: Undefined control sequence.
+l.28 \autoref
+             {fig:env_planner_uml} presents the detailed UML class diagram o...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:28: Missing $ inserted.
+<inserted text> 
+                $
+l.28 \autoref{fig:env_
+                      planner_uml} presents the detailed UML class diagram o...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:28: Extra }, or forgotten $.
+l.28 \autoref{fig:env_planner_uml}
+                                   presents the detailed UML class diagram o...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:29: Missing $ inserted.
+<inserted text> 
+                $
+l.29 
+     
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (203.09982pt too wide) in paragraph at lines 28--29
+\T1/cmr/m/n/10 fig:env$[]\OML/cmm/m/it/10 lanner[]mlpresentsthedetailedUMLclassdiagramoftheenvironment\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 andsearchbaseline\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 subsystems:$ 
+ []
+
+<figures/fig_env_planner_uml.png, id=88, 905.3825pt x 837.1275pt>
+File: figures/fig_env_planner_uml.png Graphic file (type png)
+<use figures/fig_env_planner_uml.png>
+Package pdftex.def Info: figures/fig_env_planner_uml.png  used on input line 32.
+(pdftex.def)             Requested size: 347.12354pt x 320.94748pt.
+
+Overfull \hbox (4.51697pt too wide) in paragraph at lines 39--40
+\T1/cmr/m/n/10 dat-a-classes with poly-mor-phic sub-class-ing for \T1/cmtt/m/n/10 Ghost \T1/cmr/m/n/10 (\T1/cmtt/m/n/10 LaserGhost\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 WispGhost\T1/cmr/m/n/10 )
+ []
+
+
+Overfull \hbox (7.32184pt too wide) in paragraph at lines 40--41
+[]\T1/cmr/bx/n/10 Environment Con-tract (\T1/cmtt/m/n/10 core/base_env.py\T1/cmr/bx/n/10 )\T1/cmr/m/n/10 : De-cou-ples sim-u-la-tion physics
+ []
+
+
+Overfull \hbox (0.77483pt too wide) in paragraph at lines 41--42
+[]\T1/cmr/bx/n/10 Cultural Ren-der-ing (\T1/cmtt/m/n/10 GameRenderer\T1/cmr/bx/n/10 )\T1/cmr/m/n/10 : Lazy-initialized (\T1/cmtt/m/n/10 0..1\T1/cmr/m/n/10 ) Pygame ren-
+ []
+
+sections/06_implementation_details/implementation.tex:51: Undefined control sequence.
+l.51 ... $(\text{width}, \text{height})$ (\autoref
+                                                  {fig:aabb_entities}). Each...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:51: Missing $ inserted.
+<inserted text> 
+                $
+l.51 ...idth}, \text{height})$ (\autoref{fig:aabb_
+                                                  entities}). Each class exp...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:51: Extra }, or forgotten $.
+l.51 ...ext{height})$ (\autoref{fig:aabb_entities}
+                                                  ). Each class exposes the ...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:52: Missing $ inserted.
+<inserted text> 
+                $
+l.52 \begin{itemize}
+                    
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:52: Missing \endgroup inserted.
+<inserted text> 
+                \endgroup 
+l.52 \begin{itemize}
+                    
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Overfull \hbox (223.55185pt too wide) in paragraph at lines 51--52
+[]\T1/cmr/m/n/10 , [])$\OML/cmm/m/it/10 forunifiedoverlaptests; while[]; []; and[]additionallyprovidecomputededgeaccessors[]$\T1/cmr/m/n/10 =
+ []
+
+
+Overfull \hbox (56.21329pt too wide) in paragraph at lines 51--52
+\T1/cmr/m/n/10 x + []$\OML/cmm/m/it/10 and[]$\T1/cmr/m/n/10 = y + []$\OML/cmm/m/it/10 socollisionresolutionneverduplicatesboundaryarithmetic \OT1/cmr/m/n/10 :$ 
+ []
+
+
 
 [16]
-Overfull \hbox (5.70148pt too wide) in paragraph at lines 220--221
-\T1/cmr/m/n/10 global steps), while Hy-brid Dense ac-com-plishes this in $\OT1/
-cmr/m/n/10 152[]128$ \T1/cmr/m/n/10 steps ($\OT1/cmr/m/n/10 1[]069[]947$
+
+sections/06_implementation_details/implementation.tex:53: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.53     \item \textbf
+                      {\texttt{Player}}: Extends the base AABB ($24 \times 3...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Overfull \hbox (13.46953pt too wide) in paragraph at lines 53--54
+\T1/cmtt/m/n/10 facing_right \T1/cmr/m/n/10 (ori-en-ta-tion). Call-ing \T1/cmtt/m/n/10 reset(start_x, start_y) \T1/cmr/m/n/10 re-stores $\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x; y\OT1/cmr/m/n/10 )$\T1/cmr/m/n/10 ,
+ []
+
+
+sections/06_implementation_details/implementation.tex:54: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.54     \item \textbf
+                      {\texttt{Obstacle}}: Represents static solid AABBs ($3...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[17 <./figures/fig_env_planner_uml.png>]
+
+sections/06_implementation_details/implementation.tex:55: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.55     \item \textbf
+                      {\texttt{WarmthItem}}: Models a $14 \times 14\text{ px...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+sections/06_implementation_details/implementation.tex:56: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.56     \item \textbf
+                      {\texttt{GoalFlag}}: Defines the $64 \times 88\text{ p...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+sections/06_implementation_details/implementation.tex:57: LaTeX Error: \begin{document} ended by \end{itemize}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.57 \end{itemize}
+                  
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+sections/06_implementation_details/implementation.tex:57: Missing } inserted.
+<inserted text> 
+                }
+l.57 \end{itemize}
+                  
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:57: Missing } inserted.
+<inserted text> 
+                }
+l.57 \end{itemize}
+                  
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:57: Extra \endgroup.
+<recently read> \endgroup 
+                          
+l.57 \end{itemize}
+                  
+Things are pretty mixed up, but I think the worst is over.
+
+<figures/fig_aabb_entities.png, id=97, 596.9502pt x 554.7927pt>
+File: figures/fig_aabb_entities.png Graphic file (type png)
+<use figures/fig_aabb_entities.png>
+Package pdftex.def Info: figures/fig_aabb_entities.png  used on input line 61.
+(pdftex.def)             Requested size: 347.12354pt x 322.6096pt.
+
+Underfull \hbox (badness 1394) in paragraph at lines 62--62
+[]\T1/cmr/m/n/10 Fig.3: |Pure rect-an-gu-lar AABB en-ti-ties in \T1/cmtt/m/n/10 env/entities.py\T1/cmr/m/n/10 : (a) shared
+ []
+
+sections/06_implementation_details/implementation.tex:67: Undefined control sequence.
+l.67 ...nal time-varying hazard geometry (\autoref
+                                                  {fig:pit_mechanics}). Floo...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:67: Missing $ inserted.
+<inserted text> 
+                $
+l.67 ...varying hazard geometry (\autoref{fig:pit_
+                                                  mechanics}). Floor loss is...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:67: Extra }, or forgotten $.
+l.67 ...zard geometry (\autoref{fig:pit_mechanics}
+                                                  ). Floor loss is evaluated...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:67: Missing $ inserted.
+<inserted text> 
+                $
+l.67 ...exttt{contains(x, width)}, which tests $x_
+                                                  {\text{start}} < x + w/2 <...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (188.80302pt too wide) in paragraph at lines 67--68
+\T1/cmr/m/n/10 e-try (fig:pit$[]\OML/cmm/m/it/10 echanics\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 :Floorlossisevaluatedthroughcenter \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 pointcontainmentin[]; whichtests$\T1/cmr/m/n/10 x$[] \OML/cmm/m/it/10 <
  []
 
 
 
-[17]
-<figures/tabular_figure_3_efficiency.pdf, id=522, 699.87724pt x 540.02815pt>
-File: figures/tabular_figure_3_efficiency.pdf Graphic file (type pdf)
-<use figures/tabular_figure_3_efficiency.pdf>
-Package pdftex.def Info: figures/tabular_figure_3_efficiency.pdf  used on input
- line 228.
-(pdftex.def)             Requested size: 170.09244pt x 131.24095pt.
-<figures/hybrid_figure_3_efficiency.pdf, id=523, 699.87724pt x 540.02815pt>
-File: figures/hybrid_figure_3_efficiency.pdf Graphic file (type pdf)
-<use figures/hybrid_figure_3_efficiency.pdf>
-Package pdftex.def Info: figures/hybrid_figure_3_efficiency.pdf  used on input 
-line 235.
-(pdftex.def)             Requested size: 170.09244pt x 131.24095pt.
+[18 <./figures/fig_aabb_entities.png>]
+<figures/fig_pit_mechanics.png, id=102, 599.841pt x 465.4188pt>
+File: figures/fig_pit_mechanics.png Graphic file (type png)
+<use figures/fig_pit_mechanics.png>
+Package pdftex.def Info: figures/fig_pit_mechanics.png  used on input line 71.
+(pdftex.def)             Requested size: 347.12354pt x 269.33943pt.
+
+Overfull \hbox (42.44672pt too wide) in paragraph at lines 78--79
+[]\T1/cmr/bx/n/10 Phase 1 (Warn-ing Em-bers, $\OT1/cmr/m/n/10 65 \OMS/cmsy/m/n/10 ^^T [] \OML/cmm/m/it/10 < \OT1/cmr/m/n/10 80$\T1/cmr/bx/n/10 )\T1/cmr/m/n/10 : Still non-lethal (\T1/cmtt/m/n/10 get_flame_rect()
+ []
 
 
-[18 <./figures/tabular_figure_3_efficiency.pdf> <./figures/hybrid_figure_3_effi
-ciency.pdf>]
-Overfull \hbox (1.54132pt too wide) in paragraph at lines 261--262
-\T1/cmr/m/n/10 early ex-plo-ration (Episodes 1--100) against fi-nal con-verged 
-per-for-mance (Episodes
+Overfull \hbox (15.98317pt too wide) in paragraph at lines 79--80
+\T1/cmr/m/n/10 where $\OML/cmm/m/it/10 h[] \OT1/cmr/m/n/10 = [] \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 ([] \OMS/cmsy/m/n/10 ^^@ []\OT1/cmr/m/n/10 )$ \T1/cmr/m/n/10 and de-fault $[] \OT1/cmr/m/n/10 =
  []
 
 
 
-[19]
-Overfull \hbox (12.91214pt too wide) in paragraph at lines 301--302
-[]\T1/cmr/bx/n/10 Adversary Ve-loc-ity and Al-ti-tude Het-ero-gene-ity\T1/cmr/m
-/n/10 : While Ex-pected SARSA
+[19 <./figures/fig_pit_mechanics.png>]
+sections/06_implementation_details/implementation.tex:83: Undefined control sequence.
+l.83 ...$= (x - r,\; y - r,\; 2r,\; 2r)$ (\autoref
+                                                  {fig:wisp_mechanics}). Its...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:83: Missing $ inserted.
+<inserted text> 
+                $
+l.83 ...\; y - r,\; 2r,\; 2r)$ (\autoref{fig:wisp_
+                                                  mechanics}). Its \texttt{u...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:83: Extra }, or forgotten $.
+l.83 ...; 2r,\; 2r)$ (\autoref{fig:wisp_mechanics}
+                                                  ). Its \texttt{update(pits...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:84: Missing $ inserted.
+<inserted text> 
+                $
+l.84 
+     
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (290.53792pt too wide) in paragraph at lines 83--84
+\T1/cmr/m/n/10 cen-tered $\OT1/cmr/m/n/10 12 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 12[]$ \T1/cmr/m/n/10 AABB via \T1/cmtt/m/n/10 rect $\OT1/cmr/m/n/10 = (\OML/cmm/m/it/10 x \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 r;  y \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 r;  \OT1/cmr/m/n/10 2\OML/cmm/m/it/10 r;  \OT1/cmr/m/n/10 2\OML/cmm/m/it/10 r\OT1/cmr/m/n/10 )$ \T1/cmr/m/n/10 (fig:wisp$[]\OML/cmm/m/it/10 echanics\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 :Its[]methodgovernsatwo \OMS/cmsy/m/n/10 ^^@
  []
 
-) (sections/08_conclusion_future_work/conclusion.tex
+<figures/fig_wisp_mechanics.png, id=108, 641.5167pt x 358.4592pt>
+File: figures/fig_wisp_mechanics.png Graphic file (type png)
+<use figures/fig_wisp_mechanics.png>
+Package pdftex.def Info: figures/fig_wisp_mechanics.png  used on input line 87.
+(pdftex.def)             Requested size: 347.12354pt x 193.96436pt.
+sections/06_implementation_details/implementation.tex:98: Undefined control sequence.
+l.98 ...te Method hook. As illustrated in \autoref
+                                                  {fig:monster_base}(a), \te...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 
-[20]
+sections/06_implementation_details/implementation.tex:98: Missing $ inserted.
+<inserted text> 
+                $
+l.98 ...k. As illustrated in \autoref{fig:monster_
+                                                  base}(a), \texttt{update(p...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:98: Extra }, or forgotten $.
+l.98 ... illustrated in \autoref{fig:monster_base}
+                                                  (a), \texttt{update(player...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:99: Missing $ inserted.
+<inserted text> 
+                $
+l.99 
+     
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (251.62054pt too wide) in paragraph at lines 98--99
+\T1/cmr/m/n/10 fig:monster$[]\OML/cmm/m/it/10 ase\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 a\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; []driveseverymonsterthroughthreedistinctlifecyclestates\OT1/cmr/m/n/10 ([]) :$ 
+ []
+
+<figures/fig_monster_base.png, id=109, 641.5167pt x 211.5102pt>
+File: figures/fig_monster_base.png Graphic file (type png)
+<use figures/fig_monster_base.png>
+Package pdftex.def Info: figures/fig_monster_base.png  used on input line 102.
+(pdftex.def)             Requested size: 347.12354pt x 114.4494pt.
+
+
+[20 <./figures/fig_wisp_mechanics.png>]
+sections/06_implementation_details/implementation.tex:113: Undefined control sequence.
+l.113 ... across gaps of arbitrary width, \autoref
+                                                  {fig:monster_base}(b) illu...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:113: Missing $ inserted.
+<inserted text> 
+                $
+l.113 ...of arbitrary width, \autoref{fig:monster_
+                                                  base}(b) illustrates the s...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:113: Extra }, or forgotten $.
+l.113 ...bitrary width, \autoref{fig:monster_base}
+                                                  (b) illustrates the shared...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+LaTeX Warning: Reference `lst:vault_pit' on page 21 undefined on input line 113.
+
+sections/06_implementation_details/implementation.tex:113: Missing $ inserted.
+<inserted text> 
+                $
+l.113 ...utes the exact ballistic launch pair $(v_
+                                                  x, v_y)$ from the horizont...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (397.79242pt too wide) in paragraph at lines 113--114
+\OML/cmm/m/it/10 vaultingmechanism \OT1/cmr/m/n/10 : \OML/cmm/m/it/10 once[]detectsapitwithinthesubclasslookaheaddistance; []\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 Listing []\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 computestheexactballisticlaunchpair$\T1/cmr/m/n/10 (v$[]\OML/cmm/m/it/10 ; v[]\OT1/cmr/m/n/10 )$
+ []
+
+
+sections/06_implementation_details/implementation.tex:117: LaTeX Error: Environment lstlisting undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.117 \begin{lstlisting}
+                        [caption={Ballistic pit-vaulting calculation in \tex...
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+sections/06_implementation_details/implementation.tex:117: Missing $ inserted.
+<inserted text> 
+                $
+l.117 ...ttt{env/entities.py}).},label={lst:vault_
+                                                  pit}]
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:117: Extra }, or forgotten $.
+l.117 ...env/entities.py}).},label={lst:vault_pit}
+                                                  ]
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+sections/06_implementation_details/implementation.tex:124: LaTeX Error: \begin{document} ended by \end{lstlisting}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.124 \end{lstlisting}
+                      
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+sections/06_implementation_details/implementation.tex:124: Missing $ inserted.
+<inserted text> 
+                $
+l.124 \end{lstlisting}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:124: Missing } inserted.
+<inserted text> 
+                }
+l.124 \end{lstlisting}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Overfull \hbox (243.14896pt too wide) in paragraph at lines 116--126
+\T1/cmr/m/n/10 [caption=Ballistic pit-vaulting cal-cu-la-tion in \T1/cmtt/m/n/10 GraveMonster._vault_pit() \T1/cmr/m/n/10 (\T1/cmtt/m/n/10 env/entities.py\T1/cmr/m/n/10 ).,label=lst:vault$[]\OML/cmm/m/it/10 it\OT1/cmr/m/n/10 ]\OML/cmm/m/it/10 def[]ault[]it\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 self; pit \OT1/cmr/m/n/10 :
+ []
+
+
+Overfull \hbox (73.1992pt too wide) in paragraph at lines 116--126
+\OML/cmm/m/it/10 target[]air[]ime \OT1/cmr/m/n/10 = 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0 \OMS/cmsy/m/n/10 ^^C \OML/cmm/m/it/10 abs\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 self:leap[]orce[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 =self:gravityself:vx \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 leap[]ist=air[]ime\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 self:vy \OT1/cmr/m/n/10 =
+ []
+
+
+
+[21 <./figures/fig_monster_base.png>]
+sections/06_implementation_details/implementation.tex:128: Undefined control sequence.
+l.128 ... movement regimes illustrated in \autoref
+                                                  {fig:quynhaptrang}(a), wit...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:128: Undefined control sequence.
+l.128 ...g an elevated platform) shown in \autoref
+                                                  {fig:quynhaptrang}(b):
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+<figures/fig_quynhaptrang.png, id=118, 596.9502pt x 378.213pt>
+File: figures/fig_quynhaptrang.png Graphic file (type png)
+<use figures/fig_quynhaptrang.png>
+Package pdftex.def Info: figures/fig_quynhaptrang.png  used on input line 136.
+(pdftex.def)             Requested size: 347.12354pt x 219.92924pt.
+sections/06_implementation_details/implementation.tex:142: Undefined control sequence.
+l.142 ...ycle integrated under $g = 0.4$ (\autoref
+                                                  {fig:cuongthi}(a)), with t...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:142: Undefined control sequence.
+l.142 ...vated platform hopping) shown in \autoref
+                                                  {fig:cuongthi}(b):
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (10.62798pt too wide) in paragraph at lines 144--145
+[]\T1/cmr/bx/n/10 Ground Pur-suit Mode\T1/cmr/m/n/10 : Re-mains sta-tion-ary on $[]$ for \T1/cmtt/m/n/10 pause_duration
+ []
+
+<figures/fig_cuongthi.png, id=119, 596.9502pt x 378.213pt>
+File: figures/fig_cuongthi.png Graphic file (type png)
+<use figures/fig_cuongthi.png>
+Package pdftex.def Info: figures/fig_cuongthi.png  used on input line 150.
+(pdftex.def)             Requested size: 347.12354pt x 219.92924pt.
+sections/06_implementation_details/implementation.tex:156: Undefined control sequence.
+l.156 ...tance rather than boolean flags (\autoref
+                                                  {fig:ghost_mechanics}):
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:156: Missing $ inserted.
+<inserted text> 
+                $
+l.156 ...r than boolean flags (\autoref{fig:ghost_
+                                                  mechanics}):
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:156: Extra }, or forgotten $.
+l.156 ...lean flags (\autoref{fig:ghost_mechanics}
+                                                  ):
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:157: Missing $ inserted.
+<inserted text> 
+                $
+l.157 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (20.02916pt too wide) in paragraph at lines 156--157
+\T1/cmtt/m/n/10 bottom\T1/cmr/m/n/10 ) and ex-tend it via in-her-i-tance rather than boolean flags (fig:ghost$[]\OML/cmm/m/it/10 echanics\OT1/cmr/m/n/10 ) :$ 
+ []
+
+<figures/fig_ghost_mechanics.png, id=120, 591.1686pt x 538.8933pt>
+File: figures/fig_ghost_mechanics.png Graphic file (type png)
+<use figures/fig_ghost_mechanics.png>
+Package pdftex.def Info: figures/fig_ghost_mechanics.png  used on input line 160.
+(pdftex.def)             Requested size: 347.12354pt x 316.43129pt.
+
+
+[22]
+
+[23 <./figures/fig_quynhaptrang.png>]
+sections/06_implementation_details/implementation.tex:174: Undefined control sequence.
+l.174 ...n observation \texttt{RawState} (\autoref
+                                                  {tab:raw_state_schema}), t...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:174: Missing $ inserted.
+<inserted text> 
+                $
+l.174 ...tion \texttt{RawState} (\autoref{tab:raw_
+                                                  state_schema}), the discre...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:174: Extra }, or forgotten $.
+l.174 ...RawState} (\autoref{tab:raw_state_schema}
+                                                  ), the discrete control in...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:175: Missing $ inserted.
+<inserted text> 
+                $
+l.175 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (0.43048pt too wide) in paragraph at lines 174--175
+\T1/cmr/m/n/10 stract \T1/cmtt/m/n/10 BaseEnvironment \T1/cmr/m/n/10 con-tract (\T1/cmtt/m/n/10 reset()\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 step(action)\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 render()\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 close()\T1/cmr/m/n/10 )
+ []
+
+
+Overfull \hbox (172.9669pt too wide) in paragraph at lines 174--175
+\T1/cmr/m/n/10 tion \T1/cmtt/m/n/10 RawState \T1/cmr/m/n/10 (tab:raw$[]\OML/cmm/m/it/10 tate[]chema\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; thediscretecontrolinterface[]; andthetransitionoutcomerecord[]:$ 
+ []
+
+
+sections/06_implementation_details/implementation.tex:176: LaTeX Error: Unknown float option `H'.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.176 \begin{table}[H]
+                      
+Option `H' ignored and `p' used.
+
+sections/06_implementation_details/implementation.tex:177: Undefined control sequence.
+<argument> ...ed with panels (a)--(g) of \autoref 
+                                                  {fig:raw_state}. Absent up...
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:177: Undefined control sequence.
+<argument> ...ed with panels (a)--(g) of \autoref 
+                                                  {fig:raw_state}. Absent up...
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:177: Missing $ inserted.
+<inserted text> 
+                $
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:177: Extra }, or forgotten $.
+<argument> ...(a)--(g) of \autoref {fig:raw_state}
+                                                  . Absent upcoming hazards ...
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:177: Missing $ inserted.
+<inserted text> 
+                $
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:177: Missing } inserted.
+<inserted text> 
+                }
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:177: Undefined control sequence.
+<argument> ...ed with panels (a)--(g) of \autoref 
+                                                  {fig:raw_state}. Absent up...
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:177: Missing $ inserted.
+<inserted text> 
+                $
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:177: Extra }, or forgotten $.
+<argument> ...(a)--(g) of \autoref {fig:raw_state}
+                                                  . Absent upcoming hazards ...
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:177: Missing $ inserted.
+<inserted text> 
+                $
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Underfull \hbox (badness 3323) in paragraph at lines 177--177
+\T1/cmr/m/n/10 aligned with pan-els (a)--(g) of fig:raw$[]\OML/cmm/m/it/10 tate:Absentupcominghazardsusea$\T1/cmr/m/n/10 -
+ []
+
+sections/06_implementation_details/implementation.tex:177: Missing } inserted.
+<inserted text> 
+                }
+l.177 ... hazards use a $-1.0$ distance sentinel.}
+                                                  
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:203: Undefined control sequence.
+l.203 ...ayer across seven entity groups (\autoref
+                                                  {fig:raw_state}(a)--(g) an...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:203: Missing $ inserted.
+<inserted text> 
+                $
+l.203 ...ss seven entity groups (\autoref{fig:raw_
+                                                  state}(a)--(g) and \autore...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:203: Extra }, or forgotten $.
+l.203 ...en entity groups (\autoref{fig:raw_state}
+                                                  (a)--(g) and \autoref{tab:...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:203: Undefined control sequence.
+l.203 ...toref{fig:raw_state}(a)--(g) and \autoref
+                                                  {tab:raw_state_schema}), u...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:204: Missing $ inserted.
+<inserted text> 
+                $
+l.204 \begin{itemize}
+                     
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:204: Missing \endgroup inserted.
+<inserted text> 
+                \endgroup 
+l.204 \begin{itemize}
+                     
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Overfull \hbox (134.28485pt too wide) in paragraph at lines 203--204
+\T1/cmr/m/n/10 (fig:raw$[]\OML/cmm/m/it/10 tate\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 a\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ ^^@\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 and[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; usinga$\T1/cmr/m/n/10 -1.0$\OML/cmm/m/it/10 sentinelwhenevernoentityofagiventypeliesahead:$ 
+ []
+
+
+sections/06_implementation_details/implementation.tex:205: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.205     \item \textbf
+                       {Why it is needed}: Exposing absolute world coordinat...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Overfull \hbox (37.92548pt too wide) in paragraph at lines 205--206
+\T1/cmr/m/n/10 loc-i-ties, and tim-ing tele-graphs (\T1/cmtt/m/n/10 pit_fire_countdown\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 laser_angle\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 wisp_charging\T1/cmr/m/n/10 ,
+ []
+
+
+sections/06_implementation_details/implementation.tex:206: LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.206     \item \textbf
+                       {Role in Q-Learning}: \texttt{RawState} acts as the s...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Overfull \hbox (54.43533pt too wide) in paragraph at lines 206--207
+[]\T1/cmr/bx/n/10 Role in Q-Learning\T1/cmr/m/n/10 : \T1/cmtt/m/n/10 RawState \T1/cmr/m/n/10 acts as the struc-tured in-put to \T1/cmtt/m/n/10 MarioStateDiscretizer
+ []
+
+
+
+[24 <./figures/fig_cuongthi.png>]
+
+[25]
+
+sections/06_implementation_details/implementation.tex:207: LaTeX Error: \begin{document} ended by \end{itemize}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.207 \end{itemize}
+                   
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+sections/06_implementation_details/implementation.tex:207: Missing } inserted.
+<inserted text> 
+                }
+l.207 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:207: Missing } inserted.
+<inserted text> 
+                }
+l.207 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:207: Missing } inserted.
+<inserted text> 
+                }
+l.207 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:207: Missing } inserted.
+<inserted text> 
+                }
+l.207 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:207: Missing } inserted.
+<inserted text> 
+                }
+l.207 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:207: Missing } inserted.
+<inserted text> 
+                }
+l.207 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:207: Missing } inserted.
+<inserted text> 
+                }
+l.207 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:207: Extra \endgroup.
+<recently read> \endgroup 
+                          
+l.207 \end{itemize}
+                   
+Things are pretty mixed up, but I think the worst is over.
+
+
+sections/06_implementation_details/implementation.tex:209: LaTeX Error: Unknown float option `H'.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.209 \begin{figure}[H]
+                       
+Option `H' ignored and `p' used.
+
+<figures/fig_raw_state.png, id=137, 589.9641pt x 405.6756pt>
+File: figures/fig_raw_state.png Graphic file (type png)
+<use figures/fig_raw_state.png>
+Package pdftex.def Info: figures/fig_raw_state.png  used on input line 211.
+(pdftex.def)             Requested size: 347.12354pt x 238.69656pt.
+
+
+[26 <./figures/fig_ghost_mechanics.png>]
+
+[27 <./figures/fig_raw_state.png>]
+Overfull \hbox (23.17493pt too wide) in paragraph at lines 224--225
+\T1/cmr/m/n/10 non-lethal ob-sta-cle con-tact (\T1/cmtt/m/n/10 hit_obstacle\T1/cmr/m/n/10 ), and six lethal haz-ard flags (\T1/cmtt/m/n/10 fell_in_pit\T1/cmr/m/n/10 ,
+ []
+
+
+Overfull \hbox (39.2765pt too wide) in paragraph at lines 233--234
+ \T1/cmr/bx/n/10 Game En-vi-ron-ment Core Log-ics[] \T1/cmr/m/n/10 Im-ple-ment-ing \T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 GameEnvironment
+ []
+
+
+Overfull \hbox (3.77028pt too wide) in paragraph at lines 236--237
+[] \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 32\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0)$\T1/cmr/m/n/10 , in-vokes \T1/cmtt/m/n/10 reset() \T1/cmr/m/n/10 on ev-ery \T1/cmtt/m/n/10 Ghost\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 GraveMonster\T1/cmr/m/n/10 , and \T1/cmtt/m/n/10 WarmthItem\T1/cmr/m/n/10 ,
+ []
+
+sections/06_implementation_details/implementation.tex:239: Undefined control sequence.
+l.239 ...es four strictly ordered stages (\autoref
+                                                  {fig:step_pipeline}(a)) so...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:239: Missing $ inserted.
+<inserted text> 
+                $
+l.239 ...rictly ordered stages (\autoref{fig:step_
+                                                  pipeline}(a)) so that hori...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:239: Extra }, or forgotten $.
+l.239 ...dered stages (\autoref{fig:step_pipeline}
+                                                  (a)) so that horizontal an...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:240: Missing $ inserted.
+<inserted text> 
+                $
+l.240 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (317.18219pt too wide) in paragraph at lines 239--240
+\T1/cmr/m/n/10 ments \T1/cmtt/m/n/10 step_count \T1/cmr/m/n/10 and ex-e-cutes four strictly or-dered stages (fig:step$[]\OML/cmm/m/it/10 ipeline\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 a\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 sothathorizontalandverticalconstraintsneverinterferewithoneanother \OT1/cmr/m/n/10 :$ 
+ []
+
+<figures/fig_step_pipeline.png, id=146, 596.9502pt x 429.2838pt>
+File: figures/fig_step_pipeline.png Graphic file (type png)
+<use figures/fig_step_pipeline.png>
+Package pdftex.def Info: figures/fig_step_pipeline.png  used on input line 243.
+(pdftex.def)             Requested size: 347.12354pt x 249.62671pt.
+
+Underfull \hbox (badness 2119) in paragraph at lines 244--244
+[]\T1/cmr/m/n/10 Fig.11: |Core physics ar-chi-tec-ture of \T1/cmtt/m/n/10 GameEnvironment.step(action) \T1/cmr/m/n/10 in
+ []
+
+sections/06_implementation_details/implementation.tex:249: Undefined control sequence.
+l.249 ... set \texttt{has\_low\_ceiling} (\autoref
+                                                  {fig:step_pipeline}(b)). P...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:249: Missing $ inserted.
+<inserted text> 
+                $
+l.249 ...tt{has\_low\_ceiling} (\autoref{fig:step_
+                                                  pipeline}(b)). Pressing \t...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:249: Extra }, or forgotten $.
+l.249 ...ow\_ceiling} (\autoref{fig:step_pipeline}
+                                                  (b)). Pressing \texttt{CRO...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:249: Missing $ inserted.
+<inserted text> 
+                $
+l.249 ... px/tick}$. After advancing $x \leftarrow
+                                                   x + v_x$ and clamping $x ...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (177.49904pt too wide) in paragraph at lines 249--250
+\T1/cmr/m/n/10 ing box against all \T1/cmtt/m/n/10 Obstacle \T1/cmr/m/n/10 in-stances to set \T1/cmtt/m/n/10 has_low_ceiling \T1/cmr/m/n/10 (fig:step$[]\OML/cmm/m/it/10 ipeline\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 b\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 :Pressing[]whilegrounded \OMS/cmsy/m/n/10 ^^@
+ []
+
+
+Overfull \hbox (466.41191pt too wide) in paragraph at lines 249--250
+\OMS/cmsy/m/n/10 ^^@ ^^@ \OML/cmm/m/it/10 orremainingbeneathalowceiling \OMS/cmsy/m/n/10 ^^@ ^^@ ^^@ \OML/cmm/m/it/10 shrinkstheplayerhitboxfrom$\T1/cmr/m/n/10 32[]$\OML/cmm/m/it/10 to$\T1/cmr/m/n/10 18[]$\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 :Initiatingacrouchwhilemovinglaunchesamomentumslideat$[]
+ []
+
+
+Overfull \hbox (319.28784pt too wide) in paragraph at lines 249--250
+\T1/cmr/m/n/10 = 6.8[]$\OML/cmm/m/it/10 dampedby$[] \T1/cmr/m/n/10 = 0.90$\OML/cmm/m/it/10 pertick\OT1/cmr/m/n/10 ; \OML/cmm/m/it/10 insidealowtunnel; holding[]or[]maintainsatleast$[]
+ []
+
+
+Overfull \hbox (345.7811pt too wide) in paragraph at lines 249--250
+\T1/cmr/m/n/10 = 2.5[]$\OML/cmm/m/it/10 sotheagentcantraversenarrowpassageswithoutstandingupintotheceiling:Standingoutdoorsrestores$\T1/cmr/m/n/10 32[]$\OML/cmm/m/it/10 heightandmovesat$[]
+ []
+
+
+
+[28]
+sections/06_implementation_details/implementation.tex:250: Undefined control sequence.
+l.250 ...solve\_pit\_wall\_collisions()} (\autoref
+                                                  {fig:step_pipeline}(c)) co...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:250: Missing $ inserted.
+<inserted text> 
+                $
+l.250 ...\_wall\_collisions()} (\autoref{fig:step_
+                                                  pipeline}(c)) confines the...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:250: Extra }, or forgotten $.
+l.250 ...ollisions()} (\autoref{fig:step_pipeline}
+                                                  (c)) confines the falling ...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:250: Missing $ inserted.
+<inserted text> 
+                $
+l.250 ...x\_start},\; \text{pit.x\_end}]$ with $v_
+                                                  x = 0$, preventing sideway...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (9.35858pt too wide) in paragraph at lines 250--251
+\T1/cmr/m/n/10 launches with $[] \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 13\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0[]$ \T1/cmr/m/n/10 and en-ables \T1/cmtt/m/n/10 can_double_jump
+ []
+
+
+Overfull \hbox (23.95667pt too wide) in paragraph at lines 250--251
+\T1/cmtt/m/n/10 not over_pit and old_bottom <= floor_y\T1/cmr/m/n/10 . Walk-ing off a ledge (\T1/cmtt/m/n/10 was_grounded
+ []
+
+
+Overfull \hbox (294.96259pt too wide) in paragraph at lines 250--251
+\T1/cmtt/m/n/10 player.bottom > floor_y\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 _resolve_pit_wall_collisions() \T1/cmr/m/n/10 (fig:step$[]\OML/cmm/m/it/10 ipeline\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 c\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 confinesthefallingplayerhorizontallywithin$\T1/cmr/m/n/10 [[],
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[29 <./figures/fig_step_pipeline.png>]
+Overfull \hbox (62.33618pt too wide) in paragraph at lines 251--252
+\T1/cmtt/m/n/10 update() \T1/cmr/m/n/10 (with \T1/cmtt/m/n/10 WispGhost \T1/cmr/m/n/10 spawn-ing a \T1/cmtt/m/n/10 WillOWisp \T1/cmr/m/n/10 when-ever \T1/cmtt/m/n/10 can_cast_wisp(step_count)
+ []
+
+sections/06_implementation_details/implementation.tex:253: Missing } inserted.
+<inserted text> 
+                }
+l.253 \end{enumerate}
+                     
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:253: Missing } inserted.
+<inserted text> 
+                }
+l.253 \end{enumerate}
+                     
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:256: Undefined control sequence.
+l.256 ...y on two pure geometric helpers (\autoref
+                                                  {fig:collision_primitives}...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:256: Missing $ inserted.
+<inserted text> 
+                $
+l.256 ...eometric helpers (\autoref{fig:collision_
+                                                  primitives} and Listing~\r...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:256: Extra }, or forgotten $.
+l.256 ...lpers (\autoref{fig:collision_primitives}
+                                                   and Listing~\ref{lst:coll...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+LaTeX Warning: Reference `lst:collision_primitives' on page 30 undefined on input line 256.
+
+sections/06_implementation_details/implementation.tex:257: Missing $ inserted.
+<inserted text> 
+                $
+l.257 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+<figures/fig_collision_primitives.png, id=154, 608.2725pt x 270.2898pt>
+File: figures/fig_collision_primitives.png Graphic file (type png)
+<use figures/fig_collision_primitives.png>
+Package pdftex.def Info: figures/fig_collision_primitives.png  used on input line 260.
+(pdftex.def)             Requested size: 347.12354pt x 154.24825pt.
+sections/06_implementation_details/implementation.tex:266: Undefined control sequence.
+l.266 ...me via four strict inequalities (\autoref
+                                                  {fig:collision_primitives}...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:266: Missing $ inserted.
+<inserted text> 
+                $
+l.266 ...ict inequalities (\autoref{fig:collision_
+                                                  primitives}(a)). It handle...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:266: Extra }, or forgotten $.
+l.266 ...ities (\autoref{fig:collision_primitives}
+                                                  (a)). It handles solid obs...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+sections/06_implementation_details/implementation.tex:267: LaTeX Error: Command \item invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.267     \item
+                \textbf{2D Line-Segment vs.\ AABB (\texttt{\_segment\_inters...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+sections/06_implementation_details/implementation.tex:267: Missing $ inserted.
+<inserted text> 
+                $
+l.267     \item \textbf
+                       {2D Line-Segment vs.\ AABB (\texttt{\_segment\_inters...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (3.61314pt too wide) in paragraph at lines 266--267
+[]\T1/cmr/bx/n/10 AABB-to-AABB Over-lap (\T1/cmtt/m/n/10 _rects_overlap\T1/cmr/bx/n/10 )\T1/cmr/m/n/10 : Tests two axis-aligned rect-
+ []
+
+
+Overfull \hbox (305.0809pt too wide) in paragraph at lines 266--267
+\T1/cmr/m/n/10 strict in-equal-i-ties (fig:collision$[]\OML/cmm/m/it/10 rimitives\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 a\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 :Ithandlessolidobstacleresolution; itempickups; pitflamecolumns; ghosts; wisps; andgravemonsters:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 266--267
+
+ []
+
+sections/06_implementation_details/implementation.tex:267: Undefined control sequence.
+l.267 ...rforms an exact three-tier test (\autoref
+                                                  {fig:collision_primitives}...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:267: Missing $ inserted.
+<inserted text> 
+                $
+l.267 ... three-tier test (\autoref{fig:collision_
+                                                  primitives}(b)): (i) a fas...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:267: Extra }, or forgotten $.
+l.267 ... test (\autoref{fig:collision_primitives}
+                                                  (b)): (i) a fast bounding-...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:267: Missing $ inserted.
+<inserted text> 
+                $
+l.267 ...x rejection comparing $\overline{p_1 p_2}
+                                                  $'s envelope against the p...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (15.56982pt too wide) in paragraph at lines 267--268
+\T1/cmr/m/n/10 ap-prox-i-mated ac-cu-rately by an axis-aligned box, \T1/cmtt/m/n/10 _segment_intersects_rect()
+ []
+
+
+Overfull \hbox (17.52145pt too wide) in paragraph at lines 267--268
+\T1/cmr/m/n/10 per-forms an ex-act three-tier test (fig:collision$[]\OML/cmm/m/it/10 rimitives\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 b\OT1/cmr/m/n/10 )) : (\OML/cmm/m/it/10 i\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 afastbounding \OMS/cmsy/m/n/10 ^^@
+ []
+
+
+
+[30 <./figures/fig_collision_primitives.png>]
+sections/06_implementation_details/implementation.tex:268: Missing } inserted.
+<inserted text> 
+                }
+l.268 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:268: Missing } inserted.
+<inserted text> 
+                }
+l.268 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+sections/06_implementation_details/implementation.tex:270: LaTeX Error: Environment lstlisting undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.270 \begin{lstlisting}
+                        [float=!ht,caption={AABB overlap and 2D laser segmen...
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+sections/06_implementation_details/implementation.tex:270: Missing $ inserted.
+<inserted text> 
+                $
+l.270 ...nv/game\_env.py}).},label={lst:collision_
+                                                  primitives}]
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:270: Extra }, or forgotten $.
+l.270 ...v.py}).},label={lst:collision_primitives}
+                                                  ]
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:275: Missing $ inserted.
+<inserted text> 
+                $
+l.275 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (193.379pt too wide) in paragraph at lines 270--275
+\T1/cmr/m/n/10 prim-i-tives in \T1/cmtt/m/n/10 GameEnvironment \T1/cmr/m/n/10 (\T1/cmtt/m/n/10 env/game_env.py\T1/cmr/m/n/10 ).,label=lst:collision$[]\OML/cmm/m/it/10 rimitives\OT1/cmr/m/n/10 ]@\OML/cmm/m/it/10 staticmethoddef[]ects[]verlap\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 r\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; r\OT1/cmr/m/n/10 2)\OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 >
+ []
+
+sections/06_implementation_details/implementation.tex:277: Missing $ inserted.
+<inserted text> 
+                $
+l.277 def _
+           segment_intersects_rect(seg, rect) -> bool:
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:284: You can't use `macro parameter character #' in math mode.
+l.284         return False  #
+                              Fast bounding-box rejection
+Sorry, but I'm not programmed to handle this case;
+I'll just pretend that you didn't ask for it.
+If you're in the wrong mode, you might be able to
+return to the right one by typing `I}' or `I$' or `I\par'.
+
+sections/06_implementation_details/implementation.tex:287: You can't use `macro parameter character #' in math mode.
+l.287         return True   #
+                              Endpoint inside rectangle
+Sorry, but I'm not programmed to handle this case;
+I'll just pretend that you didn't ask for it.
+If you're in the wrong mode, you might be able to
+return to the right one by typing `I}' or `I$' or `I\par'.
+
+
+sections/06_implementation_details/implementation.tex:297: LaTeX Error: \begin{document} ended by \end{lstlisting}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.297 \end{lstlisting}
+                      
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+sections/06_implementation_details/implementation.tex:297: Missing $ inserted.
+<inserted text> 
+                $
+l.297 \end{lstlisting}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:297: Missing } inserted.
+<inserted text> 
+                }
+l.297 \end{lstlisting}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Overfull \hbox (1.52281pt too wide) in paragraph at lines 276--298
+[]\T1/cmr/m/n/10 @staticmethod def $[]\OML/cmm/m/it/10 egment[]ntersects[]ect\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 seg; rect\OT1/cmr/m/n/10 )\OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 > bool \OT1/cmr/m/n/10 : \OML/cmm/m/it/10 ifsegisNone \OT1/cmr/m/n/10 :
+ []
+
+
+Overfull \hbox (46.94547pt too wide) in paragraph at lines 276--298
+\OML/cmm/m/it/10 rw; ry \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 rhif\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 max\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; x\OT1/cmr/m/n/10 2) \OML/cmm/m/it/10 < rxormin\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; x\OT1/cmr/m/n/10 2) \OML/cmm/m/it/10 > r[]ightormax\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 y\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; y\OT1/cmr/m/n/10 2) \OML/cmm/m/it/10 < ryormin\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 y\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; y\OT1/cmr/m/n/10 2) \OML/cmm/m/it/10 >
+ []
+
+
+Overfull \hbox (32.63535pt too wide) in paragraph at lines 276--298
+\OML/cmm/m/it/10 r[]ottom\OT1/cmr/m/n/10 ) : \OML/cmm/m/it/10 returnFalseFastbounding \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 boxrejectionif\OT1/cmr/m/n/10 ((\OML/cmm/m/it/10 rx <\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 x\OT1/cmr/m/n/10 1 \OML/cmm/m/it/10 <\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 r[]ightandry <\OT1/cmr/m/n/10 =
+ []
+
+
+Overfull \hbox (196.32625pt too wide) in paragraph at lines 276--298
+\OML/cmm/m/it/10 y\OT1/cmr/m/n/10 1 \OML/cmm/m/it/10 <\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 r[]ottom\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 or\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 rx <\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 x\OT1/cmr/m/n/10 2 \OML/cmm/m/it/10 <\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 r[]ightandry <\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 y\OT1/cmr/m/n/10 2 \OML/cmm/m/it/10 <\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 r[]ottom\OT1/cmr/m/n/10 )) : \OML/cmm/m/it/10 returnTrueEndpointinsiderectangledefccw\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 A; B; C\OT1/cmr/m/n/10 ) :
+ []
+
+
+Overfull \hbox (28.08582pt too wide) in paragraph at lines 276--298
+\OML/cmm/m/it/10 return\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 C\OT1/cmr/m/n/10 [1] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 A\OT1/cmr/m/n/10 [1]) \OMS/cmsy/m/n/10 ^^C \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 B\OT1/cmr/m/n/10 [0] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 A\OT1/cmr/m/n/10 [0]) \OML/cmm/m/it/10 > \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 B\OT1/cmr/m/n/10 [1] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 A\OT1/cmr/m/n/10 [1]) \OMS/cmsy/m/n/10 ^^C \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 C\OT1/cmr/m/n/10 [0] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 A\OT1/cmr/m/n/10 [0])\OML/cmm/m/it/10 defintersect\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 A; B; C; D\OT1/cmr/m/n/10 ) :
+ []
+
+
+Overfull \hbox (538.26556pt too wide) in paragraph at lines 276--298
+\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; y\OT1/cmr/m/n/10 1)\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 ; y\OT1/cmr/m/n/10 2)\OML/cmm/m/it/10 return\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 intersect\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 p\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; p\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 rx; ry\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 r[]ight; ry\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 orintersect\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 p\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; p\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 r[]ight; ry\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 r[]ight; r[]ottom\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 orintersect\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 p\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; p\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 rx; r[]ottom\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 r[]ight; r[]ottom\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 orintersect\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 p\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ; p\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 rx; ry\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 rx; r[]ottom\OT1/cmr/m/n/10 )))$ 
+ []
+
+sections/06_implementation_details/implementation.tex:300: Undefined control sequence.
+l.300 ...40$ fields of \texttt{RawState} (\autoref
+                                                  {tab:raw_state_schema}) wi...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:300: Missing $ inserted.
+<inserted text> 
+                $
+l.300 ...s of \texttt{RawState} (\autoref{tab:raw_
+                                                  state_schema}) with a $-1....
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:300: Extra }, or forgotten $.
+l.300 ...RawState} (\autoref{tab:raw_state_schema}
+                                                  ) with a $-1.0$ sentinel w...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:300: Missing $ inserted.
+<inserted text> 
+                $
+l.300 ...tical velocity of hovering ghosts via $v_
+                                                  {y,\text{ghost}} = A \cdot...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (328.11244pt too wide) in paragraph at lines 300--301
+\T1/cmtt/m/n/10 RawState \T1/cmr/m/n/10 (tab:raw$[]\OML/cmm/m/it/10 tate[]chema\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 witha$\T1/cmr/m/n/10 -1.0$\OML/cmm/m/it/10 sentinelwhennoneisahead:Notably; itcomputestheexactanalyticalverticalvelocityofhoveringghostsvia$\T1/cmr/m/n/10 v$[] \OT1/cmr/m/n/10 =
+ []
+
+sections/06_implementation_details/implementation.tex:305: Undefined control sequence.
+l.305 ...exttt{planner/astar\_solver.py} (\autoref
+                                                  {fig:astar_flow}).
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:305: Missing $ inserted.
+<inserted text> 
+                $
+l.305 ...er/astar\_solver.py} (\autoref{fig:astar_
+                                                  flow}).
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:305: Extra }, or forgotten $.
+l.305 ...tar\_solver.py} (\autoref{fig:astar_flow}
+                                                  ).
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:306: Missing $ inserted.
+<inserted text> 
+                $
+l.306 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (7.45654pt too wide) in paragraph at lines 305--306
+\T1/cmr/m/n/10 train-ing and pro-vide an optimal-style ref-er-ence tra-jec-tory, \T1/cmtt/m/n/10 core/base_planner.py
+ []
+
+
+Overfull \hbox (68.7749pt too wide) in paragraph at lines 305--306
+\T1/cmr/m/n/10 de-fines a model-agnostic \T1/cmtt/m/n/10 BasePlanner \T1/cmr/m/n/10 in-ter-face (\T1/cmtt/m/n/10 solve(env_factory) -> TrajectoryResult\T1/cmr/m/n/10 ),
+ []
+
+<figures/fig_astar_flow.png, id=159, 462.2871pt x 292.6935pt>
+File: figures/fig_astar_flow.png Graphic file (type png)
+<use figures/fig_astar_flow.png>
+Package pdftex.def Info: figures/fig_astar_flow.png  used on input line 309.
+(pdftex.def)             Requested size: 347.12354pt x 219.77861pt.
+
+Underfull \hbox (badness 5359) in paragraph at lines 310--310
+[]\T1/cmr/m/n/10 Fig.13: |For-ward Weighted A* search loop in \T1/cmtt/m/n/10 AStarPlanner.solve()
+ []
+
+
+
+[31]
+Overfull \hbox (41.89258pt too wide) in paragraph at lines 329--330
+\T1/cmr/m/n/10 routine---\T1/cmtt/m/n/10 _draw_player() \T1/cmr/m/n/10 with dy-namic for-ward il-lu-mi-na-tion (\T1/cmtt/m/n/10 _draw_lantern_light()\T1/cmr/m/n/10 ),
+ []
+
+
+Overfull \hbox (0.95813pt too wide) in paragraph at lines 329--330
+\T1/cmtt/m/n/10 _draw_tombstone() \T1/cmr/m/n/10 (dis-patch-ing Bud-dhist, Catholic, pil-lar, plat-form, and tablet
+ []
+
+
+Overfull \hbox (11.51111pt too wide) in paragraph at lines 329--330
+\T1/cmtt/m/n/10 _draw_grave_monster()\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 _draw_item()\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 _draw_home()\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 _draw_hud()\T1/cmr/m/n/10 , and event-
+ []
+
+
+
+[32 <./figures/fig_astar_flow.png>]
+sections/06_implementation_details/implementation.tex:332: Undefined control sequence.
+l.332 ...klore into procedural pixel art (\autoref
+                                                  {fig:cultural_design}):
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:332: Missing $ inserted.
+<inserted text> 
+                $
+l.332 ...cedural pixel art (\autoref{fig:cultural_
+                                                  design}):
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:332: Extra }, or forgotten $.
+l.332 ... pixel art (\autoref{fig:cultural_design}
+                                                  ):
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:333: Missing $ inserted.
+<inserted text> 
+                $
+l.333 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+<figures/fig_cultural_design.png, id=168, 596.9502pt x 425.1885pt>
+File: figures/fig_cultural_design.png Graphic file (type png)
+<use figures/fig_cultural_design.png>
+Package pdftex.def Info: figures/fig_cultural_design.png  used on input line 336.
+(pdftex.def)             Requested size: 347.12354pt x 247.2453pt.
+
+LaTeX Warning: Citation `pinterest_aodai' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `tripgourmets_hoian' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `pinterest_khuevancac' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `damynghequangtrung_tomb' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `pinterest_catholic_tomb' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `modadepninhbinh_gate' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `vietnamnet_bloodmoon' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `thesmartlocal_vn_ghosts' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `pinterest_aodai' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `tripgourmets_hoian' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `pinterest_khuevancac' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `damynghequangtrung_tomb' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `pinterest_catholic_tomb' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `modadepninhbinh_gate' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `vietnamnet_bloodmoon' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `thesmartlocal_vn_ghosts' on page 33 undefined on input line 337.
+
+
+LaTeX Warning: Citation `pinterest_aodai' on page 33 undefined on input line 342.
+
+
+LaTeX Warning: Citation `tripgourmets_hoian' on page 33 undefined on input line 342.
+
+sections/06_implementation_details/implementation.tex:342: Undefined control sequence.
+l.342 ... a warm radial light cone ahead (\autoref
+                                                  {fig:cultural_design}(a)).
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:342: Missing $ inserted.
+<inserted text> 
+                $
+l.342 ... light cone ahead (\autoref{fig:cultural_
+                                                  design}(a)).
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:342: Extra }, or forgotten $.
+l.342 ...cone ahead (\autoref{fig:cultural_design}
+                                                  (a)).
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+sections/06_implementation_details/implementation.tex:343: LaTeX Error: Command \item invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.343     \item
+                \textbf{Khue Van Cac (\texttt{GoalFlag})}: The finish-line s...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+sections/06_implementation_details/implementation.tex:343: Missing $ inserted.
+<inserted text> 
+                $
+l.343     \item \textbf
+                       {Khue Van Cac (\texttt{GoalFlag})}: The finish-line s...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+LaTeX Warning: Citation `pinterest_khuevancac' on page 33 undefined on input line 343.
+
+sections/06_implementation_details/implementation.tex:343: Undefined control sequence.
+l.343 ...ess~\cite{pinterest_khuevancac} (\autoref
+                                                  {fig:cultural_design}(b)).
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:343: Missing $ inserted.
+<inserted text> 
+                $
+l.343 ...erest_khuevancac} (\autoref{fig:cultural_
+                                                  design}(b)).
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:343: Extra }, or forgotten $.
+l.343 ...huevancac} (\autoref{fig:cultural_design}
+                                                  (b)).
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+sections/06_implementation_details/implementation.tex:344: LaTeX Error: Command \item invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.344     \item
+                \textbf{Sacred Architecture \& Blood Moon (\texttt{Obstacle}...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+sections/06_implementation_details/implementation.tex:344: Missing $ inserted.
+<inserted text> 
+                $
+l.344     \item \textbf
+                       {Sacred Architecture \& Blood Moon (\texttt{Obstacle}...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+
+[33 <./figures/fig_cultural_design.png>]
+
+LaTeX Warning: Citation `damynghequangtrung_tomb' on page 34 undefined on input line 344.
+
+
+LaTeX Warning: Citation `pinterest_catholic_tomb' on page 34 undefined on input line 344.
+
+
+LaTeX Warning: Citation `modadepninhbinh_gate' on page 34 undefined on input line 344.
+
+sections/06_implementation_details/implementation.tex:344: Undefined control sequence.
+l.344 ...ngs~\cite{modadepninhbinh_gate} (\autoref
+                                                  {fig:cultural_design}(c)),...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:344: Missing $ inserted.
+<inserted text> 
+                $
+l.344 ...depninhbinh_gate} (\autoref{fig:cultural_
+                                                  design}(c)), set beneath a...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:344: Extra }, or forgotten $.
+l.344 ...binh_gate} (\autoref{fig:cultural_design}
+                                                  (c)), set beneath a total ...
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+sections/06_implementation_details/implementation.tex:344: Improper \spacefactor.
+\cite@adjust ...ctor 1001 \fi \ifnum \spacefactor 
+                                                  >\@m \ \else \hskip \@temp...
+l.344 ...se Blood Moon~\cite{vietnamnet_bloodmoon}
+                                                   that awakens in higher le...
+You can refer to \spacefactor only in horizontal mode;
+you can refer to \prevdepth only in vertical mode; and
+neither of these is meaningful inside \write. So
+I'm forgetting what you said and using zero instead.
+
+
+sections/06_implementation_details/implementation.tex:344: LaTeX Error: Command \bfseries invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.344 ...se Blood Moon~\cite{vietnamnet_bloodmoon}
+                                                   that awakens in higher le...
+Please use the math alphabet \mathbf instead of the \bfseries command. 
+
+
+LaTeX Warning: Citation `vietnamnet_bloodmoon' on page 34 undefined on input line 344.
+
+sections/06_implementation_details/implementation.tex:344: You can't use `\spacefactor' in math mode.
+\@cite ...ivesfalse \citemid {#2}\fi \spacefactor 
+                                                  \@m }\citeright \@restore@...
+l.344 ...se Blood Moon~\cite{vietnamnet_bloodmoon}
+                                                   that awakens in higher le...
+Sorry, but I'm not programmed to handle this case;
+I'll just pretend that you didn't ask for it.
+If you're in the wrong mode, you might be able to
+return to the right one by typing `I}' or `I$' or `I\par'.
+
+sections/06_implementation_details/implementation.tex:344: Undefined control sequence.
+l.344 ...} that awakens in higher levels (\autoref
+                                                  {fig:cultural_design}(d)).
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+sections/06_implementation_details/implementation.tex:345: LaTeX Error: Command \item invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.345     \item
+                \textbf{Folklore Spirits -- \textit{Ma Tranh} (\texttt{Ghost...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+sections/06_implementation_details/implementation.tex:345: Missing $ inserted.
+<inserted text> 
+                $
+l.345     \item \textbf
+                       {Folklore Spirits -- \textit{Ma Tranh} (\texttt{Ghost...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+Missing character: There is no è in font cmex10!
+
+Overfull \hbox (228.20932pt too wide) in paragraph at lines 344--345
+\T1/cmr/m/n/10 ings [\T1/cmr/bx/n/10 ?\T1/cmr/m/n/10 ] (fig:cultural$[]\OML/cmm/m/it/10 esign\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 c\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 ; setbeneathatotallunareclipseBloodMoon \OT1/cmr/m/n/10 [[]]\OML/cmm/m/it/10 thatawakensinhigherlevels\OT1/cmr/m/n/10 ([](\OML/cmm/m/it/10 d\OT1/cmr/m/n/10 ))\OML/cmm/m/it/10 :
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 344--345
+
+ []
+
+
+LaTeX Warning: Citation `thesmartlocal_vn_ghosts' on page 34 undefined on input line 345.
+
+sections/06_implementation_details/implementation.tex:345: Undefined control sequence.
+l.345 ...~\cite{thesmartlocal_vn_ghosts} (\autoref
+                                                  {fig:cultural_design}(e)).
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:345: Missing $ inserted.
+<inserted text> 
+                $
+l.345 ...tlocal_vn_ghosts} (\autoref{fig:cultural_
+                                                  design}(e)).
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:345: Extra }, or forgotten $.
+l.345 ...vn_ghosts} (\autoref{fig:cultural_design}
+                                                  (e)).
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+sections/06_implementation_details/implementation.tex:346: LaTeX Error: Command \item invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.346     \item
+                \textbf{\textit{Quy Nhap Trang} (\texttt{QuyNhapTrang})}: In...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+sections/06_implementation_details/implementation.tex:346: Missing $ inserted.
+<inserted text> 
+                $
+l.346     \item \textbf
+                       {\textit{Quy Nhap Trang} (\texttt{QuyNhapTrang})}: In...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+LaTeX Warning: Citation `thesmartlocal_vn_ghosts' on page 34 undefined on input line 346.
+
+sections/06_implementation_details/implementation.tex:346: Undefined control sequence.
+l.346 ...~\cite{thesmartlocal_vn_ghosts} (\autoref
+                                                  {fig:cultural_design}(f)).
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+sections/06_implementation_details/implementation.tex:346: Missing $ inserted.
+<inserted text> 
+                $
+l.346 ...tlocal_vn_ghosts} (\autoref{fig:cultural_
+                                                  design}(f)).
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:346: Extra }, or forgotten $.
+l.346 ...vn_ghosts} (\autoref{fig:cultural_design}
+                                                  (f)).
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+sections/06_implementation_details/implementation.tex:347: LaTeX Error: Command \item invalid in math mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.347     \item
+                \textbf{Garlic / \textit{Toi ta} (\texttt{WarmthItem})}: Col...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+sections/06_implementation_details/implementation.tex:347: Missing $ inserted.
+<inserted text> 
+                $
+l.347     \item \textbf
+                       {Garlic / \textit{Toi ta} (\texttt{WarmthItem})}: Col...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+sections/06_implementation_details/implementation.tex:348: Missing } inserted.
+<inserted text> 
+                }
+l.348 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:348: Missing } inserted.
+<inserted text> 
+                }
+l.348 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:348: Missing } inserted.
+<inserted text> 
+                }
+l.348 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:348: Missing } inserted.
+<inserted text> 
+                }
+l.348 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+sections/06_implementation_details/implementation.tex:348: Missing } inserted.
+<inserted text> 
+                }
+l.348 \end{itemize}
+                   
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Overfull \hbox (5.7969pt too wide) in paragraph at lines 361--362
+\OT1/cmr/m/n/10 60[]$ \T1/cmr/m/n/10 frame pac-ing, and in-ter-ac-tive key-board/overlay events (lazy-initialized
+ []
+
+
+
+[34]) (sections/07_experimental_results_evaluation/evaluation.tex
+Overfull \hbox (25.87238pt too wide) in paragraph at lines 11--12
+[]\T1/cmr/m/n/10 In these single-level bench-mark runs, each level trained in its own job (\T1/cmtt/m/n/10 Levels=[L]\T1/cmr/m/n/10 ),
+ []
+
+
+
+[35]
+<figures/fig1_reward_trajectories.pdf, id=179, 1021.9763pt x 690.60701pt>
+File: figures/fig1_reward_trajectories.pdf Graphic file (type pdf)
+<use figures/fig1_reward_trajectories.pdf>
+Package pdftex.def Info: figures/fig1_reward_trajectories.pdf  used on input line 84.
+(pdftex.def)             Requested size: 347.12354pt x 234.57144pt.
+
+
+[36]
+<figures/fig2_balanced_overview.pdf, id=183, 916.0857pt x 565.79674pt>
+File: figures/fig2_balanced_overview.pdf Graphic file (type pdf)
+<use figures/fig2_balanced_overview.pdf>
+Package pdftex.def Info: figures/fig2_balanced_overview.pdf  used on input line 103.
+(pdftex.def)             Requested size: 347.12354pt x 214.39201pt.
+<figures/fig3_spotlight_l3_l4_l6.pdf, id=184, 1086.56882pt x 548.78304pt>
+File: figures/fig3_spotlight_l3_l4_l6.pdf Graphic file (type pdf)
+<use figures/fig3_spotlight_l3_l4_l6.pdf>
+Package pdftex.def Info: figures/fig3_spotlight_l3_l4_l6.pdf  used on input line 110.
+(pdftex.def)             Requested size: 347.12354pt x 175.3127pt.
+
+Overfull \hbox (4.93225pt too wide) in paragraph at lines 117--118
+\T1/cmr/m/n/10 beat-ing Tab-u-lar Cur-ricu-lum ($\OT1/cmr/m/n/10 87\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5%$ \T1/cmr/m/n/10 Trained / $\OT1/cmr/m/n/10 83\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1%$ \T1/cmr/m/n/10 Blind WR, $\OML/cmm/m/it/10 ^^A \OT1/cmr/m/n/10 = +12\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5%$\T1/cmr/m/n/10 )
+ []
+
+
+
+[37]
+<figures/fig4_sample_efficiency.pdf, id=189, 1004.78456pt x 610.05908pt>
+File: figures/fig4_sample_efficiency.pdf Graphic file (type pdf)
+<use figures/fig4_sample_efficiency.pdf>
+Package pdftex.def Info: figures/fig4_sample_efficiency.pdf  used on input line 177.
+(pdftex.def)             Requested size: 347.12354pt x 210.74986pt.
+
+
+[38 <./figures/fig1_reward_trajectories.pdf>]
+
+[39 <./figures/fig2_balanced_overview.pdf>]
+
+[40 <./figures/fig3_spotlight_l3_l4_l6.pdf>]
+Overfull \hbox (35.79015pt too wide) in paragraph at lines 292--293
+[]\T1/cmr/bx/n/10 Level 1 gen-er-al-izes nearly per-fectly ($\OT1/cmr/m/n/10 81\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 6%$\T1/cmr/bx/n/10 --$\OT1/cmr/m/n/10 100\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0%$ \T1/cmr/bx/n/10 un-der Bal-anced/Dense).
+ []
+
+
+
+[41]) (sections/08_conclusion_future_work/conclusion.tex
+
+[42 <./figures/fig4_sample_efficiency.pdf>]
 Overfull \hbox (0.32306pt too wide) in paragraph at lines 6--7
-[]\T1/cmr/m/n/10 Crucially, our com-par-a-tive bench-mark be-tween off-policy T
-ab-u-lar Q-Learning
+[]\T1/cmr/m/n/10 Crucially, our com-par-a-tive bench-mark be-tween off-policy Tab-u-lar Q-Learning
  []
 
 
 
-[21]) (samplepaper.bbl
+[43]
+
+[44]) (samplepaper.bbl
 Underfull \hbox (badness 1365) in paragraph at lines 17--20
-[]\T1/cmr/m/n/9 Chen, L., Wang, Y.: Adap-tive cur-ricu-lum learn-ing for dis-cr
-ete con-trol in
+[]\T1/cmr/m/n/9 Chen, L., Wang, Y.: Adap-tive cur-ricu-lum learn-ing for dis-crete con-trol in
  []
 
 )
 
-[22] (samplepaper.aux)
+[45] (samplepaper.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-05-26>
  ***********
- ) 
+
+
+LaTeX Warning: There were undefined references.
+
+ )
+(\end occurred inside a group at level 5)
+
+### simple group (level 5) entered at line 332 ({)
+### simple group (level 4) entered at line 305 ({)
+### simple group (level 3) entered at line 300 ({)
+### simple group (level 2) entered at line 256 ({)
+### simple group (level 1) entered at line 239 ({)
+### bottom level 
 Here is how much of TeX's memory you used:
- 5336 strings out of 468219
- 87910 string characters out of 5432869
- 507493 words of memory out of 5000000
- 33764 multiletter control sequences out of 15000+600000
- 645531 words of font info for 83 fonts, out of 8000000 for 9000
+ 5499 strings out of 468219
+ 92261 string characters out of 5432869
+ 520138 words of memory out of 5000000
+ 33913 multiletter control sequences out of 15000+600000
+ 651158 words of font info for 96 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 67i,11n,77p,1852b,509s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx
-0700.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
-0\ectt1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
-/dpi600\ecrm0700.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\ecbx1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour
-/jknappen/ec/dpi600\ecti1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fon
-ts/pk/ljfour/jknappen/ec/dpi600\tcrm0900.pk> <C:\Users\khanh\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti0900.pk> <C:\Users\khanh\AppData\Loca
-l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0900.pk> <C:\Users\khanh\AppDat
-a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk> <C:\Users\khanh\
-AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\
-khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\
-Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk
-><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
-mbx10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
-onts/cm/cmbx9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/amsfonts/cm/cmex10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/khanh/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/khanh/AppData/Loc
-al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/khanh/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/k
-hanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/
-Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.p
-fb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
-/cmr9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
-onts/cm/cmsy10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/pu
-blic/amsfonts/cm/cmsy5.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/khanh/AppData/Local/Progra
-ms/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on samplepaper.pdf (22 pages, 1022151 bytes).
+ 67i,17n,77p,1595b,584s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi525\ectt0800.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecit1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0700.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti0700.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0600.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0600.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0700.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0900.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti0900.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx0900.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\khanh\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/khanh/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on samplepaper.pdf (45 pages, 6266700 bytes).
 PDF statistics:
- 1389 PDF objects out of 1440 (max. 8388607)
+ 1593 PDF objects out of 1728 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 91 words of extra memory for PDF output out of 10000 (max. 10000000)
 
