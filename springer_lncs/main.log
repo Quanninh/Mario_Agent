@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.10)  10 DEC 2026 09:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.10)  10 DEC 2026 15:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -350,40 +350,403 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count334
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count335
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count336
+\float@exts=\toks29
+\float@box=\box105
+\@float@everytoks=\toks30
+\@floatcapt=\box106
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\@float@every@algorithm=\toks31
+\c@algorithm=\count337
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+Package: algpseudocode 
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count338
+\c@ALG@rem=\count339
+\c@ALG@nested=\count340
+\ALG@tlm=\skip58
+\ALG@thistlm=\skip59
+\c@ALG@Lnr=\count341
+\c@ALG@blocknr=\count342
+\c@ALG@storecount=\count343
+\c@ALG@tmpcounter=\count344
+\ALG@tmplength=\skip60
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.te
+x
+\pgfutil@everybye=\toks32
+\pgfutil@tempdima=\dimen266
+\pgfutil@tempdimb=\dimen267
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box107
+) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks33
+\pgfkeys@temptoks=\toks34
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfil
+tered.code.tex
+\pgfkeys@tmptoks=\toks35
+))
+\pgf@x=\dimen268
+\pgf@y=\dimen269
+\pgf@xa=\dimen270
+\pgf@ya=\dimen271
+\pgf@xb=\dimen272
+\pgf@yb=\dimen273
+\pgf@xc=\dimen274
+\pgf@yc=\dimen275
+\pgf@xd=\dimen276
+\pgf@yd=\dimen277
+\w@pgf@writea=\write4
+\r@pgf@reada=\read2
+\c@pgf@counta=\count345
+\c@pgf@countb=\count346
+\c@pgf@countc=\count347
+\c@pgf@countd=\count348
+\t@pgf@toka=\toks36
+\t@pgf@tokb=\toks37
+\t@pgf@tokc=\toks38
+\pgf@sys@id@count=\count349
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.d
+ef
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-p
+df.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.
+code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count350
+\pgfsyssoftpath@bigbuffer@items=\count351
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.
+code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen278
+\pgfmath@count=\count352
+\pgfmath@box=\box108
+\pgfmath@toks=\toks39
+\pgfmath@stack@operand=\toks40
+\pgfmath@stack@operation=\toks41
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.
+tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count353
+)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.co
+de.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen279
+\pgf@picmaxx=\dimen280
+\pgf@picminy=\dimen281
+\pgf@picmaxy=\dimen282
+\pgf@pathminx=\dimen283
+\pgf@pathmaxx=\dimen284
+\pgf@pathminy=\dimen285
+\pgf@pathmaxy=\dimen286
+\pgf@xx=\dimen287
+\pgf@xy=\dimen288
+\pgf@yx=\dimen289
+\pgf@yy=\dimen290
+\pgf@zx=\dimen291
+\pgf@zy=\dimen292
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconst
+ruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen293
+\pgf@path@lasty=\dimen294
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage
+.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen295
+\pgf@shorten@start@additional=\dimen296
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.co
+de.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box109
+\pgf@hbox=\box110
+\pgf@layerbox@main=\box111
+\pgf@picture@serial@count=\count354
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicst
+ate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen297
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransform
+ations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen298
+\pgf@pt@y=\dimen299
+\pgf@pt@temp=\dimen300
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.cod
+e.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.c
+ode.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathproce
+ssing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.co
+de.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen301
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.cod
+e.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen302
+\pgf@sys@shading@range@num=\count355
+\pgf@shadingcount=\count356
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.cod
+e.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.
+code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box112
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.co
+de.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretranspare
+ncy.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.
+code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.
+tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.cod
+e.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box113
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.
+tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen303
+\pgf@nodesepend=\dimen304
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen305
+\pgffor@skip=\dimen306
+\pgffor@stack=\toks42
+\pgffor@toks=\toks43
+))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.cod
+e.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothan
+dlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count357
+\pgfplotmarksize=\dimen307
+)
+\tikz@lastx=\dimen308
+\tikz@lasty=\dimen309
+\tikz@lastxsaved=\dimen310
+\tikz@lastysaved=\dimen311
+\tikz@lastmovetox=\dimen312
+\tikz@lastmovetoy=\dimen313
+\tikzleveldistance=\dimen314
+\tikzsiblingdistance=\dimen315
+\tikz@figbox=\box114
+\tikz@figbox@bg=\box115
+\tikz@tempbox=\box116
+\tikz@tempbox@bg=\box117
+\tikztreelevel=\count358
+\tikznumberofchildren=\count359
+\tikznumberofcurrentchild=\count360
+\tikz@fig@count=\count361
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.cod
+e.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count362
+\pgfmatrixcurrentcolumn=\count363
+\pgf@matrix@numberofcolumns=\count364
+)
+\tikz@expandcount=\count365
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.
+meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen316
+\pgfarrowlength=\dimen317
+\pgfarrowwidth=\dimen318
+\pgfarrowlinewidth=\dimen319
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibrary
+shapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box118
+\pgf@layerboxsaved@background=\box119
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count336
-) (./main.aux)
+\l__color_backend_stack_int=\count366
+)
+(./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 17.
-LaTeX Font Info:    ... okay on input line 17.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 17.
-LaTeX Font Info:    ... okay on input line 17.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 17.
-LaTeX Font Info:    ... okay on input line 17.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 17.
-LaTeX Font Info:    ... okay on input line 17.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 17.
-LaTeX Font Info:    ... okay on input line 17.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 17.
-LaTeX Font Info:    ... okay on input line 17.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 17.
-LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
 
 (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count337
-\scratchdimen=\dimen266
-\scratchbox=\box105
-\nofMPsegments=\count338
-\nofMParguments=\count339
-\everyMPshowfont=\toks29
-\MPscratchCnt=\count340
-\MPscratchDim=\dimen267
-\MPnumerator=\count341
-\makeMPintoPDFobject=\count342
-\everyMPtoPDFconversion=\toks30
+\scratchcounter=\count367
+\scratchdimen=\dimen320
+\scratchbox=\box120
+\nofMPsegments=\count368
+\nofMParguments=\count369
+\everyMPshowfont=\toks44
+\MPscratchCnt=\count370
+\MPscratchDim=\dimen321
+\MPnumerator=\count371
+\makeMPintoPDFobject=\count372
+\everyMPtoPDFconversion=\toks45
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -394,14 +757,15 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 33.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 38.
 
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 33.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 38.
 
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -414,10 +778,7 @@ Overfull \hbox (7.7887pt too wide) in paragraph at lines 4--5
 u-tonomous decision-
  []
 
-
-Underfull \vbox (badness 4217) has occurred while \output is active []
-
- [1
+[1
 
 {/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
 al/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/local
@@ -447,21 +808,34 @@ r/m/n/10 (\T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseD
 iscretizer\T1/cmr/m/n/10 ,
  []
 
-) (./sections/05_proposed_approach/approach.tex [6] [7]
-Overfull \hbox (10.48917pt too wide) detected at line 75
+) (./sections/05_proposed_approach/approach.tex
+Overfull \hbox (3.45752pt too wide) in paragraph at lines 8--9
+\T1/cmr/m/n/10 Our re-in-force-ment learn-ing plat-former agent op-er-ates as a
+ closed-loop perception--
+ []
+
+
+Overfull \hbox (28.03485pt too wide) in paragraph at lines 8--9
+\T1/cmr/m/n/10 strict in-ter-face con-tracts (\T1/cmtt/m/n/10 BaseEnvironment\T
+1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseDiscretizer\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 
+BaseRewardStrategy\T1/cmr/m/n/10 ,
+ []
+
+[6] [7] [8] [9]
+Overfull \hbox (10.48917pt too wide) detected at line 139
 []\OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )
  \OMS/cmsy/m/n/10   \OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[
 ]\OT1/cmr/m/n/10 ) + \OML/cmm/m/it/10  [] ;  [] \OMS/cmsy/m/n/10 2 f[]\OML/cmm
 /m/it/10 ;  [];  []\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
  []
 
-[8] [9]
-Overfull \hbox (1.43582pt too wide) detected at line 140
+[10] [11]
+Overfull \hbox (1.43582pt too wide) detected at line 204
 [][]
  []
 
 
-Overfull \hbox (13.03096pt too wide) in paragraph at lines 156--158
+Overfull \hbox (13.03096pt too wide) in paragraph at lines 220--222
 \T1/cmr/m/n/10 where the first term sat-is-fies $\OMS/cmsy/m/n/10 k\U/msb/m/n/1
 0 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 ([][] \OML/cmm/m/it/10 
 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10
@@ -470,7 +844,7 @@ r/m/n/10 )) \OMS/cmsy/m/n/10 j P[]\OT1/cmr/m/n/10 ]\OMS/cmsy/m/n/10 k[] ^^T
  []
 
 
-Overfull \hbox (17.8398pt too wide) in paragraph at lines 163--164
+Overfull \hbox (17.8398pt too wide) in paragraph at lines 227--228
 []\T1/cmr/m/it/10 Part (b). \T1/cmr/m/n/10 By the law of to-tal ex-pec-ta-tion,
  $\U/msb/m/n/10 E\OT1/cmr/m/n/10 [[] \OMS/cmsy/m/n/10 j \OML/cmm/m/it/10 s; a\O
 T1/cmr/m/n/10 ] = \U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 r[] \OT1/cmr
@@ -479,8 +853,8 @@ Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10
  j
  []
 
-[10]
-Overfull \hbox (23.85475pt too wide) in paragraph at lines 188--189
+[12] [13]
+Overfull \hbox (23.85475pt too wide) in paragraph at lines 279--280
 []\T1/cmr/m/n/10 Setting $\OML/cmm/m/it/10 ^^U \OT1/cmr/m/n/10 = 1 \OMS/cmsy/m/
 n/10 ^^@ \OML/cmm/m/it/10 ^^L$ \T1/cmr/m/n/10 in [] yields $\OML/cmm/m/it/10 r[
 ] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^U [
@@ -489,51 +863,117 @@ n/10 ^^@ \OML/cmm/m/it/10 ^^L$ \T1/cmr/m/n/10 in [] yields $\OML/cmm/m/it/10 r[
 /10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )]$\T1/cmr/m/n/10 ,
  []
 
-[11]
-Overfull \hbox (0.5138pt too wide) in paragraph at lines 212--214
+[14]
+Overfull \hbox (0.5138pt too wide) in paragraph at lines 331--333
 \T1/cmr/m/n/10 The hazard-gated tar-get switches dy-nam-i-cally be-tween pure o
 ff-policy Q-learning
  []
 
 
-Overfull \hbox (11.66573pt too wide) in paragraph at lines 225--228
+Overfull \hbox (11.66573pt too wide) in paragraph at lines 344--347
 []\T1/cmr/bx/n/10 (Convergence and Safety-Abstraction In-vari-ance of $\OMS/cms
 y/m/n/10 T[]$ \T1/cmr/bx/n/10 [2,
  []
 
-[12] [13]) (./sections/06_implementation_details/implementation.tex
+[15] [16] [17]
+Overfull \hbox (51.52911pt too wide) in paragraph at lines 501--502
+\T1/cmr/m/n/10 iza-tion un-der con-trolled con-di-tions, our train-ing har-ness
+ (\T1/cmtt/m/n/10 Trainer \T1/cmr/m/n/10 in \T1/cmtt/m/n/10 training/trainer.py
+\T1/cmr/m/n/10 )
+ []
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <9> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 522.
+
+Overfull \hbox (1.67375pt too wide) in paragraph at lines 528--529
+[]\T1/cmr/bx/n/10 Cross-Stage $\OML/cmm/m/it/10 Q$\T1/cmr/bx/n/10 -Table Trans-
+fer, Zero-Shot Probes, and Re-Warming:
+ []
+
+[18]
+Overfull \hbox (2.10922pt too wide) in paragraph at lines 531--532
+[]\T1/cmr/bx/n/10 Round-Robin Prior-Stage Re-hearsal & 4-Tuple Check-point-ing:
+ \T1/cmr/m/n/10 Dur-
+ []
+
+[19]
+Underfull \hbox (badness 2635) in paragraph at lines 545--545
+[]\T1/cmr/m/n/10 Table 5: |Com-par-i-son of the three mod-u-lar re-ward en-gi-n
+eer-ing strate-
+ []
+
+
+Underfull \hbox (badness 2318) in paragraph at lines 545--545
+\T1/cmr/m/n/10 gies im-ple-mented in \T1/cmtt/m/n/10 rewards/sparse_reward.py\T
+1/cmr/m/n/10 , \T1/cmtt/m/n/10 dense_reward.py\T1/cmr/m/n/10 , and
+ []
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 568.
+[20]
+Overfull \hbox (1.58298pt too wide) in paragraph at lines 592--593
+ \T1/cmr/bx/n/10 3. Bal-anced Re-ward Strat-egy (\T1/cmtt/m/n/10 BalancedReward
+Strategy\T1/cmr/bx/n/10 , Pro-duc-tion De-
+ []
+
+[21]
+Overfull \hbox (25.70302pt too wide) in paragraph at lines 620--621
+[]\T1/cmr/m/it/10 Part (a). \T1/cmr/m/n/10 Since $\OMS/cmsy/m/n/10 j\OML/cmm/m/
+it/10 ^^Ax\OMS/cmsy/m/n/10 j ^^T \OML/cmm/m/it/10 ^^Ax[]$ \T1/cmr/m/n/10 im-pli
+es $\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 r[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^A
+x\OT1/cmr/m/n/10 )\OMS/cmsy/m/n/10 j ^^T []\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 w[
+]; w[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ^^Ax[]$\T1/cmr/m/n/10 ,
+ []
+
+
+Overfull \hbox (23.64926pt too wide) detected at line 625
+[][]\OML/cmm/m/it/10 r[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^Ax[]\OT1/cmr/m/n/10
+ ) + \OML/cmm/m/it/10 r[][] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 w[] ^^A[] \OMS/c
+msy/m/n/10 ^^@ \OML/cmm/m/it/10 w[] ^^A[] \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 
+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1 \OML/cmm/m/it/10 T \OT1/cmr/m/n/10 = \OMS/
+cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 w[] \OMS/cmsy/m/n/10 ^^@ \OML/
+cmm/m/it/10 w[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ^^A \OMS/cmsy/m/n/10 ^^@ \OT1/
+cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1 \OML/cmm/m/it/10 T < \OT1/cmr/m
+/n/10 0
+ []
+
+) (./sections/06_implementation_details/implementation.tex [22]
 Overfull \hbox (21.75948pt too wide) in paragraph at lines 19--20
 \T1/cmr/m/n/10 tu-ple $\OMS/cmsy/m/n/10 h\OML/cmm/m/it/10 s[]; [] ; s[]\OMS/cms
 y/m/n/10 i$\T1/cmr/m/n/10 , and se-lected ac-tion. A man-ual key-board mode (\T
 1/cmtt/m/n/10 play_human.py\T1/cmr/m/n/10 )
  []
 
-[14]
+
 Overfull \hbox (2.89127pt too wide) in paragraph at lines 26--27
 []\T1/cmr/bx/n/10 Pygame 2.5\T1/cmr/m/n/10 : Man-ages 2D sprite ren-der-ing, wi
 n-dow events, delta-time clocks,
  []
 
-) (./sections/07_experimental_results_evaluation/evaluation.tex [15]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./sections/07_experimental_results_evaluation/evaluation.tex [23]
 Overfull \hbox (25.87238pt too wide) in paragraph at lines 11--12
 []\T1/cmr/m/n/10 In these single-level bench-mark runs, each level trained in i
 ts own job (\T1/cmtt/m/n/10 Levels=[L]\T1/cmr/m/n/10 ),
  []
 
-<figures/fig1_reward_trajectories.pdf, id=86, 1021.9763pt x 690.60701pt>
+[24]
+<figures/fig1_reward_trajectories.pdf, id=122, 1021.9763pt x 690.60701pt>
 File: figures/fig1_reward_trajectories.pdf Graphic file (type pdf)
 <use figures/fig1_reward_trajectories.pdf>
 Package pdftex.def Info: figures/fig1_reward_trajectories.pdf  used on input li
 ne 84.
 (pdftex.def)             Requested size: 347.12354pt x 234.57144pt.
-[16]
-<figures/fig2_balanced_overview.pdf, id=90, 916.0857pt x 565.79674pt>
+ [25]
+<figures/fig2_balanced_overview.pdf, id=127, 916.0857pt x 565.79674pt>
 File: figures/fig2_balanced_overview.pdf Graphic file (type pdf)
 <use figures/fig2_balanced_overview.pdf>
 Package pdftex.def Info: figures/fig2_balanced_overview.pdf  used on input line
  103.
 (pdftex.def)             Requested size: 347.12354pt x 214.39201pt.
-<figures/fig3_spotlight_l3_l4_l6.pdf, id=91, 1086.56882pt x 548.78304pt>
+<figures/fig3_spotlight_l3_l4_l6.pdf, id=128, 1086.56882pt x 548.78304pt>
 File: figures/fig3_spotlight_l3_l4_l6.pdf Graphic file (type pdf)
 <use figures/fig3_spotlight_l3_l4_l6.pdf>
 Package pdftex.def Info: figures/fig3_spotlight_l3_l4_l6.pdf  used on input lin
@@ -547,35 +987,35 @@ m/it/10 :\OT1/cmr/m/n/10 1%$ \T1/cmr/m/n/10 Blind WR, $\OML/cmm/m/it/10 ^^A \OT
 1/cmr/m/n/10 = +12\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5%$\T1/cmr/m/n/10 )
  []
 
-[17] [18 <./figures/fig1_reward_trajectories.pdf>]
-<figures/fig4_sample_efficiency.pdf, id=196, 1004.78456pt x 610.05908pt>
+[26 <./figures/fig1_reward_trajectories.pdf>] [27 <./figures/fig2_balanced_over
+view.pdf>]
+<figures/fig4_sample_efficiency.pdf, id=347, 1004.78456pt x 610.05908pt>
 File: figures/fig4_sample_efficiency.pdf Graphic file (type pdf)
 <use figures/fig4_sample_efficiency.pdf>
 Package pdftex.def Info: figures/fig4_sample_efficiency.pdf  used on input line
  177.
 (pdftex.def)             Requested size: 347.12354pt x 210.74986pt.
- [19 <./figures/fig2_balanced_overview.pdf>] [20 <./figures/fig3_spotlight_l3_l
-4_l6.pdf>] [21]
+ [28 <./figures/fig3_spotlight_l3_l4_l6.pdf>] [29] [30 <./figures/fig4_sample_e
+fficiency.pdf>]
 Overfull \hbox (35.79015pt too wide) in paragraph at lines 292--293
 []\T1/cmr/bx/n/10 Level 1 gen-er-al-izes nearly per-fectly ($\OT1/cmr/m/n/10 81
 \OML/cmm/m/it/10 :\OT1/cmr/m/n/10 6%$\T1/cmr/bx/n/10 --$\OT1/cmr/m/n/10 100\OML
 /cmm/m/it/10 :\OT1/cmr/m/n/10 0%$ \T1/cmr/bx/n/10 un-der Bal-anced/Dense).
  []
 
-[22 <./figures/fig4_sample_efficiency.pdf>])
-(./sections/08_conclusion_future_work/conclusion.tex
+[31]) (./sections/08_conclusion_future_work/conclusion.tex
 Overfull \hbox (0.32306pt too wide) in paragraph at lines 6--7
 []\T1/cmr/m/n/10 Crucially, our com-par-a-tive bench-mark be-tween off-policy T
 ab-u-lar Q-Learning
  []
 
-[23] [24]) (./main.bbl
+[32]) (./main.bbl
 Underfull \hbox (badness 1365) in paragraph at lines 28--31
 []\T1/cmr/m/n/9 Chen, L., Wang, Y.: Adap-tive cur-ricu-lum learn-ing for dis-cr
 ete con-trol in
  []
 
-[25]) [26] (./main.aux)
+[33]) [34] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -586,52 +1026,57 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 5355 strings out of 467525
- 85495 string characters out of 5418982
- 515687 words of memory out of 5000000
- 34159 multiletter control sequences out of 15000+600000
- 651113 words of font info for 93 fonts, out of 8000000 for 9000
+ 17703 strings out of 467525
+ 352475 string characters out of 5418982
+ 769380 words of memory out of 5000000
+ 46254 multiletter control sequences out of 15000+600000
+ 654925 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 67i,17n,77p,1860b,380s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,104p,1860b,864s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
-></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb>
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.p
-fb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pf
-b></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb>
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></
-usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></us
-r/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/
-local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/
-local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/lo
-cal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local
-/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/te
-xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texli
-ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texliv
-e/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/
-2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/20
-26/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/t
-exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/20
-26/texmf-dist/fonts/type1/public/cm-super/sfbi1000.pfb></usr/local/texlive/2026
-/texmf-dist/fonts/type1/public/cm-super/sfbx0600.pfb></usr/local/texlive/2026/t
-exmf-dist/fonts/type1/public/cm-super/sfbx0700.pfb></usr/local/texlive/2026/tex
-mf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></usr/local/texlive/2026/texmf
--dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-d
-ist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dis
-t/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/
-fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2026/texmf-dist/fo
-nts/type1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2026/texmf-dist/font
-s/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/
-type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
-pe1/public/cm-super/sfti0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/type
-1/public/cm-super/sfti0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/
-public/cm-super/sfti1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
-blic/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publ
-ic/cm-super/sftt1000.pfb>
-Output written on main.pdf (26 pages, 1007303 bytes).
+></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><
+/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
+usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb
+></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></
+usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></us
+r/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/
+local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/loca
+l/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/t
+exlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texl
+ive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive
+/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/20
+26/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/202
+6/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/cm-super/sfbi1000.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/cm-super/sfbx0600.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/cm-super/sfbx0700.pfb></usr/local/texlive/2026/texmf-di
+st/fonts/type1/public/cm-super/sfbx0900.pfb></usr/local/texlive/2026/texmf-dist
+/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fon
+ts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
+/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/cm-super/sfss0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pub
+lic/cm-super/sfss0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/cm-super/sfsx0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
+cm-super/sfti0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm
+-super/sfti0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-s
+uper/sfti1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-sup
+er/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super
+/sftt1000.pfb>
+Output written on main.pdf (34 pages, 1126026 bytes).
 PDF statistics:
- 699 PDF objects out of 1000 (max. 8388607)
- 228 compressed objects within 3 object streams
+ 752 PDF objects out of 1000 (max. 8388607)
+ 263 compressed objects within 3 object streams
  0 named destinations out of 1000 (max. 500000)
- 21 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 33 words of extra memory for PDF output out of 10000 (max. 10000000)
 

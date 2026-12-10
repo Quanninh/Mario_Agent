@@ -36,15 +36,21 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Ideation and Concept Development}{6}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {5}Proposed Approach}{6}{}\protected@file@percent }
 \newlabel{sec:approach}{{5}{6}{}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}State Representation and 15-Tuple Discretization Mapping}{6}{}\protected@file@percent }
-\newlabel{eq:state_tuple}{{1}{6}{}{equation.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Complete 15-tuple discrete state representation $\mathcal  {S} = \DOTSB \prod@ \slimits@ _{i=1}^{15} \mathcal  {S}_i$ implemented in \texttt  {MarioStateDiscretizer}.}}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}System Input and Output Specification}{6}{}\protected@file@percent }
+\newlabel{subsec:io_spec}{{5.1}{6}{}{subsection.5.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces System data input and expected output specification derived from \texttt  {core/base\_env.py} and \texttt  {core/interfaces.py} across runtime control, training orchestration, and evaluation.}}{7}{}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:state_discretization}{{1}{7}{}{table.1}{}}
-\newlabel{eq:state_cardinality}{{2}{7}{}{equation.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Tabular Q-Learning Algorithm and Tie-Breaking}{7}{}\protected@file@percent }
+\newlabel{tab:io_spec}{{1}{7}{}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Complete 15-tuple discrete state representation $\mathcal  {S} = \DOTSB \prod@ \slimits@ _{i=1}^{15} \mathcal  {S}_i$ implemented in \texttt  {MarioStateDiscretizer}.}}{8}{}\protected@file@percent }
+\newlabel{tab:state_discretization}{{2}{8}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}State Representation and 15-Tuple Discretization Mapping}{8}{}\protected@file@percent }
+\newlabel{eq:state_tuple}{{1}{8}{}{equation.1}{}}
+\newlabel{eq:state_cardinality}{{2}{8}{}{equation.2}{}}
 \citation{watkins1992q,sutton2018reinforcement,ahmed2025combining}
 \citation{watkins1992q,sutton2018reinforcement}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Tabular Q-Learning Algorithm and Tie-Breaking}{9}{}\protected@file@percent }
+\newlabel{eq:eps_greedy}{{3}{9}{}{equation.3}{}}
+\newlabel{eq:q_learning}{{4}{9}{}{equation.4}{}}
 \citation{sutton2018reinforcement,ahmed2025combining}
 \citation{van2009theoretical}
 \citation{de2018multi}
@@ -55,95 +61,118 @@
 \citation{van2009theoretical}
 \citation{de2018multi}
 \citation{singh2000convergence,van2009theoretical,de2018multi}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Taxonomy of the three unified Hybrid Q-SARSA approaches implemented in \texttt  {HybridQSARSAAgent}.}}{8}{}\protected@file@percent }
-\newlabel{tab:hybrid_comparison}{{2}{8}{}{table.2}{}}
-\newlabel{eq:eps_greedy}{{3}{8}{}{equation.3}{}}
-\newlabel{eq:q_learning}{{4}{8}{}{equation.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{8}{}\protected@file@percent }
-\newlabel{subsec:hybrid_formulation}{{5.3}{8}{}{subsection.5.3}{}}
-\newlabel{eq:unified_td}{{5}{8}{}{equation.5}{}}
-\newlabel{lem:singh}{{1}{8}{}{lemma.1.1}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Tabular Q-Learning with Uniform Random Tie-Breaking}}{10}{}\protected@file@percent }
+\newlabel{alg:tabular_q}{{1}{10}{}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{10}{}\protected@file@percent }
+\newlabel{subsec:hybrid_formulation}{{5.4}{10}{}{subsection.5.4}{}}
+\newlabel{eq:unified_td}{{5}{10}{}{equation.5}{}}
+\newlabel{lem:singh}{{1}{10}{}{lemma.1.1}{}}
 \citation{van2009theoretical}
 \citation{van2009theoretical}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Taxonomy of the three unified Hybrid Q-SARSA approaches implemented in \texttt  {HybridQSARSAAgent}.}}{11}{}\protected@file@percent }
+\newlabel{tab:hybrid_comparison}{{3}{11}{}{table.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping).}{11}{}\protected@file@percent }
+\newlabel{eq:expected_sarsa}{{6}{11}{}{equation.6}{}}
+\newlabel{eq:expected_sarsa_expanded}{{7}{11}{}{equation.7}{}}
 \citation{van2009theoretical}
-\@writefile{toc}{\contentsline {subsubsection}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping).}{9}{}\protected@file@percent }
-\newlabel{eq:expected_sarsa}{{6}{9}{}{equation.6}{}}
-\newlabel{eq:expected_sarsa_expanded}{{7}{9}{}{equation.7}{}}
-\newlabel{thm:expected_sarsa}{{1}{9}{}{theorem.1.1}{}}
 \citation{van2009theoretical}
+\newlabel{thm:expected_sarsa}{{1}{12}{}{theorem.1.1}{}}
 \citation{de2018multi,ahmed2025combining}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}}{13}{}\protected@file@percent }
+\newlabel{alg:expected_sarsa}{{2}{13}{}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation.}{13}{}\protected@file@percent }
+\newlabel{eq:linear_q_sarsa}{{8}{13}{}{equation.8}{}}
 \citation{de2018multi,ahmed2025combining}
 \citation{ahmed2025combining}
 \citation{de2018multi}
 \citation{ahmed2025combining}
 \citation{de2018multi}
 \citation{de2018multi}
-\@writefile{toc}{\contentsline {subsubsection}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation.}{11}{}\protected@file@percent }
-\newlabel{eq:linear_q_sarsa}{{8}{11}{}{equation.8}{}}
-\newlabel{thm:linear_q_sigma}{{2}{11}{}{theorem.1.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate).}{11}{}\protected@file@percent }
+\newlabel{thm:linear_q_sigma}{{2}{14}{}{theorem.1.2}{}}
 \citation{de2018multi,alshiekh2017safe}
 \citation{de2018multi}
 \citation{alshiekh2017safe}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation}}{15}{}\protected@file@percent }
+\newlabel{alg:linear_q_sarsa}{{3}{15}{}{algorithm.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate).}{15}{}\protected@file@percent }
+\newlabel{eq:hazard_predicate}{{9}{15}{}{equation.9}{}}
+\newlabel{eq:hazard_gated}{{10}{15}{}{equation.10}{}}
+\newlabel{thm:hazard_gated}{{3}{15}{}{theorem.1.3}{}}
 \citation{de2018multi}
 \citation{alshiekh2017safe}
-\newlabel{eq:hazard_predicate}{{9}{12}{}{equation.9}{}}
-\newlabel{eq:hazard_gated}{{10}{12}{}{equation.10}{}}
-\newlabel{thm:hazard_gated}{{3}{12}{}{theorem.1.3}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {4}{\ignorespaces Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}}{17}{}\protected@file@percent }
+\newlabel{alg:hazard_gated}{{4}{17}{}{algorithm.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}System Flow (UML Activity Diagram)}{17}{}\protected@file@percent }
+\newlabel{subsec:system_flow}{{5.5}{17}{}{subsection.5.5}{}}
+\citation{bengio2009curriculum,narvekar2020curriculum}
 \citation{rolnick2019experience,isele2018selective}
-\citation{narvekar2020curriculum}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Monochrome UML activity diagram of the Hybrid Q-SARSA system flow, depicting the perception fork (15-tuple state discretization and reward calculation), training vs.\ greedy evaluation routing, and mode-conditioned TD target selection across Expected SARSA, Linear $Q(\sigma )$, and Hazard-Gated Hybrid Switching.}}{18}{}\protected@file@percent }
+\newlabel{fig:system_flow}{{1}{18}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Training Regimes: Curriculum Mode vs.\ Separate Mode}{18}{}\protected@file@percent }
+\newlabel{subsec:training_modes}{{5.6}{18}{}{subsection.5.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Curriculum Mode.}{18}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Comparison of Curriculum Mode and Separate Mode implemented in \texttt  {Trainer}.}}{19}{}\protected@file@percent }
+\newlabel{tab:training_modes}{{4}{19}{}{table.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Separate Mode.}{19}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Comparison of the three modular reward engineering strategies implemented in \texttt  {rewards/sparse\_reward.py}, \texttt  {dense\_reward.py}, and \texttt  {balanced\_reward.py}.}}{20}{}\protected@file@percent }
+\newlabel{tab:reward_comparison}{{5}{20}{}{table.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Shared Learning-Rate Annealing and Procedural Map Rotation.}{20}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Modular Reward Engineering: Sparse, Dense, and Balanced Formulations}{20}{}\protected@file@percent }
+\newlabel{subsec:reward_engineering}{{5.7}{20}{}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{1. Sparse Reward Strategy (\texttt  {SparseRewardStrategy}).}{20}{}\protected@file@percent }
+\newlabel{eq:reward_sparse}{{11}{20}{}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsubsection}{2. Dense Reward Strategy (\texttt  {DenseRewardStrategy}).}{21}{}\protected@file@percent }
+\newlabel{eq:reward_dense}{{12}{21}{}{equation.12}{}}
+\@writefile{toc}{\contentsline {subsubsection}{3. Balanced Reward Strategy (\texttt  {BalancedRewardStrategy}, Production Default).}{21}{}\protected@file@percent }
+\newlabel{eq:reward_total}{{13}{21}{}{equation.13}{}}
+\newlabel{eq:reward_progress}{{14}{21}{}{equation.14}{}}
 \citation{singh2000convergence,van2009theoretical,de2018multi}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Curriculum Transfer and Continual Rehearsal}{13}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Modular Reward Shaping Formulations}{13}{}\protected@file@percent }
-\newlabel{eq:reward_total}{{11}{13}{}{equation.11}{}}
-\newlabel{eq:reward_progress}{{12}{13}{}{equation.12}{}}
-\newlabel{prop:reward_properties}{{1}{13}{}{proposition.1.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Implementation Details}{14}{}\protected@file@percent }
-\newlabel{sec:impl}{{6}{14}{}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Software Architecture and Decoupled Subsystems}{14}{}\protected@file@percent }
+\newlabel{prop:reward_properties}{{1}{22}{}{proposition.1.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Implementation Details}{22}{}\protected@file@percent }
+\newlabel{sec:impl}{{6}{22}{}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Software Architecture and Decoupled Subsystems}{22}{}\protected@file@percent }
 \citation{watkins1992q,van2009theoretical,sutton2018reinforcement}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}User Interface and Interactive Modes}{15}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Tech Stack}{15}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Code Highlights}{15}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Deterministic random tie-breaking during action selection.}}{15}{}\protected@file@percent }
-\newlabel{lst:tie_break}{{1}{15}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}User Interface and Interactive Modes}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Tech Stack}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Code Highlights}{23}{}\protected@file@percent }
 \citation{rolnick2019experience}
 \citation{bengio2009curriculum}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Training setup and hyperparameters across Levels~1--7 (8 seeds: 42--49).}}{16}{}\protected@file@percent }
-\newlabel{tab:hyperparams}{{3}{16}{}{table.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Results \& Evaluation}{16}{}\protected@file@percent }
-\newlabel{sec:eval}{{7}{16}{}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Setup}{16}{}\protected@file@percent }
-\newlabel{subsec:setup}{{7.1}{16}{}{subsection.7.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Overall Results \& Reward Choice}{16}{}\protected@file@percent }
-\newlabel{subsec:overall_rewards}{{7.2}{16}{}{subsection.7.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$).}}{17}{}\protected@file@percent }
-\newlabel{tab:overall_winrates}{{4}{17}{}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Curriculum vs.\ Separate \& Agent Comparison}{17}{}\protected@file@percent }
-\newlabel{subsec:curr_vs_sep}{{7.3}{17}{}{subsection.7.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Smoothed training return trajectories (mean $\pm $ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}}{18}{}\protected@file@percent }
-\newlabel{fig:reward_trajectories}{{2}{18}{}{figure.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Balanced-reward training \texttt  {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum (top; within-level replay and gated spawns) and Separate Training (bottom).}}{19}{}\protected@file@percent }
-\newlabel{fig:balanced_overview}{{3}{19}{}{figure.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Sample Efficiency \& Compute Budget}{19}{}\protected@file@percent }
-\newlabel{subsec:sample_efficiency}{{7.4}{19}{}{subsection.7.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Within-level training \texttt  {Win50} on Level~3 (10k eps), Level~4 (20k eps), and Level~6 (100k eps) under Balanced reward for Curriculum (top) and Separate (bottom).}}{20}{}\protected@file@percent }
-\newlabel{fig:spotlight_l3_l4_l6}{{4}{20}{}{figure.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Why Hard Levels Fail \& Limitations}{20}{}\protected@file@percent }
-\newlabel{subsec:failures}{{7.5}{20}{}{subsection.7.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Convergence ($k/8$), Steps to Clear (over converging seeds; DNC = Did Not Converge), Trained Reward, and 100-Seed Blind Avg Progress (\%) under Balanced reward.}}{21}{}\protected@file@percent }
-\newlabel{tab:sample_efficiency}{{5}{21}{}{table.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Steps to Clear over $k/8$ converging seeds (top) and 100-seed blind evaluation average progress (bottom) under Balanced reward across Levels~1--7.}}{22}{}\protected@file@percent }
-\newlabel{fig:sample_efficiency}{{5}{22}{}{figure.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Procedural Map Generalization \& 100-Seed Blind Testing}{22}{}\protected@file@percent }
-\newlabel{subsec:blind_eval}{{7.6}{22}{}{subsection.7.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7.}}{23}{}\protected@file@percent }
-\newlabel{tab:discovered_states}{{6}{23}{}{table.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion and Future Work}{23}{}\protected@file@percent }
-\newlabel{sec:conclusion}{{8}{23}{}{section.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 100-Seed Blind Evaluation Generalization Benchmark across Levels~1--7 (mean $\pm $ SD Win Rate \% / Avg Progress \%).}}{24}{}\protected@file@percent }
-\newlabel{tab:blind_eval}{{7}{24}{}{table.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Team Reflections and Collaborative Takeaways}{24}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Deterministic random tie-breaking during action selection.}}{24}{}\protected@file@percent }
+\newlabel{lst:tie_break}{{2}{24}{}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Training setup and hyperparameters across Levels~1--7 (8 seeds: 42--49).}}{24}{}\protected@file@percent }
+\newlabel{tab:hyperparams}{{6}{24}{}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Results \& Evaluation}{24}{}\protected@file@percent }
+\newlabel{sec:eval}{{7}{24}{}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Setup}{24}{}\protected@file@percent }
+\newlabel{subsec:setup}{{7.1}{24}{}{subsection.7.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$).}}{25}{}\protected@file@percent }
+\newlabel{tab:overall_winrates}{{7}{25}{}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Overall Results \& Reward Choice}{25}{}\protected@file@percent }
+\newlabel{subsec:overall_rewards}{{7.2}{25}{}{subsection.7.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Smoothed training return trajectories (mean $\pm $ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}}{26}{}\protected@file@percent }
+\newlabel{fig:reward_trajectories}{{3}{26}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Curriculum vs.\ Separate \& Agent Comparison}{26}{}\protected@file@percent }
+\newlabel{subsec:curr_vs_sep}{{7.3}{26}{}{subsection.7.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Balanced-reward training \texttt  {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum (top; within-level replay and gated spawns) and Separate Training (bottom).}}{27}{}\protected@file@percent }
+\newlabel{fig:balanced_overview}{{4}{27}{}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Within-level training \texttt  {Win50} on Level~3 (10k eps), Level~4 (20k eps), and Level~6 (100k eps) under Balanced reward for Curriculum (top) and Separate (bottom).}}{28}{}\protected@file@percent }
+\newlabel{fig:spotlight_l3_l4_l6}{{5}{28}{}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Sample Efficiency \& Compute Budget}{28}{}\protected@file@percent }
+\newlabel{subsec:sample_efficiency}{{7.4}{28}{}{subsection.7.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Convergence ($k/8$), Steps to Clear (over converging seeds; DNC = Did Not Converge), Trained Reward, and 100-Seed Blind Avg Progress (\%) under Balanced reward.}}{29}{}\protected@file@percent }
+\newlabel{tab:sample_efficiency}{{8}{29}{}{table.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Why Hard Levels Fail \& Limitations}{29}{}\protected@file@percent }
+\newlabel{subsec:failures}{{7.5}{29}{}{subsection.7.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Steps to Clear over $k/8$ converging seeds (top) and 100-seed blind evaluation average progress (bottom) under Balanced reward across Levels~1--7.}}{30}{}\protected@file@percent }
+\newlabel{fig:sample_efficiency}{{6}{30}{}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7.}}{31}{}\protected@file@percent }
+\newlabel{tab:discovered_states}{{9}{31}{}{table.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Procedural Map Generalization \& 100-Seed Blind Testing}{31}{}\protected@file@percent }
+\newlabel{subsec:blind_eval}{{7.6}{31}{}{subsection.7.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces 100-Seed Blind Evaluation Generalization Benchmark across Levels~1--7 (mean $\pm $ SD Win Rate \% / Avg Progress \%).}}{32}{}\protected@file@percent }
+\newlabel{tab:blind_eval}{{10}{32}{}{table.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion and Future Work}{32}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{8}{32}{}{section.8}{}}
 \bibstyle{splncs04}
 \bibdata{references}
 \bibcite{ahmed2025combining}{1}
@@ -151,12 +180,13 @@
 \bibcite{de2018multi}{3}
 \bibcite{bengio2009curriculum}{4}
 \bibcite{chen2024curriculum}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Team Reflections and Collaborative Takeaways}{33}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Future Scope and Research Directions}{33}{}\protected@file@percent }
 \bibcite{isele2018selective}{6}
 \bibcite{khalid2024mario}{7}
 \bibcite{mnih2015human}{8}
 \bibcite{narvekar2020curriculum}{9}
 \bibcite{ray2024dynamic}{10}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Future Scope and Research Directions}{25}{}\protected@file@percent }
 \bibcite{rolnick2019experience}{11}
 \bibcite{schulman2017proximal}{12}
 \bibcite{van2009theoretical}{13}
@@ -164,4 +194,4 @@
 \bibcite{sutton2018reinforcement}{15}
 \bibcite{watkins1992q}{16}
 \bibcite{zhang2023comparative}{17}
-\gdef \@abspage@last{26}
+\gdef \@abspage@last{34}
