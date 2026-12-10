@@ -1,0 +1,638 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.10)  9 DEC 2026 22:44
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(./llncs.cls
+Document Class: llncs 2026/09/03 v2.25 
+ LaTeX document class for Lecture Notes in Computer Science
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count283
+\mult@box=\box53
+\multicol@leftmargin=\dimen149
+\c@unbalance=\count284
+\c@collectmore=\count285
+\doublecol@number=\count286
+\multicoltolerance=\count287
+\multicolpretolerance=\count288
+\full@width=\dimen150
+\page@free=\dimen151
+\premulticols=\dimen152
+\postmulticols=\dimen153
+\multicolsep=\skip51
+\multicolbaselineskip=\skip52
+\partial@page=\box54
+\last@line=\box55
+\mc@boxedresult=\box56
+\maxbalancingoverflow=\dimen154
+\mult@rightbox=\box57
+\mult@grightbox=\box58
+\mult@firstbox=\box59
+\mult@gfirstbox=\box60
+\@tempa=\box61
+\@tempa=\box62
+\@tempa=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\c@minrows=\count289
+\c@columnbadness=\count290
+\c@finalcolumnbadness=\count291
+\last@try=\dimen155
+\multicolovershoot=\dimen156
+\multicolundershoot=\dimen157
+\mult@nat@firstbox=\box97
+\colbreak@box=\box98
+\mc@col@check@num=\count292
+\g__mc_curr_col_int=\count293
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/aliascnt/aliascnt.sty
+Package: aliascnt 2026-03-08 v1.7 Alias counters (HO)
+)
+\c@chapter=\count294
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 379.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 380.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 381.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 382.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 383.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 384.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 385.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 386.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 387.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 388.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 389.
+LaTeX Info: Redefining \vec on input line 394.
+\tocchpnum=\dimen158
+\tocsecnum=\dimen159
+\tocsectotal=\dimen160
+\tocsubsecnum=\dimen161
+\tocsubsectotal=\dimen162
+\tocsubsubsecnum=\dimen163
+\tocsubsubsectotal=\dimen164
+\tocparanum=\dimen165
+\tocparatotal=\dimen166
+\tocsubparanum=\dimen167
+\@tempcntc=\count295
+\fnindent=\dimen168
+\c@@inst=\count296
+\c@@auth=\count297
+\c@auco=\count298
+\instindent=\dimen169
+\authrun=\box99
+\authorrunning=\toks17
+\tocauthor=\toks18
+\titrun=\box100
+\titlerunning=\toks19
+\toctitle=\toks20
+\c@theorem=\count299
+\c@case=\count300
+\c@conjecture=\count301
+\c@corollary=\count302
+\c@definition=\count303
+\c@example=\count304
+\c@exercise=\count305
+\c@lemma=\count306
+\c@note=\count307
+\c@problem=\count308
+\c@property=\count309
+\c@proposition=\count310
+\c@question=\count311
+\c@solution=\count312
+\c@remark=\count313
+\headlineindent=\dimen170
+\DescriptionTexts=\write3
+\openout3 = `DescriptionTexts.txt'.
+
+\c@Dfigchecks=\count314
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks21
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen171
+\Gin@req@width=\dimen172
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen173
+\lightrulewidth=\dimen174
+\cmidrulewidth=\dimen175
+\belowrulesep=\dimen176
+\belowbottomsep=\dimen177
+\aboverulesep=\dimen178
+\abovetopsep=\dimen179
+\cmidrulesep=\dimen180
+\cmidrulekern=\dimen181
+\defaultaddspace=\dimen182
+\@cmidla=\count315
+\@cmidlb=\count316
+\@aboverulesep=\dimen183
+\@belowrulesep=\dimen184
+\@thisruleclass=\count317
+\@lastruleclass=\count318
+\@thisrulewidth=\dimen185
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip53
+
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks22
+\ex@=\dimen186
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen187
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count319
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count320
+\leftroot@=\count321
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count322
+\DOTSCASE@=\count323
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box101
+\strutbox@=\box102
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen188
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+
+
+Package amsmath Warning: Unable to redefine math accent \vec.
+
+\macc@depth=\count324
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count325
+\dotsspace@=\muskip17
+\c@parentequation=\count326
+\dspbrk@lvl=\count327
+\tag@help=\toks23
+\row@=\count328
+\column@=\count329
+\maxfields@=\count330
+\andhelp@=\toks24
+\eqnshift@=\dimen189
+\alignsep@=\dimen190
+\tagshift@=\dimen191
+\tagwidth@=\dimen192
+\totwidth@=\dimen193
+\lineht@=\dimen194
+\@envbody=\toks25
+\multlinegap=\skip54
+\multlinetaggap=\skip55
+\mathdisplay@stack=\toks26
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/cite/cite.sty
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen195
+\ar@mcellbox=\box103
+\extrarowheight=\dimen196
+\NC@list=\toks27
+\extratabsurround=\skip56
+\backup@length=\skip57
+\ar@cellbox=\box104
+)
+\TX@col@width=\dimen197
+\TX@old@table=\dimen198
+\TX@old@col=\dimen199
+\TX@target=\dimen256
+\TX@delta=\dimen257
+\TX@cols=\count331
+\TX@ftn=\toks28
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen258
+\captionmargin=\dimen259
+\caption@leftmargin=\dimen260
+\caption@rightmargin=\dimen261
+\caption@width=\dimen262
+\caption@indent=\dimen263
+\caption@parindent=\dimen264
+\caption@hangindent=\dimen265
+Package caption Info: Unknown document class (or package),
+(caption)             standard defaults will be used.
+Package caption Info: \@makecaption = \long macro:#1#2->\small \vskip \abovecap
+tionskip \sbox \@tempboxa {{\bfseries #1.} #2}\ifdim \wd \@tempboxa >\hsize {\b
+fseries #1.} #2\par \else \global \@minipagefalse \hb@xt@ \hsize {\hfil \box \@
+tempboxa \hfil }\fi \vskip \belowcaptionskip  on input line 1175.
+)
+
+Package caption Warning: Unknown document class (or package),
+(caption)                standard defaults will be used.
+See the caption package documentation for explanation.
+
+\c@caption@flags=\count332
+\c@continuedfloat=\count333
+)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count334
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count335
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count336
+) (./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 17.
+LaTeX Font Info:    ... okay on input line 17.
+
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count337
+\scratchdimen=\dimen266
+\scratchbox=\box105
+\nofMPsegments=\count338
+\nofMParguments=\count339
+\everyMPshowfont=\toks29
+\MPscratchCnt=\count340
+\MPscratchDim=\dimen267
+\MPnumerator=\count341
+\makeMPintoPDFobject=\count342
+\everyMPtoPDFconversion=\toks30
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 33.
+
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 33.
+
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(./sections/00_abstract/abstract.tex)
+(./sections/01_introduction/introduction.tex
+Overfull \hbox (7.7887pt too wide) in paragraph at lines 4--5
+\T1/cmr/m/n/10 Reinforcement learn-ing (RL) has emerged as a cor-ner-stone of a
+u-tonomous decision-
+ []
+
+
+Underfull \vbox (badness 4217) has occurred while \output is active []
+
+ [1
+
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
+al/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/local
+/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}])
+(./sections/02_related_work/related_work.tex [2])
+(./sections/03_objectives_problem_gaps/objectives.tex [3] [4]
+Overfull \hbox (6.6831pt too wide) in paragraph at lines 30--31
+\T1/cmr/m/n/10 work against pure off-policy Q-learning, demon-strat-ing how pol
+icy-expectation
+ []
+
+) (./sections/04_teamwork_project_management/teamwork.tex
+
+LaTeX Warning: Reference `fig:curriculum_win_rate' on page 5 undefined on input
+ line 13.
+
+
+Overfull \hbox (0.62488pt too wide) in paragraph at lines 17--18
+\T1/cmr/m/n/10 To avoid code con-flicts and en-sure seam-less mod-ule in-te-gra
+-tion, the team adopted
+ []
+
+[5]
+Overfull \hbox (25.42853pt too wide) in paragraph at lines 20--21
+\T1/cmr/m/n/10 stract base classes in \T1/cmtt/m/n/10 core/interfaces.py \T1/cm
+r/m/n/10 (\T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseD
+iscretizer\T1/cmr/m/n/10 ,
+ []
+
+) (./sections/05_proposed_approach/approach.tex [6] [7]
+Overfull \hbox (10.48917pt too wide) detected at line 75
+[]\OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )
+ \OMS/cmsy/m/n/10   \OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[
+]\OT1/cmr/m/n/10 ) + \OML/cmm/m/it/10  [] ;  [] \OMS/cmsy/m/n/10 2 f[]\OML/cmm
+/m/it/10 ;  [];  []\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
+ []
+
+[8] [9]
+Overfull \hbox (1.43582pt too wide) detected at line 140
+[][]
+ []
+
+
+Overfull \hbox (13.03096pt too wide) in paragraph at lines 156--158
+\T1/cmr/m/n/10 where the first term sat-is-fies $\OMS/cmsy/m/n/10 k\U/msb/m/n/1
+0 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 ([][] \OML/cmm/m/it/10 
+Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10
+ ^^@ [][] \OML/cmm/m/it/10 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cm
+r/m/n/10 )) \OMS/cmsy/m/n/10 j P[]\OT1/cmr/m/n/10 ]\OMS/cmsy/m/n/10 k[] ^^T
+ []
+
+
+Overfull \hbox (17.8398pt too wide) in paragraph at lines 163--164
+[]\T1/cmr/m/it/10 Part (b). \T1/cmr/m/n/10 By the law of to-tal ex-pec-ta-tion,
+ $\U/msb/m/n/10 E\OT1/cmr/m/n/10 [[] \OMS/cmsy/m/n/10 j \OML/cmm/m/it/10 s; a\O
+T1/cmr/m/n/10 ] = \U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 r[] \OT1/cmr
+/m/n/10 + \OML/cmm/m/it/10 ^^M\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 
+Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10
+ j
+ []
+
+[10]
+Overfull \hbox (23.85475pt too wide) in paragraph at lines 188--189
+[]\T1/cmr/m/n/10 Setting $\OML/cmm/m/it/10 ^^U \OT1/cmr/m/n/10 = 1 \OMS/cmsy/m/
+n/10 ^^@ \OML/cmm/m/it/10 ^^L$ \T1/cmr/m/n/10 in [] yields $\OML/cmm/m/it/10 r[
+] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^U [
+][] Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) + (1 \OMS/cmsy
+/m/n/10 ^^@ \OML/cmm/m/it/10 ^^U\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 Q\OT1/cmr/m/n
+/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )]$\T1/cmr/m/n/10 ,
+ []
+
+[11]
+Overfull \hbox (0.5138pt too wide) in paragraph at lines 212--214
+\T1/cmr/m/n/10 The hazard-gated tar-get switches dy-nam-i-cally be-tween pure o
+ff-policy Q-learning
+ []
+
+
+Overfull \hbox (11.66573pt too wide) in paragraph at lines 225--228
+[]\T1/cmr/bx/n/10 (Convergence and Safety-Abstraction In-vari-ance of $\OMS/cms
+y/m/n/10 T[]$ \T1/cmr/bx/n/10 [2,
+ []
+
+[12] [13]) (./sections/06_implementation_details/implementation.tex
+Overfull \hbox (21.75948pt too wide) in paragraph at lines 19--20
+\T1/cmr/m/n/10 tu-ple $\OMS/cmsy/m/n/10 h\OML/cmm/m/it/10 s[]; [] ; s[]\OMS/cms
+y/m/n/10 i$\T1/cmr/m/n/10 , and se-lected ac-tion. A man-ual key-board mode (\T
+1/cmtt/m/n/10 play_human.py\T1/cmr/m/n/10 )
+ []
+
+[14]
+Overfull \hbox (2.89127pt too wide) in paragraph at lines 26--27
+[]\T1/cmr/bx/n/10 Pygame 2.5\T1/cmr/m/n/10 : Man-ages 2D sprite ren-der-ing, wi
+n-dow events, delta-time clocks,
+ []
+
+) (./sections/07_experimental_results_evaluation/evaluation.tex [15]
+Overfull \hbox (25.87238pt too wide) in paragraph at lines 11--12
+[]\T1/cmr/m/n/10 In these single-level bench-mark runs, each level trained in i
+ts own job (\T1/cmtt/m/n/10 Levels=[L]\T1/cmr/m/n/10 ),
+ []
+
+[16]
+<figures/fig1_reward_trajectories.pdf, id=89, 1021.9763pt x 690.60701pt>
+File: figures/fig1_reward_trajectories.pdf Graphic file (type pdf)
+<use figures/fig1_reward_trajectories.pdf>
+Package pdftex.def Info: figures/fig1_reward_trajectories.pdf  used on input li
+ne 84.
+(pdftex.def)             Requested size: 347.12354pt x 234.57144pt.
+ [17]
+<figures/fig2_balanced_overview.pdf, id=93, 916.0857pt x 565.79674pt>
+File: figures/fig2_balanced_overview.pdf Graphic file (type pdf)
+<use figures/fig2_balanced_overview.pdf>
+Package pdftex.def Info: figures/fig2_balanced_overview.pdf  used on input line
+ 103.
+(pdftex.def)             Requested size: 347.12354pt x 214.39201pt.
+<figures/fig3_spotlight_l3_l4_l6.pdf, id=94, 1086.56882pt x 548.78304pt>
+File: figures/fig3_spotlight_l3_l4_l6.pdf Graphic file (type pdf)
+<use figures/fig3_spotlight_l3_l4_l6.pdf>
+Package pdftex.def Info: figures/fig3_spotlight_l3_l4_l6.pdf  used on input lin
+e 110.
+(pdftex.def)             Requested size: 347.12354pt x 175.3127pt.
+
+Overfull \hbox (4.93225pt too wide) in paragraph at lines 117--118
+\T1/cmr/m/n/10 beat-ing Tab-u-lar Cur-ricu-lum ($\OT1/cmr/m/n/10 87\OML/cmm/m/i
+t/10 :\OT1/cmr/m/n/10 5%$ \T1/cmr/m/n/10 Trained / $\OT1/cmr/m/n/10 83\OML/cmm/
+m/it/10 :\OT1/cmr/m/n/10 1%$ \T1/cmr/m/n/10 Blind WR, $\OML/cmm/m/it/10 ^^A \OT
+1/cmr/m/n/10 = +12\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5%$\T1/cmr/m/n/10 )
+ []
+
+[18 <./figures/fig1_reward_trajectories.pdf>]
+<figures/fig4_sample_efficiency.pdf, id=196, 1004.78456pt x 610.05908pt>
+File: figures/fig4_sample_efficiency.pdf Graphic file (type pdf)
+<use figures/fig4_sample_efficiency.pdf>
+Package pdftex.def Info: figures/fig4_sample_efficiency.pdf  used on input line
+ 177.
+(pdftex.def)             Requested size: 347.12354pt x 210.74986pt.
+ [19 <./figures/fig2_balanced_overview.pdf>] [20 <./figures/fig3_spotlight_l3_l
+4_l6.pdf>] [21]
+Overfull \hbox (35.79015pt too wide) in paragraph at lines 292--293
+[]\T1/cmr/bx/n/10 Level 1 gen-er-al-izes nearly per-fectly ($\OT1/cmr/m/n/10 81
+\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 6%$\T1/cmr/bx/n/10 --$\OT1/cmr/m/n/10 100\OML
+/cmm/m/it/10 :\OT1/cmr/m/n/10 0%$ \T1/cmr/bx/n/10 un-der Bal-anced/Dense).
+ []
+
+[22 <./figures/fig4_sample_efficiency.pdf>])
+(./sections/08_conclusion_future_work/conclusion.tex [23]
+Overfull \hbox (0.32306pt too wide) in paragraph at lines 6--7
+[]\T1/cmr/m/n/10 Crucially, our com-par-a-tive bench-mark be-tween off-policy T
+ab-u-lar Q-Learning
+ []
+
+[24]) (./main.bbl
+Underfull \hbox (badness 1365) in paragraph at lines 19--20
+[]\T1/cmr/m/n/9 Chen, L., Wang, Y.: Adap-tive cur-ricu-lum learn-ing for dis-cr
+ete con-trol in
+ []
+
+[25]) [26] (./main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+LaTeX Warning: There were undefined references.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 5355 strings out of 467525
+ 85495 string characters out of 5418982
+ 515687 words of memory out of 5000000
+ 34159 multiletter control sequences out of 15000+600000
+ 651113 words of font info for 93 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 67i,17n,77p,1860b,380s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
+></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.p
+fb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pf
+b></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></
+usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></us
+r/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/
+local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/
+local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local
+/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/te
+xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texli
+ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texliv
+e/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/
+2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/20
+26/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/t
+exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/20
+26/texmf-dist/fonts/type1/public/cm-super/sfbi1000.pfb></usr/local/texlive/2026
+/texmf-dist/fonts/type1/public/cm-super/sfbx0600.pfb></usr/local/texlive/2026/t
+exmf-dist/fonts/type1/public/cm-super/sfbx0700.pfb></usr/local/texlive/2026/tex
+mf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></usr/local/texlive/2026/texmf
+-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/
+fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2026/texmf-dist/font
+s/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/
+type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
+pe1/public/cm-super/sfti0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/type
+1/public/cm-super/sfti0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/
+public/cm-super/sfti1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
+blic/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publ
+ic/cm-super/sftt1000.pfb>
+Output written on main.pdf (26 pages, 1006637 bytes).
+PDF statistics:
+ 699 PDF objects out of 1000 (max. 8388607)
+ 228 compressed objects within 3 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 21 words of extra memory for PDF output out of 10000 (max. 10000000)
+

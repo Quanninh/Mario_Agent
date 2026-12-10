@@ -1,0 +1,51 @@
+This is BibTeX, Version 0.99d
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: samplepaper.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: splncs04.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+Warning--can't use both volume and number fields in de2018multi
+Warning--can't use both volume and number fields in isele2018selective
+You've used 14 entries,
+            2850 wiz_defined-function locations,
+            695 strings with 7536 characters,
+and the built_in function-call counts, 9425 in all, are:
+= -- 811
+> -- 298
+< -- 20
++ -- 123
+- -- 108
+* -- 612
+:= -- 1184
+add.period$ -- 34
+call.type$ -- 14
+change.case$ -- 108
+chr.to.int$ -- 0
+cite$ -- 16
+duplicate$ -- 809
+empty$ -- 810
+format.name$ -- 122
+if$ -- 2075
+int.to.chr$ -- 0
+int.to.str$ -- 14
+missing$ -- 168
+newline$ -- 48
+num.names$ -- 28
+pop$ -- 312
+preamble$ -- 1
+purify$ -- 80
+quote$ -- 0
+skip$ -- 266
+stack$ -- 0
+substring$ -- 557
+swap$ -- 467
+text.length$ -- 20
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 54
+warning$ -- 2
+while$ -- 78
+width$ -- 16
+write$ -- 170
+(There were 2 warnings)
