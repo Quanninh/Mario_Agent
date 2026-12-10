@@ -40,129 +40,159 @@
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{tab:team_roles}{{1}{6}{Task distribution and primary module ownership across the four-member team}{table.caption.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Ideation and Concept Development}{6}{subsection.4.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Complete 15-tuple discrete state representation $\mathcal  {S} = \DOTSB \prod@ \slimits@ _{i=1}^{15} \mathcal  {S}_i$ implemented in \texttt  {MarioStateDiscretizer}.}}{7}{table.caption.3}\protected@file@percent }
-\newlabel{tab:state_discretization}{{2}{7}{Complete 15-tuple discrete state representation $\mathcal {S} = \prod _{i=1}^{15} \mathcal {S}_i$ implemented in \texttt {MarioStateDiscretizer}}{table.caption.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces System data input and expected output specification derived from \texttt  {core/base\_env.py} and \texttt  {core/interfaces.py} across runtime control, training orchestration, and evaluation.}}{7}{table.caption.3}\protected@file@percent }
+\newlabel{tab:io_spec}{{2}{7}{System data input and expected output specification derived from \texttt {core/base\_env.py} and \texttt {core/interfaces.py} across runtime control, training orchestration, and evaluation}{table.caption.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Proposed Approach}{7}{section.5}\protected@file@percent }
 \newlabel{sec:approach}{{5}{7}{Proposed Approach}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}State Representation and 15-Tuple Discretization Mapping}{7}{subsection.5.1}\protected@file@percent }
-\newlabel{eq:state_tuple}{{1}{7}{State Representation and 15-Tuple Discretization Mapping}{equation.1}{}}
-\newlabel{eq:state_cardinality}{{2}{7}{State Representation and 15-Tuple Discretization Mapping}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}System Input and Output Specification}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:io_spec}{{5.1}{7}{System Input and Output Specification}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}State Representation and 15-Tuple Discretization Mapping}{8}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:state_tuple}{{1}{8}{State Representation and 15-Tuple Discretization Mapping}{equation.1}{}}
+\newlabel{eq:state_cardinality}{{2}{8}{State Representation and 15-Tuple Discretization Mapping}{equation.2}{}}
 \citation{watkins1992q,sutton2018reinforcement,ahmed2025combining}
 \citation{watkins1992q,sutton2018reinforcement}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Complete 15-tuple discrete state representation $\mathcal  {S} = \DOTSB \prod@ \slimits@ _{i=1}^{15} \mathcal  {S}_i$ implemented in \texttt  {MarioStateDiscretizer}.}}{9}{table.caption.4}\protected@file@percent }
+\newlabel{tab:state_discretization}{{3}{9}{Complete 15-tuple discrete state representation $\mathcal {S} = \prod _{i=1}^{15} \mathcal {S}_i$ implemented in \texttt {MarioStateDiscretizer}}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Tabular Q-Learning Algorithm and Tie-Breaking}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{eq:eps_greedy}{{3}{9}{Tabular Q-Learning Algorithm and Tie-Breaking}{equation.3}{}}
+\newlabel{eq:q_learning}{{4}{9}{Tabular Q-Learning Algorithm and Tie-Breaking}{equation.4}{}}
 \citation{sutton2018reinforcement,ahmed2025combining}
 \citation{van2009theoretical}
 \citation{de2018multi}
 \citation{ahmed2025combining}
 \citation{de2018multi}
 \citation{alshiekh2017safe}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Tabular Q-Learning Algorithm and Tie-Breaking}{8}{subsection.5.2}\protected@file@percent }
-\newlabel{eq:eps_greedy}{{3}{8}{Tabular Q-Learning Algorithm and Tie-Breaking}{equation.3}{}}
-\newlabel{eq:q_learning}{{4}{8}{Tabular Q-Learning Algorithm and Tie-Breaking}{equation.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{8}{subsection.5.3}\protected@file@percent }
-\newlabel{subsec:hybrid_formulation}{{5.3}{8}{Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{subsection.5.3}{}}
-\newlabel{eq:unified_td}{{5}{8}{Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{equation.5}{}}
 \citation{singh2000convergence}
 \citation{van2009theoretical}
 \citation{de2018multi}
 \citation{singh2000convergence,van2009theoretical,de2018multi}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Tabular Q-Learning with Uniform Random Tie-Breaking}}{10}{algorithm.1}\protected@file@percent }
+\newlabel{alg:tabular_q}{{1}{10}{Tabular Q-Learning with Uniform Random Tie-Breaking}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{10}{subsection.5.4}\protected@file@percent }
+\newlabel{subsec:hybrid_formulation}{{5.4}{10}{Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{subsection.5.4}{}}
+\newlabel{eq:unified_td}{{5}{10}{Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{equation.5}{}}
+\newlabel{lem:singh}{{1}{10}{Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{lemma.1.1}{}}
 \citation{van2009theoretical}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Taxonomy of the three unified Hybrid Q-SARSA approaches implemented in \texttt  {HybridQSARSAAgent}.}}{9}{table.caption.4}\protected@file@percent }
-\newlabel{tab:hybrid_comparison}{{3}{9}{Taxonomy of the three unified Hybrid Q-SARSA approaches implemented in \texttt {HybridQSARSAAgent}}{table.caption.4}{}}
-\newlabel{lem:singh}{{1}{9}{Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}{lemma.1.1}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping).}{9}{section*.5}\protected@file@percent }
-\newlabel{eq:expected_sarsa}{{6}{9}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}{equation.6}{}}
+\citation{van2009theoretical}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Taxonomy of the three unified Hybrid Q-SARSA approaches implemented in \texttt  {HybridQSARSAAgent}.}}{11}{table.caption.5}\protected@file@percent }
+\newlabel{tab:hybrid_comparison}{{4}{11}{Taxonomy of the three unified Hybrid Q-SARSA approaches implemented in \texttt {HybridQSARSAAgent}}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping).}{11}{section*.6}\protected@file@percent }
+\newlabel{eq:expected_sarsa}{{6}{11}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}{equation.6}{}}
+\newlabel{eq:expected_sarsa_expanded}{{7}{11}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}{equation.7}{}}
 \citation{van2009theoretical}
 \citation{van2009theoretical}
-\citation{van2009theoretical}
-\newlabel{eq:expected_sarsa_expanded}{{7}{10}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}{equation.7}{}}
-\newlabel{thm:expected_sarsa}{{1}{10}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}{theorem.1.1}{}}
+\newlabel{thm:expected_sarsa}{{1}{12}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}{theorem.1.1}{}}
 \citation{de2018multi,ahmed2025combining}
 \citation{de2018multi,ahmed2025combining}
 \citation{ahmed2025combining}
 \citation{de2018multi}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}}{13}{algorithm.2}\protected@file@percent }
+\newlabel{alg:expected_sarsa}{{2}{13}{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation.}{13}{section*.7}\protected@file@percent }
+\newlabel{eq:linear_q_sarsa}{{8}{13}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation}{equation.8}{}}
 \citation{ahmed2025combining}
 \citation{de2018multi}
 \citation{de2018multi}
-\@writefile{toc}{\contentsline {subsubsection}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation.}{11}{section*.6}\protected@file@percent }
-\newlabel{eq:linear_q_sarsa}{{8}{11}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation}{equation.8}{}}
-\newlabel{thm:linear_q_sigma}{{2}{11}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation}{theorem.1.2}{}}
+\newlabel{thm:linear_q_sigma}{{2}{14}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation}{theorem.1.2}{}}
 \citation{de2018multi,alshiekh2017safe}
 \citation{de2018multi}
 \citation{alshiekh2017safe}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation}}{15}{algorithm.3}\protected@file@percent }
+\newlabel{alg:linear_q_sarsa}{{3}{15}{Approach 2: Linear $Q(\sigma )$ / QARSA Target Interpolation}{algorithm.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate).}{15}{section*.8}\protected@file@percent }
+\newlabel{eq:hazard_predicate}{{9}{15}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}{equation.9}{}}
+\newlabel{eq:hazard_gated}{{10}{15}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}{equation.10}{}}
+\newlabel{thm:hazard_gated}{{3}{15}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}{theorem.1.3}{}}
 \citation{de2018multi}
-\@writefile{toc}{\contentsline {subsubsection}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate).}{12}{section*.7}\protected@file@percent }
-\newlabel{eq:hazard_predicate}{{9}{12}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}{equation.9}{}}
-\newlabel{eq:hazard_gated}{{10}{12}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}{equation.10}{}}
-\newlabel{thm:hazard_gated}{{3}{12}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}{theorem.1.3}{}}
 \citation{alshiekh2017safe}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {4}{\ignorespaces Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}}{17}{algorithm.4}\protected@file@percent }
+\newlabel{alg:hazard_gated}{{4}{17}{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}{algorithm.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}System Flow (UML Activity Diagram)}{17}{subsection.5.5}\protected@file@percent }
+\newlabel{subsec:system_flow}{{5.5}{17}{System Flow (UML Activity Diagram)}{subsection.5.5}{}}
+\citation{bengio2009curriculum,narvekar2020curriculum}
 \citation{rolnick2019experience,isele2018selective}
-\citation{narvekar2020curriculum}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Curriculum Transfer and Continual Rehearsal}{13}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Modular Reward Shaping Formulations}{13}{subsection.5.5}\protected@file@percent }
-\newlabel{eq:reward_total}{{11}{13}{Modular Reward Shaping Formulations}{equation.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Monochrome UML activity diagram of the Hybrid Q-SARSA system flow, depicting the perception fork (15-tuple state discretization and reward calculation), training vs.\ greedy evaluation routing, and mode-conditioned TD target selection across Expected SARSA, Linear $Q(\sigma )$, and Hazard-Gated Hybrid Switching.}}{18}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:system_flow}{{1}{18}{Monochrome UML activity diagram of the Hybrid Q-SARSA system flow, depicting the perception fork (15-tuple state discretization and reward calculation), training vs.\ greedy evaluation routing, and mode-conditioned TD target selection across Expected SARSA, Linear $Q(\sigma )$, and Hazard-Gated Hybrid Switching}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Training Regimes: Curriculum Mode vs.\ Separate Mode}{18}{subsection.5.6}\protected@file@percent }
+\newlabel{subsec:training_modes}{{5.6}{18}{Training Regimes: Curriculum Mode vs.\ Separate Mode}{subsection.5.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Curriculum Mode.}{18}{section*.11}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Comparison of Curriculum Mode and Separate Mode implemented in \texttt  {Trainer}.}}{19}{table.caption.10}\protected@file@percent }
+\newlabel{tab:training_modes}{{5}{19}{Comparison of Curriculum Mode and Separate Mode implemented in \texttt {Trainer}}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Separate Mode.}{19}{section*.12}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Comparison of the three modular reward engineering strategies implemented in \texttt  {rewards/sparse\_reward.py}, \texttt  {dense\_reward.py}, and \texttt  {balanced\_reward.py}.}}{20}{table.caption.14}\protected@file@percent }
+\newlabel{tab:reward_comparison}{{6}{20}{Comparison of the three modular reward engineering strategies implemented in \texttt {rewards/sparse\_reward.py}, \texttt {dense\_reward.py}, and \texttt {balanced\_reward.py}}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Shared Learning-Rate Annealing and Procedural Map Rotation.}{20}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Modular Reward Engineering: Sparse, Dense, and Balanced Formulations}{20}{subsection.5.7}\protected@file@percent }
+\newlabel{subsec:reward_engineering}{{5.7}{20}{Modular Reward Engineering: Sparse, Dense, and Balanced Formulations}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{1. Sparse Reward Strategy (\texttt  {SparseRewardStrategy}).}{20}{section*.15}\protected@file@percent }
+\newlabel{eq:reward_sparse}{{11}{20}{1. Sparse Reward Strategy (\texttt {SparseRewardStrategy})}{equation.11}{}}
 \citation{singh2000convergence,van2009theoretical,de2018multi}
-\newlabel{eq:reward_progress}{{12}{14}{Modular Reward Shaping Formulations}{equation.12}{}}
-\newlabel{prop:reward_properties}{{1}{14}{Modular Reward Shaping Formulations}{proposition.1.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Implementation Details}{15}{section.6}\protected@file@percent }
-\newlabel{sec:impl}{{6}{15}{Implementation Details}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Overall System Architecture}{15}{subsection.6.1}\protected@file@percent }
-\newlabel{subsec:arch}{{6.1}{15}{Overall System Architecture}{subsection.6.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overall UML class architecture of the system. High-level orchestrators (\texttt  {Trainer} and \texttt  {AStarPlanner}) depend solely on abstract contracts in \texttt  {core/}, enabling independent development and plug-and-play substitution of environments, reward profiles, discretizers, and learning agents.}}{15}{figure.caption.8}\protected@file@percent }
-\newlabel{fig:arch_uml}{{1}{15}{Overall UML class architecture of the system. High-level orchestrators (\texttt {Trainer} and \texttt {AStarPlanner}) depend solely on abstract contracts in \texttt {core/}, enabling independent development and plug-and-play substitution of environments, reward profiles, discretizers, and learning agents}{figure.caption.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Simulation, Rendering, and Search Subsystem}{16}{subsection.6.2}\protected@file@percent }
-\newlabel{subsec:env_planner}{{6.2}{16}{Simulation, Rendering, and Search Subsystem}{subsection.6.2}{}}
-\newlabel{subsubsec:entities}{{6.2}{16}{Game Entities}{section*.10}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Game Entities}{16}{section*.10}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Detailed UML class diagram of the simulation environment, entity hierarchy, procedural level generator, lazy-initialized Pygame renderer, and Weighted A* planner.}}{17}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:env_planner_uml}{{2}{17}{Detailed UML class diagram of the simulation environment, entity hierarchy, procedural level generator, lazy-initialized Pygame renderer, and Weighted A* planner}{figure.caption.9}{}}
-\@writefile{toc}{\contentsline {paragraph}{Pure Rectangular AABB Entities (\texttt  {Player}, \texttt  {Obstacle}, \texttt  {WarmthItem}, \texttt  {GoalFlag}).}{17}{section*.11}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Pure rectangular AABB entities in \texttt  {env/entities.py}: (a) shared bounding-box geometry, coordinate accessors (\texttt  {rect}, \texttt  {right}, \texttt  {bottom}), and state extensions across \texttt  {Player}, \texttt  {Obstacle}, \texttt  {WarmthItem}, and \texttt  {GoalFlag}; (b) corresponding in-game sprites rendered by \texttt  {GameRenderer}.}}{18}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:aabb_entities}{{3}{18}{Pure rectangular AABB entities in \texttt {env/entities.py}: (a) shared bounding-box geometry, coordinate accessors (\texttt {rect}, \texttt {right}, \texttt {bottom}), and state extensions across \texttt {Player}, \texttt {Obstacle}, \texttt {WarmthItem}, and \texttt {GoalFlag}; (b) corresponding in-game sprites rendered by \texttt {GameRenderer}}{figure.caption.12}{}}
-\@writefile{toc}{\contentsline {paragraph}{Chasms and Periodic Fire Jets (\texttt  {Pit}).}{19}{section*.13}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \texttt  {Pit} logic and periodic fire behavior: (a) chasm containment without fire versus active lethal AABB from \texttt  {get\_flame\_rect()}, (b) deterministic $100$-tick fire state cycle, and (c) corresponding in-game visuals for all three phases rendered by \texttt  {GameRenderer}.}}{19}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:pit_mechanics}{{4}{19}{\texttt {Pit} logic and periodic fire behavior: (a) chasm containment without fire versus active lethal AABB from \texttt {get\_flame\_rect()}, (b) deterministic $100$-tick fire state cycle, and (c) corresponding in-game visuals for all three phases rendered by \texttt {GameRenderer}}{figure.caption.14}{}}
-\@writefile{toc}{\contentsline {paragraph}{Ballistic Projectiles (\texttt  {WillOWisp}).}{20}{section*.15}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \texttt  {WillOWisp} projectile mechanics: (a) center-anchored AABB geometry and two-stage ballistic update (solid-ground rolling versus pit fall-through), and (b) corresponding in-game airborne and ground-rolling visuals rendered by \texttt  {GameRenderer}.}}{20}{figure.caption.16}\protected@file@percent }
-\newlabel{fig:wisp_mechanics}{{5}{20}{\texttt {WillOWisp} projectile mechanics: (a) center-anchored AABB geometry and two-stage ballistic update (solid-ground rolling versus pit fall-through), and (b) corresponding in-game airborne and ground-rolling visuals rendered by \texttt {GameRenderer}}{figure.caption.16}{}}
-\@writefile{toc}{\contentsline {paragraph}{Ambush Ground Monster Base (\texttt  {GraveMonster}).}{20}{section*.17}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Shared \texttt  {GraveMonster} base logic in \texttt  {env/entities.py}: (a) three-state lifecycle FSM and (b) autonomous ballistic pit-vaulting geometry.}}{21}{figure.caption.18}\protected@file@percent }
-\newlabel{fig:monster_base}{{6}{21}{Shared \texttt {GraveMonster} base logic in \texttt {env/entities.py}: (a) three-state lifecycle FSM and (b) autonomous ballistic pit-vaulting geometry}{figure.caption.18}{}}
-\newlabel{lst:vault_pit}{{1.1}{21}{Ballistic pit-vaulting calculation in \texttt {GraveMonster.\_vault\_pit()} (\texttt {env/entities.py})}{lstlisting.1.1}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {1.1}{\ignorespaces Ballistic pit-vaulting calculation in \texttt  {GraveMonster.\_vault\_pit()} (\texttt  {env/entities.py}).}}{21}{lstlisting.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Accelerating Sprinter (\texttt  {QuyNhapTrang}).}{22}{section*.19}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Rhythmic Hopper (\texttt  {CuongThi}).}{22}{section*.21}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces \texttt  {QuyNhapTrang} specialization in \texttt  {env/entities.py}: (a) ground pursuit and elevated platform sentry logic in \texttt  {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting pursuit, and platform patrol.}}{23}{figure.caption.20}\protected@file@percent }
-\newlabel{fig:quynhaptrang}{{7}{23}{\texttt {QuyNhapTrang} specialization in \texttt {env/entities.py}: (a) ground pursuit and elevated platform sentry logic in \texttt {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting pursuit, and platform patrol}{figure.caption.20}{}}
-\@writefile{toc}{\contentsline {paragraph}{Polymorphic Aerial Adversaries (\texttt  {Ghost}, \texttt  {LaserGhost}, \texttt  {WispGhost}).}{23}{section*.23}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces \texttt  {CuongThi} specialization in \texttt  {env/entities.py}: (a) ground hopping and elevated platform sentry logic in \texttt  {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting hops, and platform hopping.}}{24}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:cuongthi}{{8}{24}{\texttt {CuongThi} specialization in \texttt {env/entities.py}: (a) ground hopping and elevated platform sentry logic in \texttt {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting hops, and platform hopping}{figure.caption.22}{}}
-\newlabel{subsubsec:state_space}{{6.2}{24}{Game State Space and Environment Contract}{section*.25}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Game State Space and Environment Contract}{24}{section*.25}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Polymorphic \texttt  {Ghost} hierarchy in \texttt  {env/entities.py} (left: logic geometry; right: in-game visuals rendered by \texttt  {GameRenderer}): (a1)--(a2) base \texttt  {Ghost} patrol and sinusoidal hovering; (b1)--(b2) \texttt  {LaserGhost} beam rotation and sweep geometry; (c1)--(c2) \texttt  {WispGhost} $140$-tick casting cycle with dual parabolic arcs.}}{25}{figure.caption.24}\protected@file@percent }
-\newlabel{fig:ghost_mechanics}{{9}{25}{Polymorphic \texttt {Ghost} hierarchy in \texttt {env/entities.py} (left: logic geometry; right: in-game visuals rendered by \texttt {GameRenderer}): (a1)--(a2) base \texttt {Ghost} patrol and sinusoidal hovering; (b1)--(b2) \texttt {LaserGhost} beam rotation and sweep geometry; (c1)--(c2) \texttt {WispGhost} $140$-tick casting cycle with dual parabolic arcs}{figure.caption.24}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Complete 40-field \texttt  {RawState} observation schema in \texttt  {core/base\_env.py}, aligned with panels (a)--(g) of \autoref {fig:raw_state}. Absent upcoming hazards use a $-1.0$ distance sentinel.}}{25}{table.caption.26}\protected@file@percent }
-\newlabel{tab:raw_state_schema}{{4}{25}{Complete 40-field \texttt {RawState} observation schema in \texttt {core/base\_env.py}, aligned with panels (a)--(g) of \autoref {fig:raw_state}. Absent upcoming hazards use a $-1.0$ distance sentinel}{table.caption.26}{}}
-\@writefile{toc}{\contentsline {paragraph}{Continuous Local-Vision State Space (\texttt  {RawState}).}{26}{section*.27}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Local-vision \texttt  {RawState} feature groups defined in \texttt  {core/base\_env.py}: (a)--(g) egocentric proximity, altitude, and telegraph measurements extracted relative to \texttt  {Player} across all entity classes.}}{26}{figure.caption.28}\protected@file@percent }
-\newlabel{fig:raw_state}{{10}{26}{Local-vision \texttt {RawState} feature groups defined in \texttt {core/base\_env.py}: (a)--(g) egocentric proximity, altitude, and telegraph measurements extracted relative to \texttt {Player} across all entity classes}{figure.caption.28}{}}
-\@writefile{toc}{\contentsline {paragraph}{Discrete Action Space (\texttt  {Action}).}{26}{section*.29}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Decoupled Step Events (\texttt  {GameEvents}).}{27}{section*.30}\protected@file@percent }
-\newlabel{subsubsec:game_env}{{6.2}{27}{Game Environment Core Logics}{section*.31}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Game Environment Core Logics}{27}{section*.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Episode Initialization (\texttt  {reset()}).}{27}{section*.32}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Core physics architecture of \texttt  {GameEnvironment.step(action)} in \texttt  {env/game\_env.py}: (a) four-stage deterministic tick pipeline; (b) axis-separated crouch-slide transition ($32\text  { px} \rightarrow 18\text  { px}$) with virtual standing-box low-ceiling guard; (c) pit-wall horizontal confinement and \texttt  {old\_bottom <= floor\_y} floor guard.}}{28}{figure.caption.34}\protected@file@percent }
-\newlabel{fig:step_pipeline}{{11}{28}{Core physics architecture of \texttt {GameEnvironment.step(action)} in \texttt {env/game\_env.py}: (a) four-stage deterministic tick pipeline; (b) axis-separated crouch-slide transition ($32\text { px} \rightarrow 18\text { px}$) with virtual standing-box low-ceiling guard; (c) pit-wall horizontal confinement and \texttt {old\_bottom <= floor\_y} floor guard}{figure.caption.34}{}}
-\@writefile{toc}{\contentsline {paragraph}{Deterministic Tick Pipeline (\texttt  {step(action)}).}{28}{section*.33}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Collision Detection Primitives.}{29}{section*.35}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Geometric collision primitives in \texttt  {env/game\_env.py}: (a) $O(1)$ AABB-to-AABB overlap test (\texttt  {\_rects\_overlap}); (b) three-tier 2D segment-vs-AABB intersection (\texttt  {\_segment\_intersects\_rect}) using fast bounding-box rejection, endpoint containment, and 4-edge \texttt  {ccw()} orientation tests for \texttt  {LaserGhost} beams.}}{30}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:collision_primitives}{{12}{30}{Geometric collision primitives in \texttt {env/game\_env.py}: (a) $O(1)$ AABB-to-AABB overlap test (\texttt {\_rects\_overlap}); (b) three-tier 2D segment-vs-AABB intersection (\texttt {\_segment\_intersects\_rect}) using fast bounding-box rejection, endpoint containment, and 4-edge \texttt {ccw()} orientation tests for \texttt {LaserGhost} beams}{figure.caption.36}{}}
-\newlabel{lst:collision_primitives}{{1.2}{30}{AABB overlap and 2D laser segment-vs-AABB collision primitives in \texttt {GameEnvironment} (\texttt {env/game\_env.py})}{lstlisting.1.2}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {1.2}{\ignorespaces AABB overlap and 2D laser segment-vs-AABB collision primitives in \texttt  {GameEnvironment} (\texttt  {env/game\_env.py}).}}{30}{lstlisting.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Local-Vision Observation Extraction (\texttt  {\_get\_raw\_state()}).}{30}{section*.38}\protected@file@percent }
-\newlabel{subsubsec:astar}{{6.2}{31}{Weighted A* Search Baseline}{section*.39}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Weighted A* Search Baseline}{31}{section*.39}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Forward Weighted A* search loop in \texttt  {AStarPlanner.solve()} (\texttt  {planner/astar\_solver.py}) over a deterministic \texttt  {BaseEnvironment}.}}{31}{figure.caption.40}\protected@file@percent }
-\newlabel{fig:astar_flow}{{13}{31}{Forward Weighted A* search loop in \texttt {AStarPlanner.solve()} (\texttt {planner/astar\_solver.py}) over a deterministic \texttt {BaseEnvironment}}{figure.caption.40}{}}
+\@writefile{toc}{\contentsline {subsubsection}{2. Dense Reward Strategy (\texttt  {DenseRewardStrategy}).}{21}{section*.16}\protected@file@percent }
+\newlabel{eq:reward_dense}{{12}{21}{2. Dense Reward Strategy (\texttt {DenseRewardStrategy})}{equation.12}{}}
+\@writefile{toc}{\contentsline {subsubsection}{3. Balanced Reward Strategy (\texttt  {BalancedRewardStrategy}, Production Default).}{21}{section*.17}\protected@file@percent }
+\newlabel{eq:reward_total}{{13}{21}{3. Balanced Reward Strategy (\texttt {BalancedRewardStrategy}, Production Default)}{equation.13}{}}
+\newlabel{eq:reward_progress}{{14}{21}{3. Balanced Reward Strategy (\texttt {BalancedRewardStrategy}, Production Default)}{equation.14}{}}
+\newlabel{prop:reward_properties}{{1}{21}{3. Balanced Reward Strategy (\texttt {BalancedRewardStrategy}, Production Default)}{proposition.1.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Implementation Details}{22}{section.6}\protected@file@percent }
+\newlabel{sec:impl}{{6}{22}{Implementation Details}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Overall System Architecture}{22}{subsection.6.1}\protected@file@percent }
+\newlabel{subsec:arch}{{6.1}{22}{Overall System Architecture}{subsection.6.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Overall UML class architecture of the system. High-level orchestrators (\texttt  {Trainer} and \texttt  {AStarPlanner}) depend solely on abstract contracts in \texttt  {core/}, enabling independent development and plug-and-play substitution of environments, reward profiles, discretizers, and learning agents.}}{23}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:arch_uml}{{2}{23}{Overall UML class architecture of the system. High-level orchestrators (\texttt {Trainer} and \texttt {AStarPlanner}) depend solely on abstract contracts in \texttt {core/}, enabling independent development and plug-and-play substitution of environments, reward profiles, discretizers, and learning agents}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Simulation, Rendering, and Search Subsystem}{24}{subsection.6.2}\protected@file@percent }
+\newlabel{subsec:env_planner}{{6.2}{24}{Simulation, Rendering, and Search Subsystem}{subsection.6.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Detailed UML class diagram of the simulation environment, entity hierarchy, procedural level generator, lazy-initialized Pygame renderer, and Weighted A* planner.}}{24}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:env_planner_uml}{{3}{24}{Detailed UML class diagram of the simulation environment, entity hierarchy, procedural level generator, lazy-initialized Pygame renderer, and Weighted A* planner}{figure.caption.19}{}}
+\newlabel{subsubsec:entities}{{6.2}{25}{Game Entities}{section*.20}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Game Entities}{25}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pure Rectangular AABB Entities (\texttt  {Player}, \texttt  {Obstacle}, \texttt  {WarmthItem}, \texttt  {GoalFlag}).}{25}{section*.21}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Pure rectangular AABB entities in \texttt  {env/entities.py}: (a) shared bounding-box geometry, coordinate accessors (\texttt  {rect}, \texttt  {right}, \texttt  {bottom}), and state extensions across \texttt  {Player}, \texttt  {Obstacle}, \texttt  {WarmthItem}, and \texttt  {GoalFlag}; (b) corresponding in-game sprites rendered by \texttt  {GameRenderer}.}}{26}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:aabb_entities}{{4}{26}{Pure rectangular AABB entities in \texttt {env/entities.py}: (a) shared bounding-box geometry, coordinate accessors (\texttt {rect}, \texttt {right}, \texttt {bottom}), and state extensions across \texttt {Player}, \texttt {Obstacle}, \texttt {WarmthItem}, and \texttt {GoalFlag}; (b) corresponding in-game sprites rendered by \texttt {GameRenderer}}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {paragraph}{Chasms and Periodic Fire Jets (\texttt  {Pit}).}{26}{section*.23}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \texttt  {Pit} logic and periodic fire behavior: (a) chasm containment without fire versus active lethal AABB from \texttt  {get\_flame\_rect()}, (b) deterministic $100$-tick fire state cycle, and (c) corresponding in-game visuals for all three phases rendered by \texttt  {GameRenderer}.}}{27}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:pit_mechanics}{{5}{27}{\texttt {Pit} logic and periodic fire behavior: (a) chasm containment without fire versus active lethal AABB from \texttt {get\_flame\_rect()}, (b) deterministic $100$-tick fire state cycle, and (c) corresponding in-game visuals for all three phases rendered by \texttt {GameRenderer}}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ballistic Projectiles (\texttt  {WillOWisp}).}{27}{section*.25}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces \texttt  {WillOWisp} projectile mechanics: (a) center-anchored AABB geometry and two-stage ballistic update (solid-ground rolling versus pit fall-through), and (b) corresponding in-game airborne and ground-rolling visuals rendered by \texttt  {GameRenderer}.}}{28}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:wisp_mechanics}{{6}{28}{\texttt {WillOWisp} projectile mechanics: (a) center-anchored AABB geometry and two-stage ballistic update (solid-ground rolling versus pit fall-through), and (b) corresponding in-game airborne and ground-rolling visuals rendered by \texttt {GameRenderer}}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ambush Ground Monster Base (\texttt  {GraveMonster}).}{28}{section*.27}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Shared \texttt  {GraveMonster} base logic in \texttt  {env/entities.py}: (a) three-state lifecycle FSM and (b) autonomous ballistic pit-vaulting geometry.}}{29}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:monster_base}{{7}{29}{Shared \texttt {GraveMonster} base logic in \texttt {env/entities.py}: (a) three-state lifecycle FSM and (b) autonomous ballistic pit-vaulting geometry}{figure.caption.28}{}}
+\newlabel{lst:vault_pit}{{1.1}{29}{Ballistic pit-vaulting calculation in \texttt {GraveMonster.\_vault\_pit()} (\texttt {env/entities.py})}{lstlisting.1.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1.1}{\ignorespaces Ballistic pit-vaulting calculation in \texttt  {GraveMonster.\_vault\_pit()} (\texttt  {env/entities.py}).}}{29}{lstlisting.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Accelerating Sprinter (\texttt  {QuyNhapTrang}).}{30}{section*.29}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces \texttt  {QuyNhapTrang} specialization in \texttt  {env/entities.py}: (a) ground pursuit and elevated platform sentry logic in \texttt  {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting pursuit, and platform patrol.}}{30}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:quynhaptrang}{{8}{30}{\texttt {QuyNhapTrang} specialization in \texttt {env/entities.py}: (a) ground pursuit and elevated platform sentry logic in \texttt {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting pursuit, and platform patrol}{figure.caption.30}{}}
+\@writefile{toc}{\contentsline {paragraph}{Rhythmic Hopper (\texttt  {CuongThi}).}{31}{section*.31}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces \texttt  {CuongThi} specialization in \texttt  {env/entities.py}: (a) ground hopping and elevated platform sentry logic in \texttt  {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting hops, and platform hopping.}}{31}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:cuongthi}{{9}{31}{\texttt {CuongThi} specialization in \texttt {env/entities.py}: (a) ground hopping and elevated platform sentry logic in \texttt {update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting hops, and platform hopping}{figure.caption.32}{}}
+\@writefile{toc}{\contentsline {paragraph}{Polymorphic Aerial Adversaries (\texttt  {Ghost}, \texttt  {LaserGhost}, \texttt  {WispGhost}).}{31}{section*.33}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Polymorphic \texttt  {Ghost} hierarchy in \texttt  {env/entities.py} (left: logic geometry; right: in-game visuals rendered by \texttt  {GameRenderer}): (a1)--(a2) base \texttt  {Ghost} patrol and sinusoidal hovering; (b1)--(b2) \texttt  {LaserGhost} beam rotation and sweep geometry; (c1)--(c2) \texttt  {WispGhost} $140$-tick casting cycle with dual parabolic arcs.}}{32}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:ghost_mechanics}{{10}{32}{Polymorphic \texttt {Ghost} hierarchy in \texttt {env/entities.py} (left: logic geometry; right: in-game visuals rendered by \texttt {GameRenderer}): (a1)--(a2) base \texttt {Ghost} patrol and sinusoidal hovering; (b1)--(b2) \texttt {LaserGhost} beam rotation and sweep geometry; (c1)--(c2) \texttt {WispGhost} $140$-tick casting cycle with dual parabolic arcs}{figure.caption.34}{}}
+\newlabel{subsubsec:state_space}{{6.2}{33}{Game State Space and Environment Contract}{section*.35}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Game State Space and Environment Contract}{33}{section*.35}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Complete 40-field \texttt  {RawState} observation schema in \texttt  {core/base\_env.py}, aligned with panels (a)--(g) of \autoref {fig:raw_state}. Absent upcoming hazards use a $-1.0$ distance sentinel.}}{33}{table.caption.36}\protected@file@percent }
+\newlabel{tab:raw_state_schema}{{7}{33}{Complete 40-field \texttt {RawState} observation schema in \texttt {core/base\_env.py}, aligned with panels (a)--(g) of \autoref {fig:raw_state}. Absent upcoming hazards use a $-1.0$ distance sentinel}{table.caption.36}{}}
+\@writefile{toc}{\contentsline {paragraph}{Continuous Local-Vision State Space (\texttt  {RawState}).}{33}{section*.37}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Local-vision \texttt  {RawState} feature groups defined in \texttt  {core/base\_env.py}: (a)--(g) egocentric proximity, altitude, and telegraph measurements extracted relative to \texttt  {Player} across all entity classes.}}{34}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:raw_state}{{11}{34}{Local-vision \texttt {RawState} feature groups defined in \texttt {core/base\_env.py}: (a)--(g) egocentric proximity, altitude, and telegraph measurements extracted relative to \texttt {Player} across all entity classes}{figure.caption.38}{}}
+\@writefile{toc}{\contentsline {paragraph}{Discrete Action Space (\texttt  {Action}).}{34}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Decoupled Step Events (\texttt  {GameEvents}).}{35}{section*.40}\protected@file@percent }
+\newlabel{subsubsec:game_env}{{6.2}{35}{Game Environment Core Logics}{section*.41}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Game Environment Core Logics}{35}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Episode Initialization (\texttt  {reset()}).}{35}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Deterministic Tick Pipeline (\texttt  {step(action)}).}{35}{section*.43}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Core physics architecture of \texttt  {GameEnvironment.step(action)} in \texttt  {env/game\_env.py}: (a) four-stage deterministic tick pipeline; (b) axis-separated crouch-slide transition ($32\text  { px} \rightarrow 18\text  { px}$) with virtual standing-box low-ceiling guard; (c) pit-wall horizontal confinement and \texttt  {old\_bottom <= floor\_y} floor guard.}}{36}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:step_pipeline}{{12}{36}{Core physics architecture of \texttt {GameEnvironment.step(action)} in \texttt {env/game\_env.py}: (a) four-stage deterministic tick pipeline; (b) axis-separated crouch-slide transition ($32\text { px} \rightarrow 18\text { px}$) with virtual standing-box low-ceiling guard; (c) pit-wall horizontal confinement and \texttt {old\_bottom <= floor\_y} floor guard}{figure.caption.44}{}}
+\@writefile{toc}{\contentsline {paragraph}{Collision Detection Primitives.}{37}{section*.45}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Geometric collision primitives in \texttt  {env/game\_env.py}: (a) $O(1)$ AABB-to-AABB overlap test (\texttt  {\_rects\_overlap}); (b) three-tier 2D segment-vs-AABB intersection (\texttt  {\_segment\_intersects\_rect}) using fast bounding-box rejection, endpoint containment, and 4-edge \texttt  {ccw()} orientation tests for \texttt  {LaserGhost} beams.}}{37}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:collision_primitives}{{13}{37}{Geometric collision primitives in \texttt {env/game\_env.py}: (a) $O(1)$ AABB-to-AABB overlap test (\texttt {\_rects\_overlap}); (b) three-tier 2D segment-vs-AABB intersection (\texttt {\_segment\_intersects\_rect}) using fast bounding-box rejection, endpoint containment, and 4-edge \texttt {ccw()} orientation tests for \texttt {LaserGhost} beams}{figure.caption.46}{}}
+\newlabel{lst:collision_primitives}{{1.2}{38}{AABB overlap and 2D laser segment-vs-AABB collision primitives in \texttt {GameEnvironment} (\texttt {env/game\_env.py})}{lstlisting.1.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1.2}{\ignorespaces AABB overlap and 2D laser segment-vs-AABB collision primitives in \texttt  {GameEnvironment} (\texttt  {env/game\_env.py}).}}{38}{lstlisting.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Local-Vision Observation Extraction (\texttt  {\_get\_raw\_state()}).}{38}{section*.48}\protected@file@percent }
+\newlabel{subsubsec:astar}{{6.2}{39}{Weighted A* Search Baseline}{section*.49}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Weighted A* Search Baseline}{39}{section*.49}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Forward Weighted A* search loop in \texttt  {AStarPlanner.solve()} (\texttt  {planner/astar\_solver.py}) over a deterministic \texttt  {BaseEnvironment}.}}{39}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:astar_flow}{{14}{39}{Forward Weighted A* search loop in \texttt {AStarPlanner.solve()} (\texttt {planner/astar\_solver.py}) over a deterministic \texttt {BaseEnvironment}}{figure.caption.50}{}}
 \citation{pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts}
 \citation{pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts}
 \citation{pinterest_aodai}
@@ -172,61 +202,61 @@
 \citation{pinterest_catholic_tomb}
 \citation{modadepninhbinh_gate}
 \citation{vietnamnet_bloodmoon}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}User Interface, Cultural Rendering, and Execution Modes}{32}{subsection.6.3}\protected@file@percent }
-\newlabel{subsec:ui_renderer}{{6.3}{32}{User Interface, Cultural Rendering, and Execution Modes}{subsection.6.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{Modular Rendering Pipeline (\texttt  {GameRenderer}).}{32}{section*.41}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Vietnamese Cultural and Folklore Visual Design.}{32}{section*.42}\protected@file@percent }
 \citation{thesmartlocal_vn_ghosts}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}User Interface, Cultural Rendering, and Execution Modes}{40}{subsection.6.3}\protected@file@percent }
+\newlabel{subsec:ui_renderer}{{6.3}{40}{User Interface, Cultural Rendering, and Execution Modes}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Modular Rendering Pipeline (\texttt  {GameRenderer}).}{40}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Vietnamese Cultural and Folklore Visual Design.}{40}{section*.52}\protected@file@percent }
 \citation{thesmartlocal_vn_ghosts}
-\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Cultural visual mapping in \texttt  {GameRenderer} (\texttt  {env/game\_renderer.py}): real-world Vietnamese attire, architecture, astronomical, and folklore references~\cite  {pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts} (left) paired with their corresponding procedural pixel-art sprites (right).}}{33}{figure.caption.43}\protected@file@percent }
-\newlabel{fig:cultural_design}{{14}{33}{Cultural visual mapping in \texttt {GameRenderer} (\texttt {env/game\_renderer.py}): real-world Vietnamese attire, architecture, astronomical, and folklore references~\cite {pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts} (left) paired with their corresponding procedural pixel-art sprites (right)}{figure.caption.43}{}}
-\@writefile{toc}{\contentsline {paragraph}{Execution Modes.}{33}{section*.44}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Cultural visual mapping in \texttt  {GameRenderer} (\texttt  {env/game\_renderer.py}): real-world Vietnamese attire, architecture, astronomical, and folklore references~\cite  {pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts} (left) paired with their corresponding procedural pixel-art sprites (right).}}{41}{figure.caption.53}\protected@file@percent }
+\newlabel{fig:cultural_design}{{15}{41}{Cultural visual mapping in \texttt {GameRenderer} (\texttt {env/game\_renderer.py}): real-world Vietnamese attire, architecture, astronomical, and folklore references~\cite {pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts} (left) paired with their corresponding procedural pixel-art sprites (right)}{figure.caption.53}{}}
+\@writefile{toc}{\contentsline {paragraph}{Execution Modes.}{41}{section*.54}\protected@file@percent }
 \citation{watkins1992q,van2009theoretical,sutton2018reinforcement}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Tech Stack}{34}{subsection.6.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Code Highlights}{34}{subsection.6.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Deterministic random tie-breaking during action selection.}}{34}{figure.caption.45}\protected@file@percent }
-\newlabel{lst:tie_break}{{15}{34}{Deterministic random tie-breaking during action selection}{figure.caption.45}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Tech Stack}{42}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Code Highlights}{42}{subsection.6.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Deterministic random tie-breaking during action selection.}}{42}{figure.caption.55}\protected@file@percent }
+\newlabel{lst:tie_break}{{16}{42}{Deterministic random tie-breaking during action selection}{figure.caption.55}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Results \& Evaluation}{42}{section.7}\protected@file@percent }
+\newlabel{sec:eval}{{7}{42}{Experimental Results \& Evaluation}{section.7}{}}
 \citation{bengio2009curriculum}
 \citation{rolnick2019experience}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Training setup and hyperparameters across Levels~1--7 (8 seeds: 42--49).}}{35}{table.caption.46}\protected@file@percent }
-\newlabel{tab:hyperparams}{{5}{35}{Training setup and hyperparameters across Levels~1--7 (8 seeds: 42--49)}{table.caption.46}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Results \& Evaluation}{35}{section.7}\protected@file@percent }
-\newlabel{sec:eval}{{7}{35}{Experimental Results \& Evaluation}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Setup}{35}{subsection.7.1}\protected@file@percent }
-\newlabel{subsec:setup}{{7.1}{35}{Setup}{subsection.7.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Controlled 3-hybrid architecture comparison in \texttt  {separate} mode with \texttt  {balanced} reward and \texttt  {rewarm\_epsilon\_ghost = 0.45} ($n=8$ seeds: $42$--$49$, $40$ runs per variant across Levels~1, 2, 3, 4, and~6). Values are mean $\pm $ SD. Note that \textit  {Eps to $\ge 80\%$ Win} on Levels~4 and~6 reflects early reverse-spawn training rather than full-map clears (cf.\ DNC in Table~\ref {tab:sample_efficiency}).}}{36}{table.caption.47}\protected@file@percent }
-\newlabel{tab:hybrid_arch_comp}{{6}{36}{Controlled 3-hybrid architecture comparison in \texttt {separate} mode with \texttt {balanced} reward and \texttt {rewarm\_epsilon\_ghost = 0.45} ($n=8$ seeds: $42$--$49$, $40$ runs per variant across Levels~1, 2, 3, 4, and~6). Values are mean $\pm $ SD. Note that \textit {Eps to $\ge 80\%$ Win} on Levels~4 and~6 reflects early reverse-spawn training rather than full-map clears (cf.\ DNC in Table~\ref {tab:sample_efficiency})}{table.caption.47}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Hybrid Architecture Comparison}{36}{subsection.7.2}\protected@file@percent }
-\newlabel{subsec:hybrid_arch}{{7.2}{36}{Hybrid Architecture Comparison}{subsection.7.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$).}}{37}{table.caption.48}\protected@file@percent }
-\newlabel{tab:overall_winrates}{{7}{37}{Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$)}{table.caption.48}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Overall Results \& Reward Choice}{37}{subsection.7.3}\protected@file@percent }
-\newlabel{subsec:overall_rewards}{{7.3}{37}{Overall Results \& Reward Choice}{subsection.7.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Smoothed training return trajectories (mean $\pm $ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}}{38}{figure.caption.49}\protected@file@percent }
-\newlabel{fig:reward_trajectories}{{16}{38}{Smoothed training return trajectories (mean $\pm $ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7}{figure.caption.49}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Curriculum vs.\ Separate \& Agent Comparison}{38}{subsection.7.4}\protected@file@percent }
-\newlabel{subsec:curr_vs_sep}{{7.4}{38}{Curriculum vs.\ Separate \& Agent Comparison}{subsection.7.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Balanced-reward training \texttt  {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum (top; within-level replay and gated spawns) and Separate Training (bottom).}}{39}{figure.caption.50}\protected@file@percent }
-\newlabel{fig:balanced_overview}{{17}{39}{Balanced-reward training \texttt {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum (top; within-level replay and gated spawns) and Separate Training (bottom)}{figure.caption.50}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Within-level training \texttt  {Win50} on Level~3 (10k eps), Level~4 (20k eps), and Level~6 (100k eps) under Balanced reward for Curriculum (top) and Separate (bottom).}}{39}{figure.caption.51}\protected@file@percent }
-\newlabel{fig:spotlight_l3_l4_l6}{{18}{39}{Within-level training \texttt {Win50} on Level~3 (10k eps), Level~4 (20k eps), and Level~6 (100k eps) under Balanced reward for Curriculum (top) and Separate (bottom)}{figure.caption.51}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Sample Efficiency \& Compute Budget}{40}{subsection.7.5}\protected@file@percent }
-\newlabel{subsec:sample_efficiency}{{7.5}{40}{Sample Efficiency \& Compute Budget}{subsection.7.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Why Hard Levels Fail \& Limitations}{40}{subsection.7.6}\protected@file@percent }
-\newlabel{subsec:failures}{{7.6}{40}{Why Hard Levels Fail \& Limitations}{subsection.7.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Convergence ($k/8$), Steps to Clear (over converging seeds; DNC = Did Not Converge), Trained Reward, and 100-Seed Blind Avg Progress (\%) under Balanced reward.}}{41}{table.caption.52}\protected@file@percent }
-\newlabel{tab:sample_efficiency}{{8}{41}{Convergence ($k/8$), Steps to Clear (over converging seeds; DNC = Did Not Converge), Trained Reward, and 100-Seed Blind Avg Progress (\%) under Balanced reward}{table.caption.52}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Steps to Clear over $k/8$ converging seeds (top) and 100-seed blind evaluation average progress (bottom) under Balanced reward across Levels~1--7.}}{42}{figure.caption.53}\protected@file@percent }
-\newlabel{fig:sample_efficiency}{{19}{42}{Steps to Clear over $k/8$ converging seeds (top) and 100-seed blind evaluation average progress (bottom) under Balanced reward across Levels~1--7}{figure.caption.53}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.7}Procedural Map Generalization \& 100-Seed Blind Testing}{42}{subsection.7.7}\protected@file@percent }
-\newlabel{subsec:blind_eval}{{7.7}{42}{Procedural Map Generalization \& 100-Seed Blind Testing}{subsection.7.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7.}}{43}{table.caption.54}\protected@file@percent }
-\newlabel{tab:discovered_states}{{9}{43}{Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7}{table.caption.54}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion and Future Work}{43}{section.8}\protected@file@percent }
-\newlabel{sec:conclusion}{{8}{43}{Conclusion and Future Work}{section.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Dense and Sparse 100-Seed Blind Evaluation Avg Progress (\%) across Levels~1--7 (mean $\pm $ SD; see Table~\ref {tab:overall_winrates} for Blind WR and Table~\ref {tab:sample_efficiency} for Balanced Blind Avg Progress).}}{44}{table.caption.55}\protected@file@percent }
-\newlabel{tab:blind_eval}{{10}{44}{Dense and Sparse 100-Seed Blind Evaluation Avg Progress (\%) across Levels~1--7 (mean $\pm $ SD; see Table~\ref {tab:overall_winrates} for Blind WR and Table~\ref {tab:sample_efficiency} for Balanced Blind Avg Progress)}{table.caption.55}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Team Reflections and Collaborative Takeaways}{44}{subsection.8.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Training setup and hyperparameters across Levels~1--7 (8 seeds: 42--49).}}{43}{table.caption.56}\protected@file@percent }
+\newlabel{tab:hyperparams}{{8}{43}{Training setup and hyperparameters across Levels~1--7 (8 seeds: 42--49)}{table.caption.56}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Setup}{43}{subsection.7.1}\protected@file@percent }
+\newlabel{subsec:setup}{{7.1}{43}{Setup}{subsection.7.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Hybrid Architecture Comparison}{43}{subsection.7.2}\protected@file@percent }
+\newlabel{subsec:hybrid_arch}{{7.2}{43}{Hybrid Architecture Comparison}{subsection.7.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Controlled 3-hybrid architecture comparison in \texttt  {separate} mode with \texttt  {balanced} reward and \texttt  {rewarm\_epsilon\_ghost = 0.45} ($n=8$ seeds: $42$--$49$, $40$ runs per variant across Levels~1, 2, 3, 4, and~6). Values are mean $\pm $ SD. Note that \textit  {Eps to $\ge 80\%$ Win} on Levels~4 and~6 reflects early reverse-spawn training rather than full-map clears (cf.\ DNC in Table~\ref {tab:sample_efficiency}).}}{44}{table.caption.57}\protected@file@percent }
+\newlabel{tab:hybrid_arch_comp}{{9}{44}{Controlled 3-hybrid architecture comparison in \texttt {separate} mode with \texttt {balanced} reward and \texttt {rewarm\_epsilon\_ghost = 0.45} ($n=8$ seeds: $42$--$49$, $40$ runs per variant across Levels~1, 2, 3, 4, and~6). Values are mean $\pm $ SD. Note that \textit {Eps to $\ge 80\%$ Win} on Levels~4 and~6 reflects early reverse-spawn training rather than full-map clears (cf.\ DNC in Table~\ref {tab:sample_efficiency})}{table.caption.57}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$).}}{45}{table.caption.58}\protected@file@percent }
+\newlabel{tab:overall_winrates}{{10}{45}{Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm $ SD over 8 seeds). $\Delta $ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$)}{table.caption.58}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Overall Results \& Reward Choice}{45}{subsection.7.3}\protected@file@percent }
+\newlabel{subsec:overall_rewards}{{7.3}{45}{Overall Results \& Reward Choice}{subsection.7.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Smoothed training return trajectories (mean $\pm $ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}}{46}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:reward_trajectories}{{17}{46}{Smoothed training return trajectories (mean $\pm $ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7}{figure.caption.59}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Curriculum vs.\ Separate \& Agent Comparison}{46}{subsection.7.4}\protected@file@percent }
+\newlabel{subsec:curr_vs_sep}{{7.4}{46}{Curriculum vs.\ Separate \& Agent Comparison}{subsection.7.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Balanced-reward training \texttt  {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum (top; within-level replay and gated spawns) and Separate Training (bottom).}}{47}{figure.caption.60}\protected@file@percent }
+\newlabel{fig:balanced_overview}{{18}{47}{Balanced-reward training \texttt {Win50} (mean $\pm $ 1 SD) and exploration rate $\epsilon $ across Levels~1--7 for Curriculum (top; within-level replay and gated spawns) and Separate Training (bottom)}{figure.caption.60}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Within-level training \texttt  {Win50} on Level~3 (10k eps), Level~4 (20k eps), and Level~6 (100k eps) under Balanced reward for Curriculum (top) and Separate (bottom).}}{47}{figure.caption.61}\protected@file@percent }
+\newlabel{fig:spotlight_l3_l4_l6}{{19}{47}{Within-level training \texttt {Win50} on Level~3 (10k eps), Level~4 (20k eps), and Level~6 (100k eps) under Balanced reward for Curriculum (top) and Separate (bottom)}{figure.caption.61}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Steps to Clear over $k/8$ converging seeds (top) and 100-seed blind evaluation average progress (bottom) under Balanced reward across Levels~1--7.}}{48}{figure.caption.63}\protected@file@percent }
+\newlabel{fig:sample_efficiency}{{20}{48}{Steps to Clear over $k/8$ converging seeds (top) and 100-seed blind evaluation average progress (bottom) under Balanced reward across Levels~1--7}{figure.caption.63}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Sample Efficiency \& Compute Budget}{48}{subsection.7.5}\protected@file@percent }
+\newlabel{subsec:sample_efficiency}{{7.5}{48}{Sample Efficiency \& Compute Budget}{subsection.7.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Convergence ($k/8$), Steps to Clear (over converging seeds; DNC = Did Not Converge), Trained Reward, and 100-Seed Blind Avg Progress (\%) under Balanced reward.}}{49}{table.caption.62}\protected@file@percent }
+\newlabel{tab:sample_efficiency}{{11}{49}{Convergence ($k/8$), Steps to Clear (over converging seeds; DNC = Did Not Converge), Trained Reward, and 100-Seed Blind Avg Progress (\%) under Balanced reward}{table.caption.62}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Why Hard Levels Fail \& Limitations}{49}{subsection.7.6}\protected@file@percent }
+\newlabel{subsec:failures}{{7.6}{49}{Why Hard Levels Fail \& Limitations}{subsection.7.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7.}}{50}{table.caption.64}\protected@file@percent }
+\newlabel{tab:discovered_states}{{12}{50}{Discovered Q-table states (mean $\pm $ SD across 8 seeds) for Levels~1--7}{table.caption.64}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Dense and Sparse 100-Seed Blind Evaluation Avg Progress (\%) across Levels~1--7 (mean $\pm $ SD; see Table~\ref {tab:overall_winrates} for Blind WR and Table~\ref {tab:sample_efficiency} for Balanced Blind Avg Progress).}}{51}{table.caption.65}\protected@file@percent }
+\newlabel{tab:blind_eval}{{13}{51}{Dense and Sparse 100-Seed Blind Evaluation Avg Progress (\%) across Levels~1--7 (mean $\pm $ SD; see Table~\ref {tab:overall_winrates} for Blind WR and Table~\ref {tab:sample_efficiency} for Balanced Blind Avg Progress)}{table.caption.65}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7}Procedural Map Generalization \& 100-Seed Blind Testing}{51}{subsection.7.7}\protected@file@percent }
+\newlabel{subsec:blind_eval}{{7.7}{51}{Procedural Map Generalization \& 100-Seed Blind Testing}{subsection.7.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion and Future Work}{52}{section.8}\protected@file@percent }
+\newlabel{sec:conclusion}{{8}{52}{Conclusion and Future Work}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Team Reflections and Collaborative Takeaways}{52}{subsection.8.1}\protected@file@percent }
 \bibstyle{splncs04}
 \bibdata{references}
 \bibcite{ahmed2025combining}{1}
@@ -239,7 +269,7 @@
 \bibcite{khalid2024mario}{8}
 \bibcite{mnih2015human}{9}
 \bibcite{modadepninhbinh_gate}{10}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Future Scope and Research Directions}{45}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Future Scope and Research Directions}{53}{subsection.8.2}\protected@file@percent }
 \bibcite{narvekar2020curriculum}{11}
 \bibcite{pinterest_catholic_tomb}{12}
 \bibcite{pinterest_khuevancac}{13}
@@ -255,4 +285,4 @@
 \bibcite{vietnamnet_bloodmoon}{23}
 \bibcite{watkins1992q}{24}
 \bibcite{zhang2023comparative}{25}
-\gdef \@abspage@last{46}
+\gdef \@abspage@last{54}

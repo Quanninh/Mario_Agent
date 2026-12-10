@@ -1,7 +1,42 @@
 \section{Proposed Approach}
 \label{sec:approach}
 
-This section details the theoretical and algorithmic formulation of our reinforcement learning system, authored collaboratively by Members 2 and 3. For each mathematical formulation, we establish formal proofs of structural validity, convergence, variance reduction, or safety-abstraction consistency grounded in the corresponding foundational studies~\cite{watkins1992q,singh2000convergence,van2009theoretical,alshiekh2017safe,de2018multi,ahmed2025combining}.
+This section details the system input/output specification, theoretical and algorithmic methodology (including core pseudocode), and end-to-end operational flow of our reinforcement learning system, authored collaboratively by Members 2 and 3. For each mathematical formulation, we establish formal proofs of structural validity, convergence, variance reduction, or safety-abstraction consistency grounded in the corresponding foundational studies~\cite{watkins1992q,singh2000convergence,van2009theoretical,alshiekh2017safe,de2018multi,ahmed2025combining}.
+
+\subsection{System Input and Output Specification}
+\label{subsec:io_spec}
+Our reinforcement learning platformer agent operates as a closed-loop perception--decision--control pipeline decoupled from the underlying 2D physics engine via strict interface contracts (\texttt{BaseEnvironment}, \texttt{BaseDiscretizer}, \texttt{BaseRewardStrategy}, and \texttt{BaseAgent}). Table~\ref{tab:io_spec} summarizes all runtime and offline data inputs and expected outputs across the training and evaluation phases.
+
+\begin{table}[t]
+\caption{System data input and expected output specification derived from \texttt{core/base\_env.py} and \texttt{core/interfaces.py} across runtime control, training orchestration, and evaluation.}
+\label{tab:io_spec}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Category} & \textbf{Data Artifact} & \textbf{Representation / Domain} & \textbf{Producer $\to$ Consumer} \\
+\midrule
+\textbf{Input} & Raw State ($\mathbf{s}_{\text{raw}}$) & 40-field \texttt{RawState} (7 kinematics, 13 proximity, 20 extended hazard) & \texttt{BaseEnv} $\to$ \texttt{Discretizer}, \texttt{Reward} \\
+\textbf{Input} & Transition Events ($e_t$) & 12-field \texttt{GameEvents} ($\Delta x$, win, 6 death flags, \texttt{died}/\texttt{is\_death}, item, hit, type) & \texttt{BaseEnv} $\to$ \texttt{Reward}, \texttt{Trainer} \\
+\textbf{Input} & Terminal Flag (\texttt{done}) & Boolean $\text{done} \in \{\text{false}, \text{true}\}$ from \texttt{step($a_t$)} (win, death, or timeout) & \texttt{BaseEnv} $\to$ \texttt{Reward}, \texttt{Agent}, \texttt{Trainer} \\
+\textbf{Input} & Training Config ($\Theta$) & Level list $\mathcal{L}$, budgets, map seed interval, mode, $\alpha, \gamma, \beta, \epsilon, \rho$ & CLI / User $\to$ \texttt{Trainer}, \texttt{Agent} \\
+\midrule
+\textbf{Output} & Motor Action ($a_t$) & Discrete index $a_t \in \mathcal{A} = \{0, 1, 2, 3, 4, 5\}$ (\texttt{core.Action}) & \texttt{Agent} $\to$ \texttt{BaseEnv.step()} \\
+\textbf{Output} & Learned Policy ($Q$) & Sparse hash-table checkpoint (\texttt{.pkl} / \texttt{.json}), $s \mapsto \mathbb{R}^{6}$, TD error $\delta_t$ & \texttt{Agent} $\to$ Disk / Evaluation / GUI \\
+\textbf{Output} & Evaluation Telemetry & Per-episode returns, Trained WR, 100-seed Blind WR, steps, $|\mathcal{S}_{\text{vis}}|$ & \texttt{Trainer} $\to$ CSV / JSON / Figures \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{sloppypar}
+\noindent\textbf{System Inputs.} Through the \texttt{BaseEnvironment} contract (\texttt{reset()} $\to \mathbf{s}_{\text{raw}}$ and \texttt{step($a_t$)} $\to (\mathbf{s}'_{\text{raw}}, e_t, \text{done})$), the physics engine emits three structured runtime inputs at every simulation tick $t$:
+(i)~\texttt{RawState} ($\mathbf{s}_{\text{raw}} \in \mathcal{S}_{\text{raw}}$), a \textbf{40-field} physical snapshot partitioned into 7 player kinematics and posture fields (position \texttt{player\_x}/\texttt{y}, velocity \texttt{velocity\_x}/\texttt{y}, \texttt{is\_grounded}, \texttt{can\_double\_jump}, \texttt{is\_crouching}), 13 core proximity fields measuring distances and vertical heights to the nearest tombstone, grave pit (with 3-phase \texttt{pit\_fire\_state}), hovering ghost, warmth item (\texttt{dist\_to\_item}), laser beam, will-o'-the-wisp (with \texttt{wisp\_dir}), grave monster, and goal (\texttt{dist\_to\_goal}), plus 20 extended dynamic-hazard fields (\texttt{pit\_width}, 100-tick \texttt{pit\_fire\_cycle} and \texttt{pit\_fire\_countdown}, ghost velocities $v_x, v_y$, rotating laser angle, speed, and blocking flag, wisp velocities, altitude, grounded, and charging flags, and grave monster activation phase, velocities, grounded flag, trigger distance, and \texttt{monster\_type} in \{\texttt{cuong\_thi}, \texttt{quy\_nhap\_trang}, \texttt{None}\});
+(ii)~\texttt{GameEvents} ($e_t$), a \textbf{12-field} event record capturing step displacement \texttt{dx}, victory (\texttt{reached\_goal}), six lethal-collision indicators (\texttt{fell\_in\_pit}, \texttt{hit\_ghost}, \texttt{hit\_fire}, \texttt{hit\_laser}, \texttt{hit\_wisp}, \texttt{hit\_monster}), generic \texttt{died} (aggregated via the \texttt{is\_death} property), \texttt{monster\_type}, non-terminal \texttt{hit\_obstacle}, and bonus \texttt{collected\_item}; and
+(iii)~the episode termination flag \texttt{done} $\in \{\text{false}, \text{true}\}$. At the orchestration level, the system also accepts a configuration bundle $\Theta$ specifying the stage list $\mathcal{L}$, per-level episode budgets, procedural map rotation interval, reward strategy (\texttt{sparse}, \texttt{dense}, or \texttt{balanced}), agent control mode (\texttt{tabular}, \texttt{expected}, \texttt{linear}, or \texttt{hazard\_gated}), and learning hyperparameters ($\alpha, \gamma, \beta, \epsilon, \rho$).
+\end{sloppypar}
+
+\noindent\textbf{System Outputs.} At each decision step, \texttt{BaseAgent.select\_action()} outputs a single discrete motor command $a_t \in \mathcal{A}$ conforming to \texttt{core.Action} ($|\mathcal{A}| = 6$): \texttt{STAY}~(0, zero horizontal input), \texttt{LEFT}~(1, leftward acceleration), \texttt{JUMP}~(2, pure vertical impulse or mid-air double jump), \texttt{RIGHT}~(3, rightward acceleration), \texttt{RIGHT\_JUMP}~(4, simultaneous forward propulsion and jump), and \texttt{CROUCH}~(5, reduced hitbox posture/slide to pass beneath high hazards). During training, \texttt{BaseAgent.update()} updates $Q[s_t][a_t]$ and returns the scalar TD error $\delta_t$. Across a complete training run, the system produces two persistent artifacts: (i)~serialized $Q$-table checkpoints (\texttt{.pkl}/\texttt{.json}) storing all discovered discrete states, their 6-dimensional action-value vectors, and hyperparameter metadata for deterministic greedy playback or curriculum resumption; and (ii)~structured telemetry logs (CSV/JSON) recording training return trajectories, canonical Trained Win Rate (50 greedy episodes), 100-seed Blind Evaluation Win Rate, mean completion steps, and discovered state counts.
 
 \subsection{State Representation and 15-Tuple Discretization Mapping}
 To eliminate the curse of dimensionality and ensure spatial invariance across procedural level layouts, we define a deterministic MDP observer (abstraction) function $f: \mathcal{S}_{\text{raw}} \to \mathcal{S}$ that projects each continuous coordinate state $\mathbf{s}_{\text{raw}}$ into a hashable, hazard-aware \textbf{15-tuple} discrete state:
@@ -64,7 +99,36 @@ Upon executing $a_t$, transitioning to $s_{t+1}$, and receiving scalar reward $r
 \label{eq:q_learning}
 Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \left[ r_{t+1} + \gamma \max_{a' \in \mathcal{A}} Q(s_{t+1}, a') - Q(s_t, a_t) \right]
 \end{equation}
-with linearly decaying learning rate $\alpha$, discount factor $\gamma \in [0, 1)$, and multiplicative episode-wise exploration decay $\epsilon_{k+1} = \max(\epsilon_{\min}, \epsilon_k \cdot \lambda_{\text{decay}})$. Under finite $\mathcal{S} \times \mathcal{A}$, bounded rewards, and Robbins--Monro step sizes,~\eqref{eq:q_learning} converges almost surely to $Q^*$~\cite{watkins1992q,sutton2018reinforcement}.
+with linearly decaying learning rate $\alpha$, discount factor $\gamma \in [0, 1)$, and multiplicative episode-wise exploration decay $\epsilon_{k+1} = \max(\epsilon_{\min}, \epsilon_k \cdot \lambda_{\text{decay}})$. Under finite $\mathcal{S} \times \mathcal{A}$, bounded rewards, and Robbins--Monro step sizes,~\eqref{eq:q_learning} converges almost surely to $Q^*$~\cite{watkins1992q,sutton2018reinforcement}. Algorithm~\ref{alg:tabular_q} details the per-episode Tabular Q-Learning control loop with uniform random tie-breaking.
+
+\begin{algorithm}[H]
+\caption{Tabular Q-Learning with Uniform Random Tie-Breaking}
+\label{alg:tabular_q}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Environment $\mathcal{E}$, discretizer $f$, reward strategy $\mathcal{R}$, lazy table $Q$, parameters $(\alpha, \gamma, \epsilon, \epsilon_{\min}, \lambda_{\text{decay}})$
+\Ensure Updated action-value table $Q$
+\State $\mathbf{s}_{\text{raw}} \gets \mathcal{E}.\text{reset}()$; \quad $s \gets f(\mathbf{s}_{\text{raw}})$; \quad $\text{done} \gets \text{false}$
+\While{$\neg \text{done}$}
+    \If{$\text{Uniform}(0, 1) < \epsilon$}
+        \State $a \gets \text{Uniform}(\mathcal{A})$ \Comment{Exploration}
+    \Else
+        \State $\mathcal{A}^* \gets \{a' \in \mathcal{A} \mid Q[s][a'] = \max_{\tilde{a} \in \mathcal{A}} Q[s][\tilde{a}]\}$
+        \State $a \gets \text{Uniform}(\mathcal{A}^*)$ \Comment{Uniform tie-breaking Eq.~\eqref{eq:eps_greedy}}
+    \EndIf
+    \State $(\mathbf{s}'_{\text{raw}}, e, \text{done}) \gets \mathcal{E}.\text{step}(a)$
+    \State $r \gets \mathcal{R}(\mathbf{s}_{\text{raw}}, a, \mathbf{s}'_{\text{raw}}, e, \text{done})$; \quad $s' \gets f(\mathbf{s}'_{\text{raw}})$
+    \If{$\text{done}$}
+        \State $\mathcal{T}_{Q} \gets r$
+    \Else
+        \State $\mathcal{T}_{Q} \gets r + \gamma \max_{a' \in \mathcal{A}} Q[s'][a']$ \Comment{Bellman optimality target}
+    \EndIf
+    \State $Q[s][a] \gets Q[s][a] + \alpha \bigl(\mathcal{T}_{Q} - Q[s][a]\bigr)$ \Comment{Eq.~\eqref{eq:q_learning}}
+    \State $\mathbf{s}_{\text{raw}} \gets \mathbf{s}'_{\text{raw}}$; \quad $s \gets s'$
+\EndWhile
+\State $\epsilon \gets \max(\epsilon_{\min}, \, \epsilon \cdot \lambda_{\text{decay}})$
+\end{algorithmic}
+\end{algorithm}
 
 \subsection{Hybrid Q-SARSA Framework: Three Unified On-Policy/Off-Policy Control Approaches}
 \label{subsec:hybrid_formulation}
@@ -171,6 +235,33 @@ For weights $w_i = \pi(a_i \mid s') \ge 0$ with $\sum_i w_i = 1$ and values $x_i
 Substituting this identity completes the proof. \qed
 \end{proof}
 
+Algorithm~\ref{alg:expected_sarsa} details the per-episode control loop for Approach~1 (Expected SARSA).
+
+\begin{algorithm}[H]
+\caption{Approach 1: Expected SARSA (Policy-Expectation Bootstrapping)}
+\label{alg:expected_sarsa}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Environment $\mathcal{E}$, discretizer $f$, reward strategy $\mathcal{R}$, lazy table $Q$, parameters $(\alpha, \gamma, \epsilon, \epsilon_{\min}, \lambda_{\text{decay}})$
+\Ensure Updated action-value table $Q$
+\State $\mathbf{s}_{\text{raw}} \gets \mathcal{E}.\text{reset}()$; \quad $s \gets f(\mathbf{s}_{\text{raw}})$; \quad $\text{done} \gets \text{false}$
+\While{$\neg \text{done}$}
+    \State Select $a \sim \pi_{\epsilon}(Q, s)$ via $\epsilon$-greedy with uniform tie-breaking \Comment{Eq.~\eqref{eq:eps_greedy}}
+    \State $(\mathbf{s}'_{\text{raw}}, e, \text{done}) \gets \mathcal{E}.\text{step}(a)$
+    \State $r \gets \mathcal{R}(\mathbf{s}_{\text{raw}}, a, \mathbf{s}'_{\text{raw}}, e, \text{done})$; \quad $s' \gets f(\mathbf{s}'_{\text{raw}})$
+    \If{$\text{done}$}
+        \State $\mathcal{T}_{\text{Expected}} \gets r$
+    \Else
+        \State $q_{\max} \gets \max_{a' \in \mathcal{A}} Q[s'][a']$; \quad $\bar{q} \gets \frac{1}{|\mathcal{A}|} \sum_{a' \in \mathcal{A}} Q[s'][a']$
+        \State $\mathcal{T}_{\text{Expected}} \gets r + \gamma \bigl[(1 - \epsilon)\, q_{\max} + \epsilon\, \bar{q}\bigr]$ \Comment{Eq.~\eqref{eq:expected_sarsa_expanded}}
+    \EndIf
+    \State $Q[s][a] \gets Q[s][a] + \alpha \bigl(\mathcal{T}_{\text{Expected}} - Q[s][a]\bigr)$ \Comment{Eq.~\eqref{eq:unified_td}}
+    \State $\mathbf{s}_{\text{raw}} \gets \mathbf{s}'_{\text{raw}}$; \quad $s \gets s'$
+\EndWhile
+\State $\epsilon \gets \max(\epsilon_{\min}, \, \epsilon \cdot \lambda_{\text{decay}})$
+\end{algorithmic}
+\end{algorithm}
+
 \subsubsection{Approach 2: Linear $Q(\sigma)$ / QARSA Target Interpolation.}
 To explore the continuous spectrum between on-policy SARSA and off-policy Q-learning, our second hybrid approach implements a convex linear interpolation target parameterized by mixing factor $\beta \in [0, 1]$~\cite{de2018multi,ahmed2025combining}:
 \begin{equation}
@@ -203,6 +294,34 @@ C_t = \gamma \beta \left\| \mathbb{E}\!\left[ Q_t(s_{t+1}, a_{t+1}) - \max_{a' \
 \]
 Under a GLIE policy, $a_{t+1}$ becomes greedy in the limit so that $Q_t(s_{t+1}, a_{t+1}) - \max_{a'} Q_t(s_{t+1}, a') \to 0$ w.p.\ 1, and hence $C_t \to 0$ w.p.\ 1 for any $\beta \in [0, 1]$. All four conditions of Lemma~\ref{lem:singh} are satisfied, establishing $Q_t \to Q^*$ w.p.\ 1. \qed
 \end{proof}
+
+Algorithm~\ref{alg:linear_q_sarsa} details the on-policy/off-policy interpolated control loop for Approach~2 (Linear $Q(\sigma)$ / QARSA).
+
+\begin{algorithm}[H]
+\caption{Approach 2: Linear $Q(\sigma)$ / QARSA Target Interpolation}
+\label{alg:linear_q_sarsa}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Environment $\mathcal{E}$, discretizer $f$, reward strategy $\mathcal{R}$, lazy table $Q$, mixing factor $\beta \in [0, 1]$, parameters $(\alpha, \gamma, \epsilon, \epsilon_{\min}, \lambda_{\text{decay}})$
+\Ensure Updated action-value table $Q$
+\State $\mathbf{s}_{\text{raw}} \gets \mathcal{E}.\text{reset}()$; \quad $s \gets f(\mathbf{s}_{\text{raw}})$; \quad $\text{done} \gets \text{false}$
+\State Select initial action $a \sim \pi_{\epsilon}(Q, s)$ via $\epsilon$-greedy with uniform tie-breaking \Comment{Eq.~\eqref{eq:eps_greedy}}
+\While{$\neg \text{done}$}
+    \State $(\mathbf{s}'_{\text{raw}}, e, \text{done}) \gets \mathcal{E}.\text{step}(a)$
+    \State $r \gets \mathcal{R}(\mathbf{s}_{\text{raw}}, a, \mathbf{s}'_{\text{raw}}, e, \text{done})$; \quad $s' \gets f(\mathbf{s}'_{\text{raw}})$
+    \If{$\text{done}$}
+        \State $\mathcal{T}_{\text{Linear}} \gets r$; \quad $a' \gets \varnothing$
+    \Else
+        \State Sample next on-policy action $a' \sim \pi_{\epsilon}(Q, s')$
+        \State $q_{\max} \gets \max_{\tilde{a} \in \mathcal{A}} Q[s'][\tilde{a}]$
+        \State $\mathcal{T}_{\text{Linear}} \gets r + \gamma \bigl[\beta\, Q[s'][a'] + (1 - \beta)\, q_{\max}\bigr]$ \Comment{Eq.~\eqref{eq:linear_q_sarsa}}
+    \EndIf
+    \State $Q[s][a] \gets Q[s][a] + \alpha \bigl(\mathcal{T}_{\text{Linear}} - Q[s][a]\bigr)$ \Comment{Eq.~\eqref{eq:unified_td}}
+    \State $\mathbf{s}_{\text{raw}} \gets \mathbf{s}'_{\text{raw}}$; \quad $s \gets s'$; \quad $a \gets a'$
+\EndWhile
+\State $\epsilon \gets \max(\epsilon_{\min}, \, \epsilon \cdot \lambda_{\text{decay}})$
+\end{algorithmic}
+\end{algorithm}
 
 \subsubsection{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate).}
 To address the physical asymmetry of platformer navigation---where open corridors benefit from cautious on-policy control while lethal hazards demand decisive commitment without cliff-freezing---our third hybrid approach implements state-conditioned switching over all \textbf{five lethal hazard channels} in the 15-tuple state ($d_{\text{pit}}, d_{\text{gh}}, b_{\text{las}}, b_{\text{wisp}}, b_{\text{mon}}$). Let
@@ -245,53 +364,266 @@ Since $0 \le \sigma(s_{t+1}) \le \beta$ everywhere (and $\sigma(s_{t+1}) = 0$ on
 \emph{Part (b).} In Section~7 of Alshiekh et al.~\cite{alshiekh2017safe}, augmenting an MDP $\mathcal{M}$ with a safety mechanism generally induces a product MDP $\mathcal{M}'$ over $\mathcal{S} \times Q_{\mathcal{S}}$; however, when the safety-abstraction state is uniquely determined from the last MDP observer label $f(\mathbf{s}_{\text{raw}})$, the mechanism reduces to a single-state monitor and $\mathcal{M}'$ collapses back to the original state space $\mathcal{S}$, preserving all standard tabular convergence guarantees. Here $\ell_{\text{haz}}(s)$ is a deterministic, memoryless function of $s = f(\mathbf{s}_{\text{raw}})$, so no auxiliary state component is required and convergence on $\mathcal{S}$ is preserved. \qed
 \end{proof}
 
-\subsection{Curriculum Transfer and Continual Rehearsal}
-In our curriculum framework, rather than training an agent on each stage from scratch, the learned Q-table is carried forward across progressive stages. When advancing to subsequent levels, the exploration rate re-warms to $\epsilon_0 = 0.30$ on Levels 2--3 and $\epsilon_0 = 0.40$ on Levels 4--5. This provides sufficient exploration to discover solutions for novel obstacles while retaining core locomotion skills.
+Algorithm~\ref{alg:hazard_gated} details the state-conditioned switching control loop for Approach~3 (Hazard-Gated Hybrid Switching).
 
-To prevent catastrophic forgetting when training on complex stages (Levels 3--5), we employ an experience replay rehearsal mechanism~\cite{rolnick2019experience,isele2018selective}. Specifically, a replay ratio of $\rho = 0.35$ executes periodic updates over earlier level transitions. This allows the Q-table to master the current level's hazards without overwriting foundational jumping reflexes from prior stages~\cite{narvekar2020curriculum}.
+\begin{algorithm}[H]
+\caption{Approach 3: Hazard-Gated Hybrid Switching (5-Hazard Safety Gate)}
+\label{alg:hazard_gated}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Environment $\mathcal{E}$, discretizer $f$, reward strategy $\mathcal{R}$, lazy table $Q$, safe-corridor weight $\beta \in [0, 1]$, parameters $(\alpha, \gamma, \epsilon, \epsilon_{\min}, \lambda_{\text{decay}})$
+\Ensure Updated action-value table $Q$
+\State $\mathbf{s}_{\text{raw}} \gets \mathcal{E}.\text{reset}()$; \quad $s \gets f(\mathbf{s}_{\text{raw}})$; \quad $\text{done} \gets \text{false}$
+\State Select initial action $a \sim \pi_{\epsilon}(Q, s)$ via $\epsilon$-greedy with uniform tie-breaking \Comment{Eq.~\eqref{eq:eps_greedy}}
+\While{$\neg \text{done}$}
+    \State $(\mathbf{s}'_{\text{raw}}, e, \text{done}) \gets \mathcal{E}.\text{step}(a)$
+    \State $r \gets \mathcal{R}(\mathbf{s}_{\text{raw}}, a, \mathbf{s}'_{\text{raw}}, e, \text{done})$; \quad $s' \gets f(\mathbf{s}'_{\text{raw}})$
+    \If{$\text{done}$}
+        \State $\mathcal{T}_{\text{Gated}} \gets r$; \quad $a' \gets \varnothing$
+    \Else
+        \State Sample next on-policy action $a' \sim \pi_{\epsilon}(Q, s')$
+        \State $q_{\max} \gets \max_{\tilde{a} \in \mathcal{A}} Q[s'][\tilde{a}]$
+        \State Evaluate 5-hazard predicate $\ell_{\text{haz}}(s')$ \Comment{Eq.~\eqref{eq:hazard_predicate}}
+        \If{$\ell_{\text{haz}}(s') = 1$} \Comment{Lethal hazard zone: $\sigma(s') = 0$}
+            \State $\mathcal{T}_{\text{Gated}} \gets r + \gamma\, q_{\max}$ \Comment{Pure Q-learning target}
+        \Else \Comment{Safe corridor: $\sigma(s') = \beta$}
+            \State $\mathcal{T}_{\text{Gated}} \gets r + \gamma \bigl[\beta\, Q[s'][a'] + (1 - \beta)\, q_{\max}\bigr]$ \Comment{Eq.~\eqref{eq:hazard_gated}}
+        \EndIf
+    \EndIf
+    \State $Q[s][a] \gets Q[s][a] + \alpha \bigl(\mathcal{T}_{\text{Gated}} - Q[s][a]\bigr)$ \Comment{Eq.~\eqref{eq:unified_td}}
+    \State $\mathbf{s}_{\text{raw}} \gets \mathbf{s}'_{\text{raw}}$; \quad $s \gets s'$; \quad $a \gets a'$
+\EndWhile
+\State $\epsilon \gets \max(\epsilon_{\min}, \, \epsilon \cdot \lambda_{\text{decay}})$
+\end{algorithmic}
+\end{algorithm}
 
-\subsection{Modular Reward Shaping Formulations}
-To prevent reward hacking and cyclical dithering, our primary production strategy (\texttt{BalancedRewardStrategy}) employs asymmetric horizontal progress shaping:
+\subsection{System Flow (UML Activity Diagram)}
+\label{subsec:system_flow}
+Figure~\ref{fig:system_flow} presents the monochrome UML activity diagram of the Hybrid Q-SARSA system, illustrating the end-to-end operational flow from environment reset through parallel perception (15-tuple state discretization and reward computation), mode-conditioned TD target selection across all three hybrid approaches (Algorithms~\ref{alg:expected_sarsa}--\ref{alg:hazard_gated}), Q-table updating, and episode termination.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.9cm,
+    font=\small\sffamily,
+    startnode/.style={circle, fill=black, minimum size=8pt, inner sep=0pt},
+    endouter/.style={circle, draw=black, thick, minimum size=14pt, inner sep=0pt},
+    endinner/.style={circle, fill=black, minimum size=8pt, inner sep=0pt},
+    activity/.style={rectangle, rounded corners=6pt, draw=black, thick, fill=white, minimum width=3.5cm, minimum height=0.9cm, align=center, inner sep=5pt},
+    branchact/.style={rectangle, rounded corners=6pt, draw=black, thick, fill=white, minimum width=3.6cm, minimum height=1.05cm, align=center, inner sep=4pt, font=\footnotesize\sffamily},
+    decision/.style={diamond, aspect=2.3, draw=black, thick, fill=white, align=center, inner sep=2pt, font=\footnotesize\sffamily},
+    forkbar/.style={rectangle, fill=black, minimum width=5.6cm, minimum height=3pt, inner sep=0pt},
+    arrow/.style={-{Stealth[length=2.3mm, width=1.6mm]}, thick, draw=black},
+    guard/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt}
+]
+
+% Top row: Start -> Reset -> Select Action -> Step Physics
+\node[startnode] (start) {};
+\node[activity, right=0.7cm of start] (reset) {\textbf{Reset Environment}\\$\mathbf{s}_{\text{raw}} \gets \mathcal{E}.\text{reset}()$, $s \gets f(\mathbf{s}_{\text{raw}})$};
+\node[activity, right=0.9cm of reset] (sel) {\textbf{Select Action $a_t$}\\$\epsilon$-Greedy + Uniform Tie-Break\\(Eq.~\eqref{eq:eps_greedy})};
+\node[activity, right=0.9cm of sel] (step) {\textbf{Step Physics Engine}\\$(\mathbf{s}'_{\text{raw}}, e_t, \text{done}) \gets \mathcal{E}.\text{step}(a_t)$};
+
+% Parallel Fork/Join centered below Select Action / Step
+\node[forkbar, below=0.95cm of sel, xshift=1.4cm] (fork1) {};
+\node[activity, below=0.65cm of fork1, xshift=-2.3cm, minimum width=3.6cm] (disc) {\textbf{State Discretizer}\\$s_{t+1} \gets f(\mathbf{s}'_{\text{raw}})$\\(15-Tuple $\in \mathcal{S}$)};
+\node[activity, below=0.65cm of fork1, xshift=2.3cm, minimum width=3.6cm] (rew) {\textbf{Reward Strategy}\\$r_{t+1} \gets \mathcal{R}(\mathbf{s}_{\text{raw}}, a_t, \mathbf{s}'_{\text{raw}}, e_t)$};
+\node[forkbar, below=2.35cm of fork1] (join1) {};
+
+% Vertical Spine: Training? -> Terminal? -> Hybrid Mode?
+\node[decision, below=0.65cm of join1] (istrain) {Training\\Mode?};
+\node[decision, below=0.75cm of istrain] (isdone) {Terminal\\($\text{done}$)?};
+\node[decision, below=0.8cm of isdone] (mode) {Hybrid\\Mode?};
+
+% Three Hybrid Approach Branches (non-overlapping, spaced symmetrically)
+\node[branchact, below=0.85cm of mode] (m2) {\textbf{Linear $Q(\sigma)$ / QARSA}\\$V_{\text{next}} = \beta Q(s',a') + (1-\beta)q_{\max}$\\(Alg.~\ref{alg:linear_q_sarsa})};
+\node[branchact, left=0.55cm of m2] (m1) {\textbf{Expected SARSA}\\$V_{\text{next}} = (1-\epsilon)q_{\max} + \epsilon\bar{q}$\\(Alg.~\ref{alg:expected_sarsa})};
+\node[branchact, right=0.55cm of m2] (m3) {\textbf{Hazard-Gated Hybrid}\\$\sigma(s') = \beta(1-\ell_{\text{haz}}(s'))$\\(Alg.~\ref{alg:hazard_gated})};
+
+% Unified TD Update Node
+\node[activity, below=0.95cm of m2, minimum width=5.6cm] (tdup) {\textbf{Unified TD Control Update}\\$Q[s][a] \gets Q[s][a] + \alpha\bigl(\mathcal{T}_{\text{mode}} - Q[s][a]\bigr)$ (Eq.~\eqref{eq:unified_td})};
+
+% Episode Done? -> Decay & End
+\node[decision, below=0.8cm of tdup] (epdone) {Episode\\Done?};
+\node[activity, right=1.3cm of epdone, minimum width=4.4cm] (decay) {\textbf{Decay $\epsilon$ \& Save Policy}\\$\epsilon \gets \max(\epsilon_{\min}, \epsilon\lambda_{\text{decay}})$, Save $Q$};
+\node[endouter, right=0.8cm of decay] (endout) {};
+\node[endinner] at (endout) {};
+
+% --- Arrows ---
+\draw[arrow] (start) -- (reset);
+\draw[arrow] (reset) -- (sel);
+\draw[arrow] (sel) -- (step);
+\draw[arrow] (step.south) |- ([yshift=0.35cm]fork1.north) -- (fork1.north);
+
+\draw[arrow] ([xshift=-2.3cm]fork1.south) -- (disc.north);
+\draw[arrow] ([xshift=2.3cm]fork1.south) -- (rew.north);
+\draw[arrow] (disc.south) -- ([xshift=-2.3cm]join1.north);
+\draw[arrow] (rew.south) -- ([xshift=2.3cm]join1.north);
+
+\draw[arrow] (join1.south) -- (istrain.north);
+\draw[arrow] (istrain.south) -- node[guard, right] {[Yes]} (isdone.north);
+\draw[arrow] (isdone.south) -- node[guard, right] {[No]} (mode.north);
+
+% Training? [No: Eval] -> Episode Done? (routed cleanly left of Expected SARSA)
+\draw[arrow] (istrain.west) -- ++(-5.65,0) |- node[guard, pos=0.25, left] {[No: Eval ($\epsilon=0$)]} ([yshift=0.15cm]epdone.west);
+
+% Terminal? [Yes: T <- r] -> TD Update (routed cleanly on right outside m3)
+\draw[arrow] (isdone.east) -- ++(5.85,0) |- node[guard, pos=0.25, right] {[Yes: $\mathcal{T} \gets r_{t+1}$]} (tdup.east);
+
+% Mode branches
+\draw[arrow] (mode.west) -| node[guard, pos=0.25, above] {[Expected]} (m1.north);
+\draw[arrow] (mode.south) -- node[guard, right] {[Linear]} (m2.north);
+\draw[arrow] (mode.east) -| node[guard, pos=0.25, above] {[Gated]} (m3.north);
+
+% Merge into TD update
+\draw[arrow] (m1.south) |- (tdup.west);
+\draw[arrow] (m2.south) -- (tdup.north);
+\draw[arrow] (m3.south) -- ++(0,-0.45) -| ([xshift=1.8cm]tdup.north);
+
+% TD Update -> Episode Done?
+\draw[arrow] (tdup.south) -- (epdone.north);
+
+% Episode Done? [No] -> Loop back cleanly around outer left (outside Start) to top of Select Action
+\draw[arrow] ([yshift=-0.15cm]epdone.west) -- ++(-7.9,0) |- node[guard, pos=0.25, left] {[No: $s \gets s'$]} ([yshift=0.55cm]sel.north) -- (sel.north);
+
+% Episode Done? [Yes] -> Decay & End
+\draw[arrow] (epdone.east) -- node[guard, above] {[Yes]} (decay.west);
+\draw[arrow] (decay.east) -- (endout.west);
+
+\end{tikzpicture}%
+}
+\caption{Monochrome UML activity diagram of the Hybrid Q-SARSA system flow, depicting the perception fork (15-tuple state discretization and reward calculation), training vs.\ greedy evaluation routing, and mode-conditioned TD target selection across Expected SARSA, Linear $Q(\sigma)$, and Hazard-Gated Hybrid Switching.}
+\label{fig:system_flow}
+\end{figure}
+
+\subsection{Training Regimes: Curriculum Mode vs.\ Separate Mode}
+\label{subsec:training_modes}
+To evaluate knowledge transfer, within-level scaffolding, and procedural generalization under controlled conditions, our training harness (\texttt{Trainer} in \texttt{training/trainer.py}) implements two distinct training regimes: \textbf{Curriculum Mode} and \textbf{Separate Mode}. Table~\ref{tab:training_modes} summarizes their architectural differences across initialization, replay, reverse-curriculum spawning, exploration scheduling, and checkpoint selection.
+
+\begin{table}[t]
+\caption{Comparison of Curriculum Mode and Separate Mode implemented in \texttt{Trainer}.}
+\label{tab:training_modes}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Mechanism} & \textbf{Curriculum Mode (\texttt{curriculum})} & \textbf{Separate Mode (\texttt{separate})} \\
+\midrule
+Agent / $Q$-table init. & Single shared $Q$-table carried across stages & Fresh zero-initialized $Q$-table per stage \\
+Stage-transition $\epsilon$ & Re-warmed to $0.30$ (L2--3) / $0.35$ ($\ge$L4) & Full reset $\epsilon_0 = 1.0$ per stage \\
+Winning-path replay & Stores up to 5 winning paths; backward TD sweep & Disabled \\
+Prior-stage rehearsal & Round-robin greedy ($\epsilon=0$) replay, prob.\ $\max(\rho, 0.5)$ & Disabled \\
+Zero-shot probes & Greedy eval on L3 (after L2) \& L5 (after L4) & Disabled \\
+Reverse spawns ($\ge$L4) & Performance-gated $(0.80, 0.60, 0.40, 0.20) \to x_0$ & Fixed blocks $(0.75, 0.50, 0.25)$ over $18\%/36\%/54\%$ \\
+Reverse-spawn $\epsilon$ & $\lambda_{\text{decay}}=0.985$; resets to $0.30$ / $0.25$ on shift & Base $\lambda_{\text{decay}}$; no spawn-shift $\epsilon$ reset \\
+Best checkpointing & Global 4-tuple across all unlocked stages & Per-stage $(\text{win\_rate}, \text{avg\_reward})$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection{Curriculum Mode.}
+Curriculum Mode combines progressive cross-stage transfer~\cite{bengio2009curriculum,narvekar2020curriculum} with within-level scaffolding and continual rehearsal~\cite{rolnick2019experience,isele2018selective}:
+\begin{enumerate}
+    \item \textbf{Cross-Stage $Q$-Table Transfer, Zero-Shot Probes, and Re-Warming:} A single lazy $Q$-table persists across sequential levels $\ell \in \mathcal{L}$. Before adapting to Levels~3 and~5 (after completing Levels~2 and~4, respectively), the trainer runs $50$-episode greedy zero-shot evaluations to measure immediate transfer. Exploration then re-warms to $\epsilon \gets \max(\epsilon, \epsilon_{\text{rewarm}}(\ell))$ ($\epsilon_{\text{rewarm}} = 0.30$ for $\ell < 4$ and default $\epsilon_{\text{rewarm}} = 0.35$ for ghost/adversary stages $\ell \ge 4$), allowing discovery of new hazard mechanics while retaining foundational jumping reflexes.
+    \item \textbf{Self-Imitation Winning-Path Replay:} For each stage, the trainer maintains a bounded buffer (\texttt{deque(maxlen=5)}) of full-start winning trajectories. Whenever an episode clears the level, its transitions are replayed in reverse order via a backward temporal-difference sweep; on non-winning episodes, a randomly sampled stored winning trajectory is replayed instead, accelerating goal-credit propagation back to early states.
+    \item \textbf{Performance-Gated Reverse-Curriculum Spawns (Levels 4--7):} On high-hazard stages, safe ground spawn coordinates are computed at fractions $(0.80, 0.60, 0.40, 0.20)$ of the goal distance before full-level starts ($x = 50$). During reverse segments, exploration decays faster ($\lambda_{\text{decay}} = 0.985$). Every $25$ episodes a greedy probe checks whether the agent clears the active segment; upon success (or reaching the segment cap $\lfloor E_\ell / 7 \rfloor$), the spawn steps backward toward $x = 50$ and $\epsilon$ resets to $0.30$ (or $0.25$ at full start).
+    \item \textbf{Round-Robin Prior-Stage Rehearsal \& 4-Tuple Checkpointing:} During multi-stage runs ($|\mathcal{L}| > 1$), prior unlocked stages are replayed in deterministic round-robin order ($\ell_{\text{rep}} = \mathcal{L}[e \bmod \text{idx}]$) with effective probability $\max(\rho, 0.5)$ ($0.50$ under default $\rho = 0.35$) under greedy execution ($\epsilon = 0$, no decay), updating or replaying that stage's winning-path buffer to prevent catastrophic forgetting. Best global checkpoints are ranked lexicographically by $(\text{solid levels} \ge 80\%, \text{won levels} > 0\%, \overline{\text{WR}}, \overline{R})$ across all unlocked stages.
+\end{enumerate}
+
+\subsubsection{Separate Mode.}
+Separate Mode trains an independent, freshly initialized agent from scratch ($\epsilon_0 = 1.0$) on each level without cross-stage transfer, prior-stage rehearsal, or winning-path self-imitation replay. On Levels~4--7, it replaces performance-gated spawns with deterministic fixed-block reverse spawns at $(0.75, 0.50, 0.25)$ of the goal distance over the first $18\%$, $36\%$, and $54\%$ of the episode budget, respectively, followed by full-start training ($x = 50$) for the remaining $46\%$ with no spawn-shift $\epsilon$ reset. This isolates pure per-stage learning capacity and exposes when self-imitation replay overfits to transient procedural layouts (Section~\ref{subsec:curr_vs_sep}).
+
+\subsubsection{Shared Learning-Rate Annealing and Procedural Map Rotation.}
+Both regimes share two stabilization mechanisms: (i)~linear per-stage learning-rate decay $\alpha(e) = \alpha_{\min} + (\alpha_{\text{start}} - \alpha_{\min})(1 - e / E_\ell)$; and (ii)~deterministic procedural map seed rotation (\texttt{resolve\_map\_seed}) every $M$ episodes on Levels~1--7, mixing the canonical layout every third rotation block ($\text{block\_idx} \bmod 3 = 2$) to preserve canonical mastery while promoting unseen-map generalization. Every map rotation re-warms $\epsilon \gets \max(\epsilon, 0.25)$ and, in Curriculum Mode, flushes the stage's winning-path buffer so trajectories from an outdated layout are not replayed onto a newly generated map.
+
+\subsection{Modular Reward Engineering: Sparse, Dense, and Balanced Formulations}
+\label{subsec:reward_engineering}
+Adhering to the Strategy Pattern (\texttt{BaseRewardStrategy}), our system supports three pluggable reward engineering paradigms---Sparse, Dense, and Balanced---without modifying environment physics or agent update rules. Table~\ref{tab:reward_comparison} provides a side-by-side specification of all three strategies as implemented in \texttt{rewards/}.
+
+\begin{table}[t]
+\caption{Comparison of the three modular reward engineering strategies implemented in \texttt{rewards/sparse\_reward.py}, \texttt{dense\_reward.py}, and \texttt{balanced\_reward.py}.}
+\label{tab:reward_comparison}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Reward Component} & \textbf{Sparse} & \textbf{Dense} & \textbf{Balanced (Production)} \\
+\midrule
+Progress shaping & None ($0.0$) & $+1.2\,(d_{\text{goal},t} - d_{\text{goal},t+1})$ & Linear $\Delta x$ ($w_{\text{prog}}=1.0$; $w_{\text{reg}}=1.0$ default, $1.5$ asym.) \\
+Victory bonus ($r_{\text{goal}}$) & $+100.0$ & $+150.0$ & $+200.0$ \\
+Lethal death ($r_{\text{death}}$) & $-50.0$ & $-60.0$ & $-75.0$ (unified across 6 hazards) \\
+Warmth item ($r_{\text{item}}$) & $+10.0$ & $+30.0$ & $+30.0$ \\
+Obstacle bump ($r_{\text{obs}}$) & $0.0$ & $-2.0$ & $-3.0$ (grounded / descending) \\
+Step / idle cost & $0.0$ & $-0.15$ if $|\Delta x| < 0.05$ & $-0.1$ per tick \\
+Jump penalty & $0.0$ & $-0.75$ (all grounded jumps) & $-1.5$ (takeoff-only, no nearby hazard) \\
+Timeout penalty & $0.0$ & $-40.0$ & $-100.0$ \\
+Hazard timing guidance & None & None & $-3.0$ danger / $+1.5$ evasion (L4--7) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection{1. Sparse Reward Strategy (\texttt{SparseRewardStrategy}).}
+The sparse baseline emits non-zero feedback strictly on terminal outcomes and milestone item pickups via priority-ordered short-circuit evaluation:
+\begin{equation}
+\label{eq:reward_sparse}
+r^{\text{sparse}}_{t+1} = \begin{cases}
++100.0, & \text{if } \mathbb{I}_{\text{win}} = 1 \\
+-50.0, & \text{else if } \mathbb{I}_{\text{death}} = 1 \\
++10.0, & \text{else if } \mathbb{I}_{\text{item}} = 1 \\
+0.0, & \text{otherwise,}
+\end{cases}
+\end{equation}
+where $\mathbb{I}_{\text{death}}$ indicates termination by any of the six lethal hazards (pit, ghost, fire, laser, wisp, or monster). While completely free of shaping bias,~\eqref{eq:reward_sparse} provides zero directional gradient between hazards, causing severe credit-assignment collapse beyond Level~1 under procedural map rotation.
+
+\subsubsection{2. Dense Reward Strategy (\texttt{DenseRewardStrategy}).}
+The dense baseline provides continuous step-level distance-to-goal shaping alongside action, idle, and timeout penalties:
+\begin{equation}
+\label{eq:reward_dense}
+\begin{aligned}
+r^{\text{dense}}_{t+1} &= 1.2\,(d_{\text{goal},t} - d_{\text{goal},t+1}) + 150.0\,\mathbb{I}_{\text{win}} - 60.0\,\mathbb{I}_{\text{death}} + 30.0\,\mathbb{I}_{\text{item}} \\
+&\quad - 2.0\,\mathbb{I}_{\text{hit}} - 0.75\,\mathbb{I}_{\text{jump}} - 0.15\,\mathbb{I}_{|\Delta x| < 0.05} - 40.0\,\mathbb{I}_{\text{timeout}}.
+\end{aligned}
+\end{equation}
+By rewarding every pixel reduction in \texttt{dist\_to\_goal} ($1.2\times$), Dense accelerates early rightward motion; however, its unconditional grounded jump penalty ($-0.75$) and strong forward bias can encourage reckless rushing into compound hazards on Levels~2--7.
+
+\subsubsection{3. Balanced Reward Strategy (\texttt{BalancedRewardStrategy}, Production Default).}
+To eliminate reward hacking and cyclical dithering while preserving decisive hazard-evasion timing, our primary production strategy combines horizontal progress shaping, a unified single lethal-hazard penalty, context-aware takeoff-only jump regulation, and dynamic timing guidance:
 \begin{equation}
 \label{eq:reward_total}
 \begin{aligned}
-r_{t+1} &= r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\text{win}} + r_{\text{pit}} \cdot \mathbb{I}_{\text{pit}} + r_{\text{ghost}} \cdot \mathbb{I}_{\text{ghost}} \\
-&\quad + r_{\text{item}} \cdot \mathbb{I}_{\text{item}} + r_{\text{obstacle}} \cdot \mathbb{I}_{\text{hit}} + r_{\text{step}}
+r_{t+1} &= r_{\text{progress}}(\Delta x) + r_{\text{goal}} \cdot \mathbb{I}_{\text{win}} + r_{\text{death}} \cdot \mathbb{I}_{\text{death}} + r_{\text{item}} \cdot \mathbb{I}_{\text{item}} \\
+&\quad + r_{\text{obstacle}} \cdot \mathbb{I}_{\text{hit}} + r_{\text{step}} + r_{\text{jump}} + r_{\text{timing}} + r_{\text{timeout}} \cdot \mathbb{I}_{\text{timeout}}
 \end{aligned}
 \end{equation}
-where:
+where horizontal progress shaping is parameterized by $(w_{\text{prog}}, w_{\text{reg}})$:
 \begin{equation}
 \label{eq:reward_progress}
 r_{\text{progress}}(\Delta x) = \begin{cases}
-+1.0 \cdot \Delta x, & \text{if } \Delta x > 0 \quad (\text{forward motion}) \\
--1.5 \cdot |\Delta x|, & \text{if } \Delta x \le 0 \quad (\text{backward regression})
++w_{\text{prog}} \cdot \Delta x, & \text{if } \Delta x > 0 \quad (\text{forward motion}) \\
+-w_{\text{reg}} \cdot |\Delta x|, & \text{if } \Delta x \le 0 \quad (\text{backward regression})
 \end{cases}
 \end{equation}
-with terminal victory bonus $r_{\text{goal}} = +200.0$, pit and ghost death penalties $r_{\text{pit}} = r_{\text{ghost}} = -75.0$, collectible warmth bonus $r_{\text{item}} = +30.0$, obstacle collision penalty $r_{\text{obstacle}} = -3.0$, and per-step living cost $r_{\text{step}} = -0.1$.
+with $w_{\text{prog}} = 1.0$, terminal victory bonus $r_{\text{goal}} = +200.0$, unified lethal-hazard death penalty $r_{\text{death}} = -75.0$ (evaluated once via \texttt{is\_death} across pit, ghost, fire, laser, wisp, and monster collisions), collectible warmth bonus $r_{\text{item}} = +30.0$, grounded/descending obstacle collision penalty $r_{\text{obstacle}} = -3.0$, per-step living cost $r_{\text{step}} = -0.1$, and episode timeout penalty $r_{\text{timeout}} = -100.0$. In production, \texttt{BalancedRewardStrategy} defaults to symmetric regression weight $w_{\text{reg}} = 1.0$ (with optional frontier tracking \texttt{use\_max\_x=True} to reward only new maximum $x$-coordinates), while asymmetric $w_{\text{reg}} = 1.5$ enforces an even stricter discounted anti-dithering guarantee (Proposition~\ref{prop:reward_properties}). Furthermore, $r_{\text{jump}}$ applies a \textbf{takeoff-only unnecessary-jump penalty} ($-1.5$) solely when grounded with no obstacle, pit, low ghost, laser, low wisp, or monster within threat range (preventing bunny-hopping and collisions with overhead ghosts without penalizing mid-air frames), and $r_{\text{timing}}$ provides bounded \textbf{dynamic hazard-timing guidance} on Levels~4--7 ($-3.0$ danger penalty for rushing into active laser sweeps, oncoming pit-runway ghosts, airborne \texttt{cuong\_thi} hops, active/imminent fire pits, or overhead wisps; $+1.5$ evasion bonus for timely leaps over ground-sprinting \texttt{quy\_nhap\_trang}, retreating runway ghosts, wide chasms $>70\text{ px}$, and low wisps).
 
 \begin{proposition}[Reward Boundedness and Anti-Dithering Guarantee]
 \label{prop:reward_properties}
-Let $\Delta x_{\max} < \infty$ be the maximum horizontal displacement per simulation step. Then the reward function~\eqref{eq:reward_total}--\eqref{eq:reward_progress} satisfies:
+Let $\Delta x_{\max} < \infty$ be the maximum horizontal displacement per simulation step. Then the balanced reward function~\eqref{eq:reward_total}--\eqref{eq:reward_progress} satisfies:
 \begin{enumerate}
     \item[(a)] \textbf{Uniform Boundedness:} $|r_{t+1}| \le R_{\max} < \infty$ for all transitions, formally verifying Condition~4 of Lemma~\ref{lem:singh} and Theorems~\ref{thm:expected_sarsa}--\ref{thm:hazard_gated}~\cite{singh2000convergence,van2009theoretical,de2018multi}.
-    \item[(b)] \textbf{Strict Anti-Dithering:} Any closed horizontal oscillation of $T \ge 2$ steps returning to its starting coordinate ($\sum_{k=1}^{T} \Delta x_k = 0$) without terminal or item bonuses yields a strictly negative undiscounted return $-0.5\Delta - 0.1T < 0$, where $\Delta = \sum_{\Delta x_k > 0} \Delta x_k \ge 0$. Furthermore, any 2-step symmetric oscillation $(+\Delta, -\Delta)$ yields a strictly negative discounted return for all $\Delta \ge 0$ whenever $\gamma > 2/3$.
+    \item[(b)] \textbf{Strict Anti-Dithering:} Any closed horizontal oscillation of $T \ge 2$ steps returning to its starting coordinate ($\sum_{k=1}^{T} \Delta x_k = 0$) without terminal or item bonuses yields a strictly negative undiscounted return $-(w_{\text{reg}} - w_{\text{prog}})\Delta - 0.1T < 0$ for all $w_{\text{reg}} \ge w_{\text{prog}} = 1.0$ (specifically $-0.1T < 0$ under default $w_{\text{reg}} = 1.0$, and $-0.5\Delta - 0.1T < 0$ under asymmetric $w_{\text{reg}} = 1.5$), where $\Delta = \sum_{\Delta x_k > 0} \Delta x_k \ge 0$. Furthermore, under $w_{\text{reg}} = 1.5$, any 2-step symmetric oscillation $(+\Delta, -\Delta)$ yields a strictly negative discounted return for all $\Delta \ge 0$ whenever $\gamma > 2/3$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-\emph{Part (a).} Since $|\Delta x| \le \Delta x_{\max}$ implies $|r_{\text{progress}}(\Delta x)| \le 1.5 \Delta x_{\max}$ and each event indicator satisfies $\mathbb{I}_{(\cdot)} \in \{0, 1\}$, the triangle inequality gives
-\[
-\begin{aligned}
-|r_{t+1}| &\le 1.5 \Delta x_{\max} + |r_{\text{goal}}| + |r_{\text{pit}}| + |r_{\text{ghost}}| + |r_{\text{item}}| + |r_{\text{obstacle}}| + |r_{\text{step}}| \\
-&= 1.5\Delta x_{\max} + 383.1 = R_{\max} < \infty.
-\end{aligned}
-\]
+\emph{Part (a).} Since $|\Delta x| \le \Delta x_{\max}$ implies $|r_{\text{progress}}(\Delta x)| \le \max(w_{\text{prog}}, w_{\text{reg}})\Delta x_{\max}$, each indicator satisfies $\mathbb{I}_{(\cdot)} \in \{0, 1\}$, and $r_{\text{jump}}, r_{\text{timing}}$ are finite sums over the five bounded hazard channels, the triangle inequality yields $|r_{t+1}| \le R_{\max} < \infty$ uniformly across all transitions.
 
 \emph{Part (b).} Partition the closed loop into forward steps ($\Delta^+ = \sum_{\Delta x_k > 0} \Delta x_k$) and non-positive steps ($\Delta^- = \sum_{\Delta x_k \le 0} |\Delta x_k|$). Because $\sum_{k=1}^{T} \Delta x_k = \Delta^+ - \Delta^- = 0$, we have $\Delta^+ = \Delta^- = \Delta \ge 0$. Summing~\eqref{eq:reward_progress} and $r_{\text{step}} = -0.1$ over the loop gives
 \[
-\sum_{k=1}^{T} \bigl(r_{\text{progress}}(\Delta x_k) + r_{\text{step}}\bigr) = 1.0\,\Delta^+ - 1.5\,\Delta^- - 0.1\,T = -0.5\,\Delta - 0.1\,T < 0.
+\sum_{k=1}^{T} \bigl(r_{\text{progress}}(\Delta x_k) + r_{\text{step}}\bigr) = w_{\text{prog}}\,\Delta^+ - w_{\text{reg}}\,\Delta^- - 0.1\,T = -(w_{\text{reg}} - w_{\text{prog}})\Delta - 0.1\,T < 0
 \]
-For a discounted 2-step oscillation $(+\Delta, -\Delta)$ with discount factor $\gamma \in (0, 1]$, the discounted return is
+for every $w_{\text{reg}} \ge w_{\text{prog}} = 1.0$. For a discounted 2-step oscillation $(+\Delta, -\Delta)$ with $w_{\text{prog}} = 1.0$, $w_{\text{reg}} = 1.5$, and discount factor $\gamma \in (0, 1]$, the discounted return is
 \[
 G_{\text{osc}} = (1.0\,\Delta - 0.1) + \gamma(-1.5\,\Delta - 0.1) = (1.0 - 1.5\gamma)\Delta - 0.1(1 + \gamma).
 \]
