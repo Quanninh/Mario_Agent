@@ -29,6 +29,11 @@ Chen, L., Wang, Y.: Adaptive curriculum learning for discrete control in retro
   platform environments. IEEE Transactions on Games pp. 1--12 (2024).
   \doi{10.1109/TG.2024.10896424}
 
+\bibitem{damynghequangtrung_tomb}
+{Da My Nghe Quang Trung}: Ancient {Vietnamese} architecture and traditional
+  stone tomb complexes.
+  \url{https://damynghequangtrung.com/kien-truc-co-viet-nam-va-kien-truc-lang-mo-da-o-viet-nam/}
+
 \bibitem{isele2018selective}
 Isele, D., Cosgun, A.: Selective experience replay for lifelong learning. In:
   Proceedings of the AAAI Conference on Artificial Intelligence (AAAI).
@@ -45,10 +50,26 @@ Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A.A., Veness, J., Bellemare, M.G.,
   Human-level control through deep reinforcement learning. Nature
   \textbf{518}(7540),  529--533 (2015). \doi{10.1038/nature14236}
 
+\bibitem{modadepninhbinh_gate}
+{Mo Da Dep Ninh Binh}: Traditional {Vietnamese} stone cemetery pillars and
+  railings. \url{https://modadepninhbinh.net/nhung-ngoi-mo-dep-o-viet-nam/}
+
 \bibitem{narvekar2020curriculum}
 Narvekar, S., Peng, B., Leonetti, M., Sinapov, J., Taylor, M.E., Stone, P.:
   Curriculum learning for reinforcement learning domains: A framework and
   survey. Journal of Machine Learning Research  \textbf{21}(181),  1--50 (2020)
+
+\bibitem{pinterest_catholic_tomb}
+{Pinterest Archive}: Catholic cross stone tombstone reference.
+  \url{https://www.pinterest.com/pin/344947652682975661/}
+
+\bibitem{pinterest_khuevancac}
+{Pinterest Archive}: {Khue Van Cac} -- pavilion of the constellation of
+  literature, {Hanoi}. \url{https://www.pinterest.com/pin/1134766437367513253/}
+
+\bibitem{pinterest_aodai}
+{Pinterest Archive}: Traditional {Vietnamese} {Ao Dai} and {Khan Dong} attire.
+  \url{https://www.pinterest.com/pin/486036984795849882/}
 
 \bibitem{ray2024dynamic}
 Ray, J.K., Logof{\u{a}}tu, D., B{\u{a}}dic{\u{a}}, C.: Dynamic stacking
@@ -80,6 +101,19 @@ Singh, S., Jaakkola, T., Littman, M.L., Szepesv{\'a}ri, C.: Convergence results
 \bibitem{sutton2018reinforcement}
 Sutton, R.S., Barto, A.G.: Reinforcement Learning: An Introduction. MIT Press,
   Cambridge, MA, 2nd edn. (2018)
+
+\bibitem{thesmartlocal_vn_ghosts}
+{TheSmartLocal Vietnam}: Vietnamese ghosts and demons: {Ma Tranh} and {Quy Nhap
+  Trang}. \url{https://thesmartlocal.com/vietnam/vietnamese-ghosts-demons/},
+  cultural folklore reference for Ma Tranh and Quy Nhap Trang
+
+\bibitem{tripgourmets_hoian}
+{TripGourmets}: {Hoi An} lantern festival.
+  \url{https://tripgourmets.com/hoi-an-lantern-festival/}
+
+\bibitem{vietnamnet_bloodmoon}
+{VietNamNet}: Total lunar eclipse and blood moon observed in {Vietnam}.
+  \url{https://vietnamnet.vn/viet-nam-sap-chung-kien-nguyet-thuc-toan-phan-va-trang-mau-i5006064.html}
 
 \bibitem{watkins1992q}
 Watkins, C.J.C.H., Dayan, P.: Q-learning. Machine Learning  \textbf{8}(3),

@@ -1,29 +1,364 @@
 \section{Implementation Details}
 \label{sec:impl}
 
-This section describes the software architecture, graphical user interface, technology stack, and critical code highlights, authored collaboratively by Members 1, 2, and 3.
+This section describes the software architecture, simulation engine, graphical user interface, search baseline, technology stack, and key implementation highlights.
 
-\subsection{Software Architecture and Decoupled Subsystems}
-The project follows a decoupled, object-oriented design adhering to SOLID principles. The system is partitioned into five distinct Python packages under \texttt{core/interfaces.py}:
+\subsection{Overall System Architecture}
+\label{subsec:arch}
+
+The application follows a decoupled, interface-driven architecture centered on five abstract base classes defined in \texttt{core/}, separating simulation physics, deterministic planning, state discretization, reward shaping, and reinforcement learning control (\autoref{fig:arch_uml}). Specifically, \texttt{BaseEnvironment} (\texttt{core/base\_env.py}) specifies the simulation contract (\texttt{reset()} and \texttt{step(action)}) using shared data structures (\texttt{Action}, \texttt{RawState}, and \texttt{GameEvents}), \texttt{BasePlanner} (\texttt{core/base\_planner.py}) defines the deterministic search contract (\texttt{solve(env\_factory)}), and \texttt{core/interfaces.py} specifies \texttt{BaseDiscretizer}, \texttt{BaseRewardStrategy}, and \texttt{BaseAgent}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_overall_architecture.png}
+\caption{Overall UML class architecture of the system. High-level orchestrators (\texttt{Trainer} and \texttt{AStarPlanner}) depend solely on abstract contracts in \texttt{core/}, enabling independent development and plug-and-play substitution of environments, reward profiles, discretizers, and learning agents.}
+\label{fig:arch_uml}
+\end{figure}
+
+As shown in \autoref{fig:arch_uml}, concrete implementations realize these abstract contracts without cross-module coupling:
 \begin{enumerate}
-    \item \texttt{env/}: Houses the Pygame environment, continuous physics simulation, collision engine, and procedural tilemap loaders for Levels 1--5.
-    \item \texttt{discretizer/}: Implements \texttt{BaseDiscretizer}, encapsulating continuous coordinate projection into the discrete 7-tuple hashable representation ($\le 1{,}152$ states).
-    \item \texttt{rewards/}: Implements the Strategy Pattern via \texttt{BaseRewardStrategy}, allowing plug-and-play swapping between Sparse, Dense, and Balanced reward formulations without touching environment physics.
-    \item \texttt{agent/}: Implements \texttt{BaseAgent}, providing both \texttt{TabularQAgent} (pure off-policy Q-learning) and \texttt{HybridQSARSAAgent} (Expected SARSA, linear $Q(\sigma)$ blending, and hazard-gated switching), alongside experience rehearsal, Q-table serialization, and decay schedulers.
-    \item \texttt{evaluation/}: Houses telemetry loggers, CSV export hooks, and automated Matplotlib/Seaborn graph generation scripts.
+    \item \textbf{Simulation and Search (\texttt{env/}, \texttt{planner/})}: \texttt{GameEnvironment} implements \texttt{BaseEnvironment} to execute headless physics and local-vision state extraction, while \texttt{AStarPlanner} implements \texttt{BasePlanner} and interacts strictly with \texttt{BaseEnvironment} via \texttt{env\_factory} to search deterministic trajectories (\texttt{TrajectoryResult}).
+    \item \textbf{RL Abstraction and Control (\texttt{discretizer/}, \texttt{rewards/}, \texttt{agent/})}: \texttt{MarioStateDiscretizer} implements \texttt{BaseDiscretizer}; \texttt{BalancedRewardStrategy}, \texttt{DenseRewardStrategy}, and \texttt{SparseRewardStrategy} realize \texttt{BaseRewardStrategy} via the Strategy pattern; and \texttt{TabularQAgent} and \texttt{HybridQSARSAAgent} implement \texttt{BaseAgent}.
+    \item \textbf{Training Orchestration (\texttt{training/})}: \texttt{Trainer} acts as the central experiment coordinator, depending exclusively on the four RL abstractions (\texttt{BaseEnvironment}, \texttt{BaseDiscretizer}, \texttt{BaseRewardStrategy}, and \texttt{BaseAgent}) to step episodes, map observations, evaluate scalar rewards, and update policies across Curriculum and Separate training modes.
 \end{enumerate}
 
-\subsection{User Interface and Interactive Modes}
-The application provides two execution modes:
+\subsection{Simulation, Rendering, and Search Subsystem}
+\label{subsec:env_planner}
+
+\autoref{fig:env_planner_uml} presents the detailed UML class diagram of the environment (\texttt{env/}) and search baseline (\texttt{planner/}) subsystems.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_env_planner_uml.png}
+\caption{Detailed UML class diagram of the simulation environment, entity hierarchy, procedural level generator, lazy-initialized Pygame renderer, and Weighted A* planner.}
+\label{fig:env_planner_uml}
+\end{figure}
+
 \begin{itemize}
-    \item \textbf{Interactive GUI / Evaluation Mode}: Renders at $60\text{ FPS}$ using Pygame. The head-up display (HUD) visualizes real-time metrics, including current episode index, instantaneous reward, exploration rate $\epsilon$, current discrete state tuple $\langle s_1, \dots, s_7 \rangle$, and selected action. A manual keyboard mode (\texttt{play\_human.py}) allows human benchmark play.
-    \item \textbf{Headless Training Mode}: Bypasses graphical rendering to execute physics steps at over $500\text{ FPS}$, accelerating multi-episode curriculum completion.
+    \item \textbf{Physics Engine (\texttt{GameEnvironment})}: Implements \texttt{BaseEnvironment} via composition over \texttt{Player}, \texttt{GoalFlag}, and entity collections, executing deterministic four-stage physics ticks and collision detection (Section~\ref{subsubsec:game_env}).
+    \item \textbf{Entity Hierarchy (\texttt{env/entities.py})}: Models world objects as resettable dataclasses with polymorphic subclassing for \texttt{Ghost} (\texttt{LaserGhost}, \texttt{WispGhost}) and \texttt{GraveMonster} (\texttt{QuyNhapTrang}, \texttt{CuongThi}) (Section~\ref{subsubsec:entities}).
+    \item \textbf{Environment Contract (\texttt{core/base\_env.py})}: Decouples simulation physics from learning and search through the $6$-action \texttt{Action} space, $40$-field egocentric \texttt{RawState}, and \texttt{GameEvents} outcome record (Section~\ref{subsubsec:state_space}).
+    \item \textbf{Cultural Rendering (\texttt{GameRenderer})}: Lazy-initialized (\texttt{0..1}) Pygame renderer providing headless-first training alongside $60\text{ FPS}$ viewport-sliced Vietnamese folklore visuals.
+    \item \textbf{Weighted A* Baseline (\texttt{AStarPlanner})}: Model-agnostic search baseline over \texttt{BaseEnvironment} using $f(n) = g(n) + 1.5\,h(n)$ to audit level solvability and generate deterministic replays.
+\end{itemize}
+
+\subsubsection{Game Entities}
+\label{subsubsec:entities}
+
+World objects in \texttt{env/entities.py} are modeled as Python dataclasses, where stateful entities expose deterministic \texttt{reset()} hooks and specialized adversaries are organized into inheritance hierarchies rather than boolean-flag monoliths. We group the entities by their geometric and behavioral complexity, beginning with the four pure rectangular entities and proceeding to dynamic hazards.
+
+\paragraph{Pure Rectangular AABB Entities (\texttt{Player}, \texttt{Obstacle}, \texttt{WarmthItem}, \texttt{GoalFlag}).}
+Geometrically, these four classes are modeled strictly as axis-aligned bounding boxes (AABBs) anchored at a top-left screen coordinate $(x, y)$ (with $+x$ pointing right and $+y$ pointing downward) and parameterized by $(\text{width}, \text{height})$ (\autoref{fig:aabb_entities}). Each class exposes the \texttt{rect} property returning the $4$-tuple $(x, y, \text{width}, \text{height})$ for unified overlap tests, while \texttt{Player}, \texttt{Obstacle}, and \texttt{WarmthItem} additionally provide computed edge accessors \texttt{right} $= x + \text{width}$ and \texttt{bottom} $= y + \text{height}$ so collision resolution never duplicates boundary arithmetic:
+\begin{itemize}
+    \item \textbf{\texttt{Player}}: Extends the base AABB ($24 \times 32\text{ px}$ standing; shrinking to $24 \times 18\text{ px}$ when crouching while keeping \texttt{bottom} anchored on the supporting surface) with kinematic velocities $(v_x, v_y)$ and five state flags: \texttt{is\_grounded} (surface contact), \texttt{can\_double\_jump} (armed only while airborne), \texttt{is\_crouching} (low-hitbox duck/slide posture), \texttt{is\_alive} (lethal termination guard), and \texttt{facing\_right} (orientation). Calling \texttt{reset(start\_x, start\_y)} restores $(x, y)$, zeroes $(v_x, v_y)$, resets \texttt{height} to $32.0$, and re-initializes all state flags for each episode.
+    \item \textbf{\texttt{Obstacle}}: Represents static solid AABBs ($32 \times 48\text{ px}$ default, parameterized for tall pillars, elevated platforms, and low-ceiling hanging barriers). Its \texttt{style} string attribute is consumed exclusively by \texttt{GameRenderer}, keeping collision physics completely invariant to visual geometry.
+    \item \textbf{\texttt{WarmthItem}}: Models a $14 \times 14\text{ px}$ collectible bonus AABB storing a single mutable flag (\texttt{is\_collected = False}) cleared by \texttt{reset()} between episodes.
+    \item \textbf{\texttt{GoalFlag}}: Defines the $64 \times 88\text{ px}$ finish-line AABB exposing \texttt{rect} and the win predicate \texttt{is\_reached(player)}, which evaluates $\text{player.right} \ge \text{goal.x}$.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_aabb_entities.png}
+\caption{Pure rectangular AABB entities in \texttt{env/entities.py}: (a) shared bounding-box geometry, coordinate accessors (\texttt{rect}, \texttt{right}, \texttt{bottom}), and state extensions across \texttt{Player}, \texttt{Obstacle}, \texttt{WarmthItem}, and \texttt{GoalFlag}; (b) corresponding in-game sprites rendered by \texttt{GameRenderer}.}
+\label{fig:aabb_entities}
+\end{figure}
+
+\paragraph{Chasms and Periodic Fire Jets (\texttt{Pit}).}
+Unlike solid obstacles, a \texttt{Pit} defines a floorless horizontal interval $[x_{\text{start}}, x_{\text{end}}]$ with optional time-varying hazard geometry (\autoref{fig:pit_mechanics}). Floor loss is evaluated through center-point containment in \texttt{contains(x, width)}, which tests $x_{\text{start}} < x + w/2 < x_{\text{end}}$ so an entity remains supported near the pit rim until its horizontal center crosses into the gap. When \texttt{has\_fire} is disabled, \texttt{get\_flame\_rect()} always returns \texttt{None} and the pit acts purely as a bottomless chasm. When \texttt{has\_fire} is enabled, \texttt{get\_fire\_phase(step\_count)} evaluates a deterministic $100$-tick cycle (\texttt{FIRE\_CYCLE = 100.0}) shifted by a per-pit \texttt{fire\_offset} so adjacent chasms can be staggered:
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_pit_mechanics.png}
+\caption{\texttt{Pit} logic and periodic fire behavior: (a) chasm containment without fire versus active lethal AABB from \texttt{get\_flame\_rect()}, (b) deterministic $100$-tick fire state cycle, and (c) corresponding in-game visuals for all three phases rendered by \texttt{GameRenderer}.}
+\label{fig:pit_mechanics}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Phase~0 (Safe / Off, $0 \le \text{phase} < 65$)}: No flame hitbox is active (\texttt{get\_flame\_rect()} returns \texttt{None}), allowing safe crossing over the chasm.
+    \item \textbf{Phase~1 (Warning Embers, $65 \le \text{phase} < 80$)}: Still non-lethal (\texttt{get\_flame\_rect()} remains \texttt{None}), providing a $15$-tick visual and state-space telegraph before eruption.
+    \item \textbf{Phase~2 (Active Lethal Flame, $80 \le \text{phase} < 100$)}: \texttt{get\_flame\_rect()} exposes a lethal AABB $(x_{\text{start}},\allowbreak\; \text{floor\_y} - \text{fire\_height},\allowbreak\; x_{\text{end}} - x_{\text{start}},\allowbreak\; h_{\text{flame}})$ where $h_{\text{flame}} = \text{canvas\_height} - (\text{floor\_y} - \text{fire\_height})$ and default $\text{fire\_height} = 65\text{ px}$, covering both the eruption above ground and the full pit depth below so the agent cannot pass underneath.
+\end{itemize}
+
+\paragraph{Ballistic Projectiles (\texttt{WillOWisp}).}
+Unlike the top-left-anchored entities above, \texttt{WillOWisp} is anchored at its center $(x, y)$ with radius $r = 6.0\text{ px}$ and exposes a centered $12 \times 12\text{ px}$ AABB via \texttt{rect} $= (x - r,\; y - r,\; 2r,\; 2r)$ (\autoref{fig:wisp_mechanics}). Its \texttt{update(pits, floor\_y, canvas\_height)} method governs a two-stage trajectory:
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_wisp_mechanics.png}
+\caption{\texttt{WillOWisp} projectile mechanics: (a) center-anchored AABB geometry and two-stage ballistic update (solid-ground rolling versus pit fall-through), and (b) corresponding in-game airborne and ground-rolling visuals rendered by \texttt{GameRenderer}.}
+\label{fig:wisp_mechanics}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Airborne Ballistic Arc (\texttt{is\_grounded = False})}: Each tick advances position by $(v_x, v_y)$ and applies lightweight gravity ($g = 0.28\text{ px/tick}^2$) until $y + r \ge \text{floor\_y}$.
+    \item \textbf{Ground Roll vs.\ Pit Drop}: Upon reaching $\text{floor\_y}$, if $x$ lies over any open \texttt{Pit} ($x_{\text{start}} < x < x_{\text{end}}$), the projectile continues falling and sets \texttt{is\_alive = False} once $y > \text{canvas\_height} + r$. Over solid ground, it snaps to $y = \text{floor\_y} - r$ with $v_y = 0$, sets \texttt{is\_grounded = True}, and rolls horizontally with exponential damping ($v_x \leftarrow 0.92\,v_x$) for \texttt{roll\_ticks} $= 35$ ticks before despawning.
+\end{itemize}
+
+\paragraph{Ambush Ground Monster Base (\texttt{GraveMonster}).}
+Ground-based ambush adversaries inherit from \texttt{GraveMonster} ($24 \times 32\text{ px}$ AABB with \texttt{rect}, \texttt{right}, \texttt{bottom}, gravity $g = 0.4$, and leap impulse $v_{\text{leap},y} = -7.5$), which decouples shared lifecycle control from subclass pursuit via a Template Method hook. As illustrated in \autoref{fig:monster_base}(a), \texttt{update(player\_x, floor\_y, pits)} drives every monster through three distinct lifecycle states (\texttt{GraveMonsterState}):
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_monster_base.png}
+\caption{Shared \texttt{GraveMonster} base logic in \texttt{env/entities.py}: (a) three-state lifecycle FSM and (b) autonomous ballistic pit-vaulting geometry.}
+\label{fig:monster_base}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{\texttt{DORMANT} ($0$)}: The monster waits motionlessly inside its tomb with $(v_x, v_y) = (0, 0)$, polling horizontal proximity $|\text{player\_x} - x| \le \text{trigger\_dist}$ ($170\text{ px}$ default) each tick until the player enters ambush range.
+    \item \textbf{\texttt{EMERGING} ($1$)}: Once triggered, the monster rises vertically out of the ground via $y \leftarrow y - \text{emerge\_speed}$ ($1.6\text{ px/tick}$) with no horizontal chase yet, giving the agent a brief reaction window until reaching the standing elevation $y \le \text{stand\_y} = y_{\text{surface}} - h$.
+    \item \textbf{\texttt{ACTIVE} ($2$)}: Locked onto $\text{stand\_y}$, the monster delegates per-tick locomotion to the subclass override \texttt{update\_pursuit(player\_x, floor\_y, pits)} and despawns (\texttt{is\_alive = False}) once its trailing edge exits the left boundary ($\text{right} \le 0$).
+\end{itemize}
+
+During active ground pursuit, open \texttt{Pit} chasms would otherwise trap or eliminate pursuing monsters before they can pressure the player. To sustain pursuit across gaps of arbitrary width, \autoref{fig:monster_base}(b) illustrates the shared chasm-vaulting mechanism: once \texttt{\_get\_upcoming\_pit()} detects a pit within the subclass lookahead distance, \texttt{\_vault\_pit()} (Listing~\ref{lst:vault_pit}) computes the exact ballistic launch pair $(v_x, v_y)$ from the horizontal span $d_{\text{leap}} = x - x_{\text{target}}$ so the parabolic arc carries the monster from the right bank cleanly onto \texttt{target\_x} on the left bank:
+\begin{equation}
+x_{\text{target}} = x_{\text{start}} - w - 15, \quad t_{\text{air}} = \frac{2\,|v_{\text{leap},y}|}{g}, \quad v_x = -\frac{x - x_{\text{target}}}{t_{\text{air}}}, \quad v_y = v_{\text{leap},y}.
+\end{equation}
+\begin{lstlisting}[caption={Ballistic pit-vaulting calculation in \texttt{GraveMonster.\_vault\_pit()} (\texttt{env/entities.py}).},label={lst:vault_pit}]
+def _vault_pit(self, pit: Pit) -> None:
+    target_x = pit.x_start - self.width - 15.0
+    leap_dist = self.x - target_x
+    air_time = 2.0 * abs(self.leap_force_y) / self.gravity
+    self.vx = -(leap_dist / air_time)
+    self.vy = self.leap_force_y
+\end{lstlisting}
+Here, subtracting the hitbox width $w$ plus a $15\text{ px}$ clearance buffer from $x_{\text{start}}$ ensures the monster's trailing edge ($\text{right} = x + w$) lands completely clear of the pit rim. Because takeoff and landing occur at the same ground elevation $\text{stand\_y}$ under constant vertical acceleration $g = 0.4$, the total flight duration is symmetric ($t_{\text{air}} = 2|v_{\text{leap},y}|/g = 37.5\text{ ticks}$ for $v_{\text{leap},y} = -7.5$). Dividing $d_{\text{leap}}$ by $t_{\text{air}}$ (negated for leftward motion) yields the exact horizontal velocity $v_x$ paired with fixed $v_y = v_{\text{leap},y}$, adapting automatically to any procedurally generated pit width without hardcoding jump speeds.
+
+\paragraph{Accelerating Sprinter (\texttt{QuyNhapTrang}).}
+Overrides \texttt{update\_pursuit()} with two distinct movement regimes illustrated in \autoref{fig:quynhaptrang}(a), with the corresponding in-game stages (emerging from the grave, vaulting a chasm during pursuit, and patrolling an elevated platform) shown in \autoref{fig:quynhaptrang}(b):
+\begin{itemize}
+    \item \textbf{Ground Pursuit Mode}: When grounded, increments leftward speed each tick as $v \leftarrow \min(v_{\max},\; v + a)$ from $\text{base\_speed} = 1.4$ by $\text{acceleration} = 0.1$ up to $\text{max\_speed} = 5.2\text{ px/tick}$ (surpassing the player's $4.0\text{ px/tick}$ walk speed). Before advancing, it checks for upcoming chasms using a velocity-scaled lookahead $d_{\text{look}} = 15 + 5v$ and calls \texttt{\_vault\_pit()} whenever a pit enters range.
+    \item \textbf{Elevated Platform Sentry Mode}: When spawned on top of an elevated obstacle (\texttt{platform\_y} with \texttt{patrol\_min\_x} and \texttt{patrol\_max\_x} defined), \texttt{QuyNhapTrang} remains on the obstacle surface ($y = \text{stand\_y}$) instead of dropping to the ground below. It paces back and forth between the left and right edges at constant speed $v_x = \text{facing\_dir} \cdot \text{base\_speed}$ ($1.4\text{ px/tick}$), clamping its position and reversing \texttt{facing\_dir} upon reaching either edge.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_quynhaptrang.png}
+\caption{\texttt{QuyNhapTrang} specialization in \texttt{env/entities.py}: (a) ground pursuit and elevated platform sentry logic in \texttt{update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting pursuit, and platform patrol.}
+\label{fig:quynhaptrang}
+\end{figure}
+
+\paragraph{Rhythmic Hopper (\texttt{CuongThi}).}
+Overrides \texttt{update\_pursuit()} with an intermittent pause-and-hop cycle integrated under $g = 0.4$ (\autoref{fig:cuongthi}(a)), with the corresponding in-game stages (grave emergence, pit-vaulting hop, and elevated platform hopping) shown in \autoref{fig:cuongthi}(b):
+\begin{itemize}
+    \item \textbf{Ground Pursuit Mode}: Remains stationary on $\text{stand\_y}$ for \texttt{pause\_duration} $= 18$ ticks, then scans $40\text{ px}$ ahead for chasms: if a pit is detected, it triggers \texttt{\_vault\_pit()}; otherwise it executes a fixed leftward hop ($\text{hop\_speed\_x} = 2.4$, $\text{hop\_force\_y} = -5.5$) until landing back on $\text{stand\_y}$.
+    \item \textbf{Elevated Platform Sentry Mode}: When spawned on top of an elevated obstacle (\texttt{platform\_y} with \texttt{patrol\_min\_x} and \texttt{patrol\_max\_x} defined), \texttt{CuongThi} likewise stays on the obstacle rather than falling off onto the ground below, hopping back and forth across its top surface. After each $18$-tick pause on the platform, it checks whether it is within $6\text{ px}$ of the edge it is facing (\texttt{patrol\_min\_x} when facing left, or \texttt{patrol\_max\_x} when facing right); if so, it turns around by flipping \texttt{facing\_dir} before launching the next hop ($v_x = \text{facing\_dir} \cdot 2.4$, $v_y = -5.5$) and lands back on $\text{stand\_y}$.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_cuongthi.png}
+\caption{\texttt{CuongThi} specialization in \texttt{env/entities.py}: (a) ground hopping and elevated platform sentry logic in \texttt{update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting hops, and platform hopping.}
+\label{fig:cuongthi}
+\end{figure}
+
+\paragraph{Polymorphic Aerial Adversaries (\texttt{Ghost}, \texttt{LaserGhost}, \texttt{WispGhost}).}
+Airborne enemies share a base \texttt{Ghost} dataclass ($24 \times 28\text{ px}$ AABB with \texttt{rect}, \texttt{right}, and \texttt{bottom}) and extend it via inheritance rather than boolean flags (\autoref{fig:ghost_mechanics}):
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_ghost_mechanics.png}
+\caption{Polymorphic \texttt{Ghost} hierarchy in \texttt{env/entities.py} (left: logic geometry; right: in-game visuals rendered by \texttt{GameRenderer}): (a1)--(a2) base \texttt{Ghost} patrol and sinusoidal hovering; (b1)--(b2) \texttt{LaserGhost} beam rotation and sweep geometry; (c1)--(c2) \texttt{WispGhost} $140$-tick casting cycle with dual parabolic arcs.}
+\label{fig:ghost_mechanics}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Base Patrol and Sinusoidal Hovering (\texttt{Ghost})}: Each tick, \texttt{update()} shifts $x$ by \texttt{speed}, clamping and reversing horizontal direction whenever $x \le \text{patrol\_min\_x}$ or $\text{right} \ge \text{patrol\_max\_x}$. Simultaneously, vertical elevation oscillates smoothly as $y = y_0 + A \sin(\phi)$, where $\phi$ advances by \texttt{float\_speed} modulo $2\pi$ and $A = \text{float\_amplitude}$ ($8.0\text{ px}$ default). Calling \texttt{reset()} restores initial coordinates, speed sign, and $\phi = 0$.
+    \item \textbf{Rotating and Sweeping Eye Beams (\texttt{LaserGhost})}: Extends \texttt{Ghost} with \texttt{get\_laser\_segment(step\_count)}, emitting a lethal line segment of reach $\text{laser\_length} = 90\text{ px}$ from the eye origin $(x + w/2,\; y + 0.4h)$ to $(x_e + L\cos\theta,\; y_e + L\sin\theta)$. When \texttt{laser\_sweep\_amplitude} $= 0$, the angle rotates continuously over $360^\circ$ ($\theta = (\theta_0 + t\,\omega) \bmod 2\pi$); when positive, it oscillates as a sinusoidal searchlight ($\theta = \theta_0 + A_{\text{sweep}}\sin(t\,\omega)$).
+    \item \textbf{Periodic Projectile Casting (\texttt{WispGhost})}: Extends \texttt{Ghost} with a deterministic casting cycle (\texttt{wisp\_cycle} $= 140$ ticks, shifted by \texttt{wisp\_offset}). During the final $25$ ticks before release, \texttt{is\_charging\_wisp()} returns \texttt{True} to telegraph the upcoming shot; at cycle completion, \texttt{can\_cast\_wisp()} triggers \texttt{WillOWisp} spawning via \texttt{get\_wisp\_launch\_params()}. Launches originate from the leading edge $(x + w \text{ or } x,\; y + 0.55h)$ along the ghost's facing direction and select either a high parabolic arc ($|v_x| = 1.8,\; v_y = -6.4$, passable by crouching beneath) or a fast low arc ($|v_x| = 3.4,\; v_y = -3.2$, requiring a jump) according to \texttt{wisp\_mode} (\texttt{"alternating"}, \texttt{"high"}, or \texttt{"low"}).
+\end{itemize}
+
+\subsubsection{Game State Space and Environment Contract}
+\label{subsubsec:state_space}
+
+To decouple physics simulation from learning and search algorithms, \texttt{core/base\_env.py} defines the abstract \texttt{BaseEnvironment} contract (\texttt{reset()}, \texttt{step(action)}, \texttt{render()}, \texttt{close()}) together with three shared data structures: the continuous local-vision observation \texttt{RawState} (\autoref{tab:raw_state_schema}), the discrete control interface \texttt{Action}, and the transition outcome record \texttt{GameEvents}.
+
+\begin{table}[H]
+\caption{Complete 40-field \texttt{RawState} observation schema in \texttt{core/base\_env.py}, aligned with panels (a)--(g) of \autoref{fig:raw_state}. Absent upcoming hazards use a $-1.0$ distance sentinel.}
+\label{tab:raw_state_schema}
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Group} & \textbf{\texttt{RawState} Fields} & \textbf{Physical Meaning \& Value to Q-Learning} \\
+\midrule
+\textbf{(a) Player \& Obstacle} & \texttt{player\_x}, \texttt{player\_y}, \texttt{velocity\_x}, \texttt{velocity\_y}, \texttt{is\_grounded}, \texttt{can\_double\_jump}, \texttt{is\_crouching}; \texttt{dist\_to\_obstacle}, \texttt{obstacle\_height} & Encodes momentum, jump readiness, and crouch posture alongside nearest block distance and height to distinguish walk, jump, and double-jump decisions. \\
+\addlinespace[2pt]
+\textbf{(b) Pit \& Fire Timing} & \texttt{dist\_to\_pit}, \texttt{pit\_width}, \texttt{pit\_fire\_state}, \texttt{pit\_fire\_cycle}, \texttt{pit\_fire\_countdown} & Captures chasm span and $100$-tick flame phase ($0$/$1$/$2$) plus ticks until phase change so agents time safe leaps over erupting pits. \\
+\addlinespace[2pt]
+\textbf{(c) Base Ghost} & \texttt{dist\_to\_ghost}, \texttt{ghost\_y}, \texttt{ghost\_vx}, \texttt{ghost\_vy} & Tracks horizontal distance, altitude (jump-over vs.\ walk-under), and approach direction of patrolling ghosts. \\
+\addlinespace[2pt]
+\textbf{(d) LaserGhost} & \texttt{dist\_to\_laser}, \texttt{laser\_angle}, \texttt{laser\_rot\_speed}, \texttt{laser\_is\_blocking} & Reports ahead-only beam proximity, angle $\theta \in [0, 2\pi)$, rotation direction, and path-blocking flag to separate safe windows from ground sweeps. \\
+\addlinespace[2pt]
+\textbf{(e) Wisp \& WispGhost} & \texttt{dist\_to\_wisp}, \texttt{wisp\_dir}, \texttt{wisp\_y}, \texttt{wisp\_vx}, \texttt{wisp\_vy}, \texttt{wisp\_is\_grounded}, \texttt{wisp\_charging}, \texttt{wisp\_ghost\_charging} & Distinguishes incoming vs.\ chasing wisps (\texttt{wisp\_dir} $\in \{-1, 0, 1\}$), airborne vs.\ rolling states, and $25$-tick pre-cast charging telegraphs (with alias). \\
+\addlinespace[2pt]
+\textbf{(f) GraveMonster} & \texttt{dist\_to\_monster}, \texttt{monster\_y}, \texttt{monster\_state}, \texttt{monster\_vx}, \texttt{monster\_vy}, \texttt{monster\_is\_grounded}, \texttt{dist\_to\_monster\_trigger}, \texttt{monster\_type} & Exposes FSM state ($0$/$1$/$2$), sprint vs.\ hop airborne status, monster class, and dormant trigger proximity for proactive ambush evasion. \\
+\addlinespace[2pt]
+\textbf{(g) Item \& Goal} & \texttt{dist\_to\_item}, \texttt{dist\_to\_goal} & Guides bonus collection and supplies the remaining horizontal goal distance used by the Weighted A* heuristic $h(n)$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Continuous Local-Vision State Space (\texttt{RawState}).}
+We define \texttt{RawState} as a fixed-dimension continuous snapshot $\mathbf{s}_{\text{raw}}$ summarizing player kinematics and the nearest upcoming hazards relative to the player across seven entity groups (\autoref{fig:raw_state}(a)--(g) and \autoref{tab:raw_state_schema}), using a $-1.0$ sentinel whenever no entity of a given type lies ahead.
+\begin{itemize}
+    \item \textbf{Why it is needed}: Exposing absolute world coordinates of all obstacles and adversaries produces an unbounded, map-specific representation that fails to generalize when procedural seeds change. Measuring egocentric distances, velocities, and timing telegraphs (\texttt{pit\_fire\_countdown}, \texttt{laser\_angle}, \texttt{wisp\_charging}, \texttt{dist\_to\_monster\_trigger}) makes observations spatially invariant across level layouts.
+    \item \textbf{Role in Q-Learning}: \texttt{RawState} acts as the structured input to \texttt{MarioStateDiscretizer} (Section~\ref{sec:approach}), which quantizes these continuous relative features into a compact discrete tuple so Q-values learned on one seed transfer directly to unseen maps. Simultaneously, \texttt{dist\_to\_goal} supplies the heuristic term $h(n)$ for \texttt{AStarPlanner}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_raw_state.png}
+\caption{Local-vision \texttt{RawState} feature groups defined in \texttt{core/base\_env.py}: (a)--(g) egocentric proximity, altitude, and telegraph measurements extracted relative to \texttt{Player} across all entity classes.}
+\label{fig:raw_state}
+\end{figure}
+
+\paragraph{Discrete Action Space (\texttt{Action}).}
+Formally, the control space is defined as the six-element discrete set $\mathcal{A} = \{0, 1, 2, 3, 4, 5\}$ corresponding to \texttt{STAY} ($0$), \texttt{LEFT} ($1$), \texttt{JUMP} ($2$), \texttt{RIGHT} ($3$), \texttt{RIGHT\_JUMP} ($4$), and \texttt{CROUCH} ($5$). Rather than adding a separate double-jump action ID, \texttt{JUMP} and \texttt{RIGHT\_JUMP} automatically execute a mid-air second jump whenever \texttt{can\_double\_jump} is \texttt{True}.
+\begin{itemize}
+    \item \textbf{Why it is needed}: Continuous keyboard combinations are intractable for tabular RL; consolidating locomotion, forward leaps, mid-air recovery, and low-hitbox crouching into $|\mathcal{A}| = 6$ atomic primitives provides full maneuverability across Levels~1--8 without redundant action combinations.
+    \item \textbf{Role in Q-Learning}: Keeping $|\mathcal{A}| = 6$ bounds the action dimension of the lookup table $Q(s, a)$ to six entries per discrete state, accelerating $\epsilon$-greedy exploration and Bellman convergence while also keeping the branching factor of \texttt{AStarPlanner} small.
+\end{itemize}
+
+\paragraph{Decoupled Step Events (\texttt{GameEvents}).}
+Each \texttt{step(action)} transition returns a \texttt{GameEvents} dataclass summarizing purely physical outcomes for that tick: horizontal progress (\texttt{dx}), victory (\texttt{reached\_goal}), bonus pickup (\texttt{collected\_item}), non-lethal obstacle contact (\texttt{hit\_obstacle}), and six lethal hazard flags (\texttt{fell\_in\_pit}, \texttt{hit\_ghost}, \texttt{hit\_fire}, \texttt{hit\_laser}, \texttt{hit\_wisp}, \texttt{hit\_monster}) aggregated by the \texttt{is\_death} property.
+\begin{itemize}
+    \item \textbf{Why it is needed}: Hardcoding scalar rewards directly inside the physics engine couples simulation dynamics to a single reward formula, forcing code edits whenever reward weights change and risking unintended side effects on environment behavior.
+    \item \textbf{Role in Q-Learning \& Reward Shaping}: \texttt{GameEvents} serves as the direct input to \texttt{BaseRewardStrategy.compute(...)}, enabling plug-and-play swapping of Sparse, Dense, and Balanced reward profiles without modifying \texttt{GameEnvironment}. By exposing granular event signals (forward displacement \texttt{dx}, item collection, obstacle bumps, and distinct death causes), it lets the reward function shape per-tick feedback precisely to guide Bellman updates in $Q(s, a)$ while also powering per-hazard failure telemetry during evaluation.
+\end{itemize}
+
+\subsubsection{Game Environment Core Logics}
+\label{subsubsec:game_env}
+
+Implementing \texttt{BaseEnvironment}, \texttt{GameEnvironment} in \texttt{env/game\_env.py} executes pure deterministic physics, collision detection, and local-vision observation extraction with zero rendering overhead unless \texttt{render()} is explicitly invoked (bridging to the lazy-initialized \texttt{GameRenderer} described next).
+
+\paragraph{Episode Initialization (\texttt{reset()}).}
+At the start of every training episode or planner verification pass, \texttt{reset()} restores \texttt{Player} to $(\text{start\_x} = 50.0,\; \text{start\_y} = \text{floor\_y} - 32.0)$, invokes \texttt{reset()} on every \texttt{Ghost}, \texttt{GraveMonster}, and \texttt{WarmthItem}, clears all transient \texttt{WillOWisp} projectiles, resets \texttt{step\_count} $= 0$, and returns the initial \texttt{\_get\_raw\_state()}. Because every entity update is deterministic, identical action sequences reproduce bit-for-bit identical trajectories across RL evaluation and A* replays.
+
+\paragraph{Deterministic Tick Pipeline (\texttt{step(action)}).}
+Each call to \texttt{step(action)} increments \texttt{step\_count} and executes four strictly ordered stages (\autoref{fig:step_pipeline}(a)) so that horizontal and vertical constraints never interfere with one another:
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_step_pipeline.png}
+\caption{Core physics architecture of \texttt{GameEnvironment.step(action)} in \texttt{env/game\_env.py}: (a) four-stage deterministic tick pipeline; (b) axis-separated crouch-slide transition ($32\text{ px} \rightarrow 18\text{ px}$) with virtual standing-box low-ceiling guard; (c) pit-wall horizontal confinement and \texttt{old\_bottom <= floor\_y} floor guard.}
+\label{fig:step_pipeline}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Stage 1 --- X-Axis Kinematics, Crouch-Slide \& Low-Ceiling Guard}: Before applying horizontal motion, the engine tests a virtual standing bounding box against all \texttt{Obstacle} instances to set \texttt{has\_low\_ceiling} (\autoref{fig:step_pipeline}(b)). Pressing \texttt{CROUCH} while grounded---or remaining beneath a low ceiling---shrinks the player hitbox from $32\text{ px}$ to $18\text{ px}$ (\texttt{y += 14}). Initiating a crouch while moving launches a momentum slide at $\text{SLIDE\_INITIAL\_SPEED} = 6.8\text{ px/tick}$ damped by $\text{SLIDE\_FRICTION} = 0.90$ per tick; inside a low tunnel, holding \texttt{LEFT} or \texttt{RIGHT} maintains at least $\text{SLIDE\_MIN\_CRAWL\_SPEED} = 2.5\text{ px/tick}$ so the agent can traverse narrow passages without standing up into the ceiling. Standing outdoors restores $32\text{ px}$ height and moves at $\text{WALK\_SPEED} = 4.0\text{ px/tick}$. After advancing $x \leftarrow x + v_x$ and clamping $x \ge 0$, any horizontal \texttt{Obstacle} overlap sets \texttt{events.hit\_obstacle = True} and snaps the player flush against the obstacle's left or right edge with $v_x = 0$.
+    \item \textbf{Stage 2 --- Y-Axis Kinematics, Double Jump \& Pit-Wall Confinement}: If \texttt{action} is \texttt{JUMP} or \texttt{RIGHT\_JUMP} while upright, a grounded player launches with $\text{JUMP\_FORCE} = -13.0\text{ px/tick}$ and enables \texttt{can\_double\_jump = True}; an airborne player with \texttt{can\_double\_jump = True} executes a mid-air second jump at $0.75 \times \text{JUMP\_FORCE} = -9.75\text{ px/tick}$ and consumes the charge. Gravity ($\text{GRAVITY} = 0.8\text{ px/tick}^2$) is integrated next, followed by top/bottom \texttt{Obstacle} landing resolution and solid-floor landing guarded by \texttt{not over\_pit and old\_bottom <= floor\_y}. Walking off a ledge (\texttt{was\_grounded and not is\_grounded}) also enables \texttt{can\_double\_jump}. Crucially, whenever \texttt{player.bottom > floor\_y}, \texttt{\_resolve\_pit\_wall\_collisions()} (\autoref{fig:step_pipeline}(c)) confines the falling player horizontally within $[\text{pit.x\_start},\; \text{pit.x\_end}]$ with $v_x = 0$, preventing sideways clipping into underground soil or snapping back onto the floor rim.
+    \item \textbf{Stage 3 --- Dynamic Entity Updates \& Pickups}: Every \texttt{Ghost} executes \texttt{update()} (with \texttt{WispGhost} spawning a \texttt{WillOWisp} whenever \texttt{can\_cast\_wisp(step\_count)} fires), active \texttt{WillOWisp}s advance and prune dead instances, \texttt{GraveMonster}s step through their three-state FSM, and uncollected \texttt{WarmthItem}s overlapping the player set \texttt{events.collected\_item = True}.
+    \item \textbf{Stage 4 --- Hazard Collisions, Termination \& State Extraction}: The engine records \texttt{events.dx}, evaluates lethal overlaps against ghosts, active pit flames, rotating laser beams, wisps, emerging/active monsters, and chasm falls ($y > \text{canvas\_height}$) via an ordered \texttt{if/elif} chain (bypassed with a bounce-back rescue when \texttt{god\_mode} is enabled for manual playtesting), checks \texttt{goal.is\_reached(player)} and \texttt{step\_count >= max\_steps}, and returns \texttt{(\_get\_raw\_state(), events, done)}.
+\end{enumerate}
+
+\paragraph{Collision Detection Primitives.}
+All spatial interactions rely on two pure geometric helpers (\autoref{fig:collision_primitives} and Listing~\ref{lst:collision_primitives}):
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_collision_primitives.png}
+\caption{Geometric collision primitives in \texttt{env/game\_env.py}: (a) $O(1)$ AABB-to-AABB overlap test (\texttt{\_rects\_overlap}); (b) three-tier 2D segment-vs-AABB intersection (\texttt{\_segment\_intersects\_rect}) using fast bounding-box rejection, endpoint containment, and 4-edge \texttt{ccw()} orientation tests for \texttt{LaserGhost} beams.}
+\label{fig:collision_primitives}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{AABB-to-AABB Overlap (\texttt{\_rects\_overlap})}: Tests two axis-aligned rectangles $r_1 = (x_1, y_1, w_1, h_1)$ and $r_2 = (x_2, y_2, w_2, h_2)$ in $O(1)$ time via four strict inequalities (\autoref{fig:collision_primitives}(a)). It handles solid obstacle resolution, item pickups, pit flame columns, ghosts, wisps, and grave monsters.
+    \item \textbf{2D Line-Segment vs.\ AABB (\texttt{\_segment\_intersects\_rect})}: Because \texttt{LaserGhost} emits an arbitrarily angled beam segment $\overline{p_1 p_2}$ that cannot be approximated accurately by an axis-aligned box, \texttt{\_segment\_intersects\_rect()} performs an exact three-tier test (\autoref{fig:collision_primitives}(b)): (i) a fast bounding-box rejection comparing $\overline{p_1 p_2}$'s envelope against the player rectangle, (ii) an endpoint-containment check for $p_1$ or $p_2$ inside the box, and (iii) exact segment-edge intersection against all four box edges using Counter-Clockwise (\texttt{ccw}) orientation predicates.
+\end{itemize}
+
+\begin{lstlisting}[float=!ht,caption={AABB overlap and 2D laser segment-vs-AABB collision primitives in \texttt{GameEnvironment} (\texttt{env/game\_env.py}).},label={lst:collision_primitives}]
+@staticmethod
+def _rects_overlap(r1, r2) -> bool:
+    x1, y1, w1, h1 = r1; x2, y2, w2, h2 = r2
+    return (x1 < x2 + w2) and (x1 + w1 > x2) and (y1 < y2 + h2) and (y1 + h1 > y2)
+
+@staticmethod
+def _segment_intersects_rect(seg, rect) -> bool:
+    if seg is None: return False
+    (x1, y1), (x2, y2) = seg
+    rx, ry, rw, rh = rect
+    r_right, r_bottom = rx + rw, ry + rh
+    if (max(x1, x2) < rx or min(x1, x2) > r_right
+            or max(y1, y2) < ry or min(y1, y2) > r_bottom):
+        return False  # Fast bounding-box rejection
+    if ((rx <= x1 <= r_right and ry <= y1 <= r_bottom)
+            or (rx <= x2 <= r_right and ry <= y2 <= r_bottom)):
+        return True   # Endpoint inside rectangle
+    def ccw(A, B, C):
+        return (C[1] - A[1]) * (B[0] - A[0]) > (B[1] - A[1]) * (C[0] - A[0])
+    def intersect(A, B, C, D):
+        return ccw(A, C, D) != ccw(B, C, D) and ccw(A, B, C) != ccw(A, B, D)
+    p1, p2 = (x1, y1), (x2, y2)
+    return (intersect(p1, p2, (rx, ry), (r_right, ry))
+         or intersect(p1, p2, (r_right, ry), (r_right, r_bottom))
+         or intersect(p1, p2, (rx, r_bottom), (r_right, r_bottom))
+         or intersect(p1, p2, (rx, ry), (rx, r_bottom)))
+\end{lstlisting}
+
+\paragraph{Local-Vision Observation Extraction (\texttt{\_get\_raw\_state()}).}
+At the end of every \texttt{reset()} and \texttt{step()}, \texttt{\_get\_raw\_state()} scans each entity collection using ahead-only spatial filtering (\texttt{entity.right > player.x}) to select the nearest upcoming obstacle, pit, ghost, active laser, wisp, emerging/active monster, dormant grave trigger, and uncollected warmth item, populating all $40$ fields of \texttt{RawState} (\autoref{tab:raw_state_schema}) with a $-1.0$ sentinel when none is ahead. Notably, it computes the exact analytical vertical velocity of hovering ghosts via $v_{y,\text{ghost}} = A \cdot \text{float\_speed} \cdot \cos(\phi)$, tracks both incoming (\texttt{wisp\_dir = 1}) and chasing-from-behind (\texttt{wisp\_dir = -1}, $v_x > 0$) wisps, and flags \texttt{laser\_is\_blocking} whenever an ahead beam sweeps within $48\text{ px}$ of \texttt{floor\_y}.
+
+\subsubsection{Weighted A* Search Baseline}
+\label{subsubsec:astar}
+
+To audit level solvability independently of RL training and provide an optimal-style reference trajectory, \texttt{core/base\_planner.py} defines a model-agnostic \texttt{BasePlanner} interface (\texttt{solve(env\_factory) -> TrajectoryResult}), implemented by \texttt{AStarPlanner} in \texttt{planner/astar\_solver.py} (\autoref{fig:astar_flow}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_astar_flow.png}
+\caption{Forward Weighted A* search loop in \texttt{AStarPlanner.solve()} (\texttt{planner/astar\_solver.py}) over a deterministic \texttt{BaseEnvironment}.}
+\label{fig:astar_flow}
+\end{figure}
+
+Starting from \texttt{env\_factory().reset()}, \texttt{AStarPlanner.solve()} maintains a \texttt{heapq} min-heap prioritizing nodes by:
+\begin{equation}
+f(n) = g(n) + w \cdot h(n), \quad w = 1.5, \quad h(n) = \frac{\max(0,\; \text{dist\_to\_goal})}{4.0},
+\end{equation}
+where $g(n)$ is the elapsed tick count and $h(n)$ estimates the minimum remaining ticks at \texttt{WALK\_SPEED} $= 4.0\text{ px/tick}$ (inflated by $w = 1.5$ to trade strict optimality for faster forward convergence within \texttt{max\_expansions} $= 20{,}000$). At each iteration, the planner pops the minimum-$f$ node, clones its deterministic simulator via \texttt{copy.deepcopy(current\_env)}, and expands all six discrete actions (\texttt{RIGHT}, \texttt{RIGHT\_JUMP}, \texttt{JUMP}, \texttt{CROUCH}, \texttt{STAY}, \texttt{LEFT}):
+\begin{itemize}
+    \item \textbf{Goal Reached (\texttt{events.reached\_goal})}: Immediately replays the winning action tuple on a fresh \texttt{env\_factory()} instance via \texttt{\_build\_trajectory()} to confirm determinism and return a verified \texttt{TrajectoryResult} (\texttt{solved}, \texttt{total\_steps}, \texttt{actions}, and \texttt{steps: List[TrajectoryStep]}).
+    \item \textbf{Dead / Timeout (\texttt{done})}: Discards terminal non-goal branches immediately.
+    \item \textbf{Safe \& Unvisited}: Computes a lightly discretized duplicate-pruning key \texttt{\_state\_key(s, step\_count)} $= (\lfloor x/4 \rfloor,\allowbreak\; \lfloor y/4 \rfloor,\allowbreak\; \text{round}(v_x, 1),\allowbreak\; \text{round}(v_y, 1),\allowbreak\; \text{is\_grounded},\allowbreak\; \text{can\_double\_jump},\allowbreak\; \lfloor t/2 \rfloor)$; unseen states are inserted into \texttt{visited} and pushed onto the priority queue with a monotonic tie-breaker.
+\end{itemize}
+
+\subsection{User Interface, Cultural Rendering, and Execution Modes}
+\label{subsec:ui_renderer}
+
+\paragraph{Modular Rendering Pipeline (\texttt{GameRenderer}).}
+All visualization is encapsulated in \texttt{env/game\_renderer.py} and attached to \texttt{GameEnvironment} via lazy initialization, ensuring zero Pygame overhead during headless training and search. When active, \texttt{render(env)} draws onto a resolution-independent $800 \times 400$ internal canvas scaled via \texttt{pygame.transform.scale} to a $1400 \times 700$ display window at $60\text{ FPS}$. Horizontal scrolling tracks the player via $\text{camera\_x} = \max(0,\; \text{player.x} - 0.3\,W)$, applying $O(k)$ viewport culling so only visible terrain and entities are drawn, while \texttt{\_get\_sky\_surface()} caches data-driven atmospheric backgrounds (\texttt{SKY\_CONFIGS\_BY\_LEVEL}) progressing across Levels~1--8 from starry navy skies to dithered purple twilight and an awakened Blood Moon eye. Rather than using external sprite sheets, each entity class maps to a dedicated procedural pixel-art routine---\texttt{\_draw\_player()} with dynamic forward illumination (\texttt{\_draw\_lantern\_light()}), \texttt{\_draw\_tombstone()} (dispatching Buddhist, Catholic, pillar, platform, and tablet styles), \texttt{\_draw\_ghost()} (base, \texttt{LaserGhost}, and \texttt{WispGhost}), \texttt{\_draw\_wisp()}, \texttt{\_draw\_grave\_monster()}, \texttt{\_draw\_item()}, \texttt{\_draw\_home()}, \texttt{\_draw\_hud()}, and event-pumped end-of-episode banners (\texttt{show\_overlay()}, \texttt{show\_game\_over()}).
+
+\paragraph{Vietnamese Cultural and Folklore Visual Design.}
+To give the platformer a cohesive cultural identity, every visual asset rendered by \texttt{GameRenderer} translates traditional Vietnamese architecture, attire, and folklore into procedural pixel art (\autoref{fig:cultural_design}):
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/fig_cultural_design.png}
+\caption{Cultural visual mapping in \texttt{GameRenderer} (\texttt{env/game\_renderer.py}): real-world Vietnamese attire, architecture, astronomical, and folklore references~\cite{pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts} (left) paired with their corresponding procedural pixel-art sprites (right).}
+\label{fig:cultural_design}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Traditional Attire \& Hoi An Lantern (\texttt{Player})}: The protagonist \textit{Hoa} wears a blue Vietnamese \textit{Ao Dai} and \textit{Khan Dong} symbolizing cultural pride and resilience~\cite{pinterest_aodai}, carrying a glowing Hoi An lantern~\cite{tripgourmets_hoian} that projects a warm radial light cone ahead (\autoref{fig:cultural_design}(a)).
+    \item \textbf{Khue Van Cac (\texttt{GoalFlag})}: The finish-line sanctuary is modeled on \textit{Khue Van Cac} (Pavilion of the Constellation of Literature) inside Hanoi's Temple of Literature (\textit{Van Mieu -- Quoc Tu Giam}), the official symbol of Hanoi in classical Nguyen-dynasty architecture representing knowledge and studiousness~\cite{pinterest_khuevancac} (\autoref{fig:cultural_design}(b)).
+    \item \textbf{Sacred Architecture \& Blood Moon (\texttt{Obstacle}, Sky)}: Static obstacles draw directly from Vietnamese Buddhist arched stone tombs~\cite{damynghequangtrung_tomb}, Catholic cross gravestones~\cite{pinterest_catholic_tomb}, and carved Ninh Binh stone cemetery pillars and railings~\cite{modadepninhbinh_gate} (\autoref{fig:cultural_design}(c)), set beneath a total lunar eclipse Blood Moon~\cite{vietnamnet_bloodmoon} that awakens in higher levels (\autoref{fig:cultural_design}(d)).
+    \item \textbf{Folklore Spirits -- \textit{Ma Tranh} (\texttt{Ghost} Hierarchy)}: Aerial spirits draw from Muong folklore (Thanh Hoa), in which a tiger that preys on $100$ humans transforms into a demon whose victims' enslaved souls (\textit{Ma Tranh}) wander the night wilderness to lure travelers into danger~\cite{thesmartlocal_vn_ghosts} (\autoref{fig:cultural_design}(e)).
+    \item \textbf{\textit{Quy Nhap Trang} (\texttt{QuyNhapTrang})}: Inspired by the Vietnamese legend of an evil spirit possessing a corpse---traditionally triggered when a black cat leaps over it---causing the body to bolt upright and pursue the living, alongside the modern scientific explanation of a post-mortem muscular reflex induced by static electricity from cat fur~\cite{thesmartlocal_vn_ghosts} (\autoref{fig:cultural_design}(f)).
+    \item \textbf{Garlic / \textit{Toi ta} (\texttt{WarmthItem})}: Collectible garlic bulbs reflect both traditional folklore (strong \textit{Yang} energy warding off evil spirits and cold graveyard air) and scientific grounding (natural antibacterial compounds protecting travelers against damp night chills).
+\end{itemize}
+
+\paragraph{Execution Modes.}
+The application provides two runtime modes:
+\begin{itemize}
+    \item \textbf{Interactive GUI and Replay Modes ($60\text{ FPS}$)}: Displays the live HUD (level stage, remaining steps, collected garlic items, and God Mode status) across dedicated entry points for manual playtesting (\texttt{play\_human.py}), trained RL agent evaluation (\texttt{play\_agent.py}), and deterministic A* playback (\texttt{scripts/play\_astar.py}).
+    \item \textbf{Headless Training and Search Mode}: Leaves \texttt{\_renderer = None} to bypass Pygame initialization completely during high-speed multi-seed training (\texttt{train.py}) and A* trajectory search.
 \end{itemize}
 
 \subsection{Tech Stack}
 The system is implemented in Python 3.10 and relies on standard open-source libraries:
 \begin{itemize}
-    \item \textbf{Pygame 2.5}: Manages 2D sprite rendering, window events, delta-time clocks, and collision bounding boxes.
+    \item \textbf{Python Standard Library (\texttt{dataclasses}, \texttt{heapq}, \texttt{copy}, \texttt{random})}: Models resettable entity/contract dataclasses, powers the Weighted A* priority queue and deterministic simulator cloning, and isolates procedural seed streams.
+    \item \textbf{Pygame 2.5}: Manages procedural 2D pixel-art rendering, display scaling, $60\text{ FPS}$ frame pacing, and interactive keyboard/overlay events (lazy-initialized only in GUI mode, keeping physics and collision detection 100\% headless).
     \item \textbf{NumPy 1.26}: Handles matrix operations, Q-table indexing, candidate tie-breaking, and numerical array processing.
     \item \textbf{Pandas 2.2}: Manages tabular telemetry logging, data frame transformations, and rolling performance window calculations.
     \item \textbf{Matplotlib 3.8 \& Seaborn 0.13}: Renders publication-grade vector graphics (PDF) adhering to IEEE/Springer typographical styles.

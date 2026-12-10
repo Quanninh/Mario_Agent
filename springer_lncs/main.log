@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.10)  10 DEC 2026 15:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.10)  10 DEC 2026 16:01
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -350,11 +350,7 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count334
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count335
-) (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
-Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
-nment
-
-(/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count336
 \float@exts=\toks29
@@ -362,6 +358,10 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks30
 \@floatcapt=\box106
 )
+(/usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+
 (/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
@@ -712,41 +712,234 @@ File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@layerbox@background=\box118
 \pgf@layerboxsaved@background=\box119
 )
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count366
+\lst@gtempboxa=\box120
+\lst@token=\toks44
+\lst@length=\count367
+\lst@currlwidth=\dimen320
+\lst@column=\count368
+\lst@pos=\count369
+\lst@lostspace=\dimen321
+\lst@width=\dimen322
+\lst@newlines=\count370
+\lst@lineno=\count371
+\lst@maxwidth=\dimen323
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count372
+\lst@skipnumbers=\count373
+\lst@framebox=\box121
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count374
+)
+\MT@toks=\toks45
+\MT@tempbox=\box122
+\MT@count=\count375
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks46
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen324
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count376
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip61
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count377
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen325
+\Hy@linkcounter=\count378
+\Hy@pagecounter=\count379
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count380
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4201.
+Package hyperref Info: Link nesting OFF on input line 4206.
+Package hyperref Info: Hyper index ON on input line 4209.
+Package hyperref Info: Plain pages OFF on input line 4216.
+Package hyperref Info: Backreferencing OFF on input line 4221.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4468.
+\c@Hy@tempcnt=\count381
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen326
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count382
+\Field@Width=\dimen327
+\Fld@charsize=\dimen328
+Package hyperref Info: Hyper figures OFF on input line 6084.
+Package hyperref Info: Link nesting OFF on input line 6089.
+Package hyperref Info: Hyper index ON on input line 6092.
+Package hyperref Info: backreferencing OFF on input line 6099.
+Package hyperref Info: Link coloring OFF on input line 6104.
+Package hyperref Info: Link coloring with OCG OFF on input line 6109.
+Package hyperref Info: PDF/A mode OFF on input line 6114.
+\Hy@abspage=\count383
+\c@Item=\count384
+\c@Hfootnote=\count385
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
+\Fld@listcount=\count386
+\c@bookmark@seq@number=\count387
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip62
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count366
+\l__color_backend_stack_int=\count388
 )
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 22.
-LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
 
 (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count367
-\scratchdimen=\dimen320
-\scratchbox=\box120
-\nofMPsegments=\count368
-\nofMParguments=\count369
-\everyMPshowfont=\toks44
-\MPscratchCnt=\count370
-\MPscratchDim=\dimen321
-\MPnumerator=\count371
-\makeMPintoPDFobject=\count372
-\everyMPtoPDFconversion=\toks45
+\scratchcounter=\count389
+\scratchdimen=\dimen329
+\scratchbox=\box123
+\nofMPsegments=\count390
+\nofMParguments=\count391
+\everyMPshowfont=\toks47
+\MPscratchCnt=\count392
+\MPscratchDim=\dimen330
+\MPnumerator=\count393
+\makeMPintoPDFobject=\count394
+\everyMPtoPDFconversion=\toks48
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -758,75 +951,102 @@ e
 ))
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 38.
+\c@lstlisting=\count395
+LaTeX Info: Redefining \microtypecontext on input line 46.
+Package microtype Info: Applying patch `item' on input line 46.
+Package microtype Info: Applying patch `toc' on input line 46.
+Package microtype Info: Applying patch `eqnum' on input line 46.
+Package microtype Info: Applying patch `footnote' on input line 46.
+Package microtype Info: Applying patch `verbatim' on input line 46.
+LaTeX Info: Redefining \microtypesetup on input line 46.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
 
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+Package hyperref Info: Link coloring OFF on input line 46.
+ (./main.out) (./main.out)
+\@outlinefile=\write5
+\openout5 = `main.out'.
 
-(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
+LaTeX Font Info:    Trying to load font information for U+msa on input line 63.
+
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 38.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 63.
 
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
 (./sections/00_abstract/abstract.tex)
-(./sections/01_introduction/introduction.tex
-Overfull \hbox (7.7887pt too wide) in paragraph at lines 4--5
-\T1/cmr/m/n/10 Reinforcement learn-ing (RL) has emerged as a cor-ner-stone of a
-u-tonomous decision-
- []
-
-[1
+(./sections/01_introduction/introduction.tex [1
 
 {/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
 al/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/local
-/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}])
+/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+)
 (./sections/02_related_work/related_work.tex [2])
-(./sections/03_objectives_problem_gaps/objectives.tex [3] [4]
-Overfull \hbox (6.6831pt too wide) in paragraph at lines 30--31
-\T1/cmr/m/n/10 work against pure off-policy Q-learning, demon-strat-ing how pol
-icy-expectation
- []
-
-) (./sections/04_teamwork_project_management/teamwork.tex
-
-LaTeX Warning: Reference `fig:curriculum_win_rate' on page 5 undefined on input
- line 13.
-
-
-Overfull \hbox (0.62488pt too wide) in paragraph at lines 17--18
-\T1/cmr/m/n/10 To avoid code con-flicts and en-sure seam-less mod-ule in-te-gra
--tion, the team adopted
- []
-
-[5]
-Overfull \hbox (25.42853pt too wide) in paragraph at lines 20--21
-\T1/cmr/m/n/10 stract base classes in \T1/cmtt/m/n/10 core/interfaces.py \T1/cm
-r/m/n/10 (\T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseD
-iscretizer\T1/cmr/m/n/10 ,
- []
-
-) (./sections/05_proposed_approach/approach.tex
-Overfull \hbox (3.45752pt too wide) in paragraph at lines 8--9
-\T1/cmr/m/n/10 Our re-in-force-ment learn-ing plat-former agent op-er-ates as a
- closed-loop perception--
+(./sections/03_objectives_problem_gaps/objectives.tex [3] [4])
+(./sections/04_teamwork_project_management/teamwork.tex
+Underfull \hbox (badness 1112) in paragraph at lines 34--35
+\T1/cmr/m/n/10 (+20) base ad-heres to SOLID prin-ci-ples, par-tic-u-larly Sin-g
+le Re-spon-si-bil-ity,
  []
 
 
-Overfull \hbox (28.03485pt too wide) in paragraph at lines 8--9
-\T1/cmr/m/n/10 strict in-ter-face con-tracts (\T1/cmtt/m/n/10 BaseEnvironment\T
-1/cmr/m/n/10 , \T1/cmtt/m/n/10 BaseDiscretizer\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 
-BaseRewardStrategy\T1/cmr/m/n/10 ,
+Underfull \hbox (badness 10000) in paragraph at lines 34--35
+\T1/cmtt/m/n/10 RawState\T1/cmr/m/n/10 (+20) , \T1/cmtt/m/n/10 GameEvents\T1/cm
+r/m/n/10 (+20) ), \T1/cmtt/m/n/10 core/base_planner.py \T1/cmr/m/n/10 (+20) (\T
+1/cmtt/m/n/10 BasePlanner\T1/cmr/m/n/10 (+20) ),
  []
 
-[6] [7] [8] [9]
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--35
+\T1/cmr/m/n/10 (+20) and \T1/cmtt/m/n/10 core/interfaces.py \T1/cmr/m/n/10 (+20
+) (\T1/cmtt/m/n/10 BaseDiscretizer\T1/cmr/m/n/10 (+20) , \T1/cmtt/m/n/10 BaseRe
+wardStrategy\T1/cmr/m/n/10 (+20) ,
+ []
+
+[5]) (./sections/05_proposed_approach/approach.tex [6]
+Underfull \hbox (badness 1824) in paragraph at lines 8--9
+\T1/cmr/m/n/10 (+20) Our re-in-force-ment learn-ing plat-former agent op-er-ate
+s as a closed-loop
+ []
+
+[7] [8]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 105.
+ [9]
 Overfull \hbox (10.48917pt too wide) detected at line 139
-[]\OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )
- \OMS/cmsy/m/n/10   \OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[
-]\OT1/cmr/m/n/10 ) + \OML/cmm/m/it/10  [] ;  [] \OMS/cmsy/m/n/10 2 f[]\OML/cmm
-/m/it/10 ;  [];  []\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
+[][][]\OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/
+10 ) \OMS/cmsy/m/n/10   \OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]
+; a[]\OT1/cmr/m/n/10 ) + \OML/cmm/m/it/10  [] ;  [] \OMS/cmsy/m/n/10 2 f[]\OML
+/cmm/m/it/10 ;  [];  []\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
  []
 
 [10] [11]
@@ -834,95 +1054,47 @@ Overfull \hbox (1.43582pt too wide) detected at line 204
 [][]
  []
 
-
-Overfull \hbox (13.03096pt too wide) in paragraph at lines 220--222
-\T1/cmr/m/n/10 where the first term sat-is-fies $\OMS/cmsy/m/n/10 k\U/msb/m/n/1
-0 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 ([][] \OML/cmm/m/it/10 
-Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10
- ^^@ [][] \OML/cmm/m/it/10 Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cm
-r/m/n/10 )) \OMS/cmsy/m/n/10 j P[]\OT1/cmr/m/n/10 ]\OMS/cmsy/m/n/10 k[] ^^T
+[12] [13] [14]
+Underfull \hbox (badness 4403) in paragraph at lines 344--347
+[]\T1/cmr/bx/n/10 (+20) (Convergence and Safety-Abstraction In-vari-ance of
  []
 
-
-Overfull \hbox (17.8398pt too wide) in paragraph at lines 227--228
-[]\T1/cmr/m/it/10 Part (b). \T1/cmr/m/n/10 By the law of to-tal ex-pec-ta-tion,
- $\U/msb/m/n/10 E\OT1/cmr/m/n/10 [[] \OMS/cmsy/m/n/10 j \OML/cmm/m/it/10 s; a\O
-T1/cmr/m/n/10 ] = \U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 r[] \OT1/cmr
-/m/n/10 + \OML/cmm/m/it/10 ^^M\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 
-Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10
- j
- []
-
-[12] [13]
-Overfull \hbox (23.85475pt too wide) in paragraph at lines 279--280
-[]\T1/cmr/m/n/10 Setting $\OML/cmm/m/it/10 ^^U \OT1/cmr/m/n/10 = 1 \OMS/cmsy/m/
-n/10 ^^@ \OML/cmm/m/it/10 ^^L$ \T1/cmr/m/n/10 in [] yields $\OML/cmm/m/it/10 r[
-] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^M\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 ^^U [
-][] Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 ) + (1 \OMS/cmsy
-/m/n/10 ^^@ \OML/cmm/m/it/10 ^^U\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 Q\OT1/cmr/m/n
-/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/10 )]$\T1/cmr/m/n/10 ,
- []
-
-[14]
-Overfull \hbox (0.5138pt too wide) in paragraph at lines 331--333
-\T1/cmr/m/n/10 The hazard-gated tar-get switches dy-nam-i-cally be-tween pure o
-ff-policy Q-learning
- []
-
-
-Overfull \hbox (11.66573pt too wide) in paragraph at lines 344--347
-[]\T1/cmr/bx/n/10 (Convergence and Safety-Abstraction In-vari-ance of $\OMS/cms
-y/m/n/10 T[]$ \T1/cmr/bx/n/10 [2,
- []
-
-[15] [16] [17]
-Overfull \hbox (51.52911pt too wide) in paragraph at lines 501--502
-\T1/cmr/m/n/10 iza-tion un-der con-trolled con-di-tions, our train-ing har-ness
- (\T1/cmtt/m/n/10 Trainer \T1/cmr/m/n/10 in \T1/cmtt/m/n/10 training/trainer.py
-\T1/cmr/m/n/10 )
+[15] [16]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmss' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [17]
+Underfull \hbox (badness 1365) in paragraph at lines 501--502
+\T1/cmr/m/n/10 (+20) To eval-u-ate knowl-edge trans-fer, within-level scaf-fold
+-ing, and pro-ce-du-ral
  []
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <9> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 522.
-
-Overfull \hbox (1.67375pt too wide) in paragraph at lines 528--529
-[]\T1/cmr/bx/n/10 Cross-Stage $\OML/cmm/m/it/10 Q$\T1/cmr/bx/n/10 -Table Trans-
-fer, Zero-Shot Probes, and Re-Warming:
- []
-
-[18]
-Overfull \hbox (2.10922pt too wide) in paragraph at lines 531--532
-[]\T1/cmr/bx/n/10 Round-Robin Prior-Stage Re-hearsal & 4-Tuple Check-point-ing:
- \T1/cmr/m/n/10 Dur-
- []
-
-[19]
-Underfull \hbox (badness 2635) in paragraph at lines 545--545
-[]\T1/cmr/m/n/10 Table 5: |Com-par-i-son of the three mod-u-lar re-ward en-gi-n
-eer-ing strate-
+[18] [19]
+Underfull \hbox (badness 2073) in paragraph at lines 545--545
+[]\T1/cmr/m/n/10 (+20) Table 6: |Com-par-i-son of the three mod-u-lar re-ward e
+n-gi-neer-ing strate-
  []
 
 
-Underfull \hbox (badness 2318) in paragraph at lines 545--545
-\T1/cmr/m/n/10 gies im-ple-mented in \T1/cmtt/m/n/10 rewards/sparse_reward.py\T
-1/cmr/m/n/10 , \T1/cmtt/m/n/10 dense_reward.py\T1/cmr/m/n/10 , and
+Underfull \hbox (badness 1776) in paragraph at lines 545--545
+\T1/cmr/m/n/10 (+20) gies im-ple-mented in \T1/cmtt/m/n/10 rewards/sparse_rewar
+d.py\T1/cmr/m/n/10 (+20) , \T1/cmtt/m/n/10 dense_reward.py\T1/cmr/m/n/10 (+20) 
+, and
  []
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 568.
-[20]
-Overfull \hbox (1.58298pt too wide) in paragraph at lines 592--593
- \T1/cmr/bx/n/10 3. Bal-anced Re-ward Strat-egy (\T1/cmtt/m/n/10 BalancedReward
-Strategy\T1/cmr/bx/n/10 , Pro-duc-tion De-
- []
-
-[21]
-Overfull \hbox (25.70302pt too wide) in paragraph at lines 620--621
-[]\T1/cmr/m/it/10 Part (a). \T1/cmr/m/n/10 Since $\OMS/cmsy/m/n/10 j\OML/cmm/m/
-it/10 ^^Ax\OMS/cmsy/m/n/10 j ^^T \OML/cmm/m/it/10 ^^Ax[]$ \T1/cmr/m/n/10 im-pli
-es $\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 r[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^A
-x\OT1/cmr/m/n/10 )\OMS/cmsy/m/n/10 j ^^T []\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 w[
-]; w[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ^^Ax[]$\T1/cmr/m/n/10 ,
+[20] [21]
+Overfull \hbox (21.61171pt too wide) in paragraph at lines 620--621
+[]\T1/cmr/m/it/10 (-20) Part (a). \T1/cmr/m/n/10 (-20) Since $\OMS/cmsy/m/n/10 
+j\OML/cmm/m/it/10 ^^Ax\OMS/cmsy/m/n/10 j ^^T \OML/cmm/m/it/10 ^^Ax[]$ \T1/cmr/m
+/n/10 (-20) im-plies $\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 r[]\OT1/cmr/m/n/10 (-2
+0) (\OML/cmm/m/it/10 ^^Ax\OT1/cmr/m/n/10 (-20) )\OMS/cmsy/m/n/10 j ^^T []\OT1/c
+mr/m/n/10 (-20) (\OML/cmm/m/it/10 w[]; w[]\OT1/cmr/m/n/10 (-20) )\OML/cmm/m/it/
+10 ^^Ax[]$\T1/cmr/m/n/10 (-20) ,
  []
 
 
@@ -937,102 +1109,343 @@ cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1 \OML/cmm/m/it/10 T < \OT1/cmr/m
 /n/10 0
  []
 
-) (./sections/06_implementation_details/implementation.tex [22]
-Overfull \hbox (21.75948pt too wide) in paragraph at lines 19--20
-\T1/cmr/m/n/10 tu-ple $\OMS/cmsy/m/n/10 h\OML/cmm/m/it/10 s[]; [] ; s[]\OMS/cms
-y/m/n/10 i$\T1/cmr/m/n/10 , and se-lected ac-tion. A man-ual key-board mode (\T
-1/cmtt/m/n/10 play_human.py\T1/cmr/m/n/10 )
+) (./sections/06_implementation_details/implementation.tex
+Underfull \hbox (badness 6016) in paragraph at lines 9--10
+\T1/cmr/m/n/10 (+20) de-fines the de-ter-min-is-tic search con-tract (\T1/cmtt/
+m/n/10 solve(env_factory)\T1/cmr/m/n/10 (+20) ), and
+ []
+
+<figures/fig_overall_architecture.png, id=371, 700.6175pt x 564.1075pt>
+File: figures/fig_overall_architecture.png Graphic file (type png)
+<use figures/fig_overall_architecture.png>
+Package pdftex.def Info: figures/fig_overall_architecture.png  used on input li
+ne 13.
+(pdftex.def)             Requested size: 347.12354pt x 279.4966pt.
+[22]
+Overfull \hbox (33.78537pt too wide) in paragraph at lines 21--22
+\T1/cmtt/m/n/10 MarioStateDiscretizer \T1/cmr/m/n/10 (-20) im-ple-ments \T1/cmt
+t/m/n/10 BaseDiscretizer\T1/cmr/m/n/10 (-20) ; \T1/cmtt/m/n/10 BalancedRewardSt
+rategy\T1/cmr/m/n/10 (-20) ,
  []
 
 
-Overfull \hbox (2.89127pt too wide) in paragraph at lines 26--27
-[]\T1/cmr/bx/n/10 Pygame 2.5\T1/cmr/m/n/10 : Man-ages 2D sprite ren-der-ing, wi
-n-dow events, delta-time clocks,
+Overfull \hbox (23.42708pt too wide) in paragraph at lines 21--22
+\T1/cmtt/m/n/10 DenseRewardStrategy\T1/cmr/m/n/10 (-20) , and \T1/cmtt/m/n/10 S
+parseRewardStrategy \T1/cmr/m/n/10 (-20) re-al-ize \T1/cmtt/m/n/10 BaseRewardSt
+rategy
+ []
+
+[23 <./figures/fig_overall_architecture.png>]
+<figures/fig_env_planner_uml.png, id=388, 905.3825pt x 837.1275pt>
+File: figures/fig_env_planner_uml.png Graphic file (type png)
+<use figures/fig_env_planner_uml.png>
+Package pdftex.def Info: figures/fig_env_planner_uml.png  used on input line 32
+.
+(pdftex.def)             Requested size: 347.12354pt x 320.94748pt.
+ [24 <./figures/fig_env_planner_uml.png>]
+Underfull \hbox (badness 1354) in paragraph at lines 40--41
+[]\T1/cmr/bx/n/10 (+20) Environment Con-tract (\T1/cmtt/m/n/10 core/base_env.py
+\T1/cmr/bx/n/10 (+20) )\T1/cmr/m/n/10 (+20) : De-cou-ples sim-u-la-tion
+ []
+
+<figures/fig_aabb_entities.png, id=402, 596.9502pt x 554.7927pt>
+File: figures/fig_aabb_entities.png Graphic file (type png)
+<use figures/fig_aabb_entities.png>
+Package pdftex.def Info: figures/fig_aabb_entities.png  used on input line 61.
+(pdftex.def)             Requested size: 347.12354pt x 322.6096pt.
+[25]
+<figures/fig_pit_mechanics.png, id=415, 599.841pt x 465.4188pt>
+File: figures/fig_pit_mechanics.png Graphic file (type png)
+<use figures/fig_pit_mechanics.png>
+Package pdftex.def Info: figures/fig_pit_mechanics.png  used on input line 71.
+(pdftex.def)             Requested size: 347.12354pt x 269.33943pt.
+
+Underfull \hbox (badness 3514) in paragraph at lines 78--79
+\T1/cmr/m/n/10 (+20) (\T1/cmtt/m/n/10 get_flame_rect() \T1/cmr/m/n/10 (+20) re-
+mains \T1/cmtt/m/n/10 None\T1/cmr/m/n/10 (+20) ), pro-vid-ing a $\OT1/cmr/m/n/1
+0 (+20) 15$\T1/cmr/m/n/10 (+20) -tick vi-sual and
+ []
+
+[26 <./figures/fig_aabb_entities.png>]
+<figures/fig_wisp_mechanics.png, id=424, 641.5167pt x 358.4592pt>
+File: figures/fig_wisp_mechanics.png Graphic file (type png)
+<use figures/fig_wisp_mechanics.png>
+Package pdftex.def Info: figures/fig_wisp_mechanics.png  used on input line 87.
+
+(pdftex.def)             Requested size: 347.12354pt x 193.96436pt.
+ [27 <./figures/fig_pit_mechanics.png>]
+<figures/fig_monster_base.png, id=433, 641.5167pt x 211.5102pt>
+File: figures/fig_monster_base.png Graphic file (type png)
+<use figures/fig_monster_base.png>
+Package pdftex.def Info: figures/fig_monster_base.png  used on input line 102.
+(pdftex.def)             Requested size: 347.12354pt x 114.4494pt.
+
+[28 <./figures/fig_wisp_mechanics.png>]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 117.
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <7> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 118.
+ [29 <./figures/fig_monster_base.png>]
+<figures/fig_quynhaptrang.png, id=461, 596.9502pt x 378.213pt>
+File: figures/fig_quynhaptrang.png Graphic file (type png)
+<use figures/fig_quynhaptrang.png>
+Package pdftex.def Info: figures/fig_quynhaptrang.png  used on input line 136.
+(pdftex.def)             Requested size: 347.12354pt x 219.92924pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 144--145
+[]\T1/cmr/bx/n/10 (+20) Ground Pur-suit Mode\T1/cmr/m/n/10 (+20) : Re-mains sta
+-tion-ary on $[]$ for
+ []
+
+[30 <./figures/fig_quynhaptrang.png>]
+<figures/fig_cuongthi.png, id=471, 596.9502pt x 378.213pt>
+File: figures/fig_cuongthi.png Graphic file (type png)
+<use figures/fig_cuongthi.png>
+Package pdftex.def Info: figures/fig_cuongthi.png  used on input line 150.
+(pdftex.def)             Requested size: 347.12354pt x 219.92924pt.
+<figures/fig_ghost_mechanics.png, id=473, 591.1686pt x 538.8933pt>
+File: figures/fig_ghost_mechanics.png Graphic file (type png)
+<use figures/fig_ghost_mechanics.png>
+Package pdftex.def Info: figures/fig_ghost_mechanics.png  used on input line 16
+0.
+(pdftex.def)             Requested size: 347.12354pt x 316.43129pt.
+ [31 <./figures/fig_cuongthi.png>]
+[32 <./figures/fig_ghost_mechanics.png>]
+Underfull \hbox (badness 1210) in paragraph at lines 205--206
+\T1/cmr/m/n/10 (+20) ve-loc-i-ties, and tim-ing tele-graphs (\T1/cmtt/m/n/10 pi
+t_fire_countdown\T1/cmr/m/n/10 (+20) , \T1/cmtt/m/n/10 laser_angle\T1/cmr/m/n/1
+0 (+20) ,
+ []
+
+[33]
+Underfull \hbox (badness 2205) in paragraph at lines 206--207
+[]\T1/cmr/bx/n/10 (+20) Role in Q-Learning\T1/cmr/m/n/10 (+20) : \T1/cmtt/m/n/1
+0 RawState \T1/cmr/m/n/10 (+20) acts as the struc-tured in-put to
+ []
+
+<figures/fig_raw_state.png, id=500, 589.9641pt x 405.6756pt>
+File: figures/fig_raw_state.png Graphic file (type png)
+<use figures/fig_raw_state.png>
+Package pdftex.def Info: figures/fig_raw_state.png  used on input line 211.
+(pdftex.def)             Requested size: 347.12354pt x 238.69656pt.
+[34 <./figures/fig_raw_state.png>]
+Underfull \hbox (badness 1147) in paragraph at lines 224--225
+\T1/cmr/m/n/10 (+20) non-lethal ob-sta-cle con-tact (\T1/cmtt/m/n/10 hit_obstac
+le\T1/cmr/m/n/10 (+20) ), and six lethal haz-ard flags
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-) (./sections/07_experimental_results_evaluation/evaluation.tex [23]
-Overfull \hbox (25.87238pt too wide) in paragraph at lines 11--12
-[]\T1/cmr/m/n/10 In these single-level bench-mark runs, each level trained in i
-ts own job (\T1/cmtt/m/n/10 Levels=[L]\T1/cmr/m/n/10 ),
+Underfull \hbox (badness 3977) in paragraph at lines 233--234
+ []\T1/cmr/bx/n/10 (+20) Game En-vi-ron-ment Core Log-ics[] \T1/cmr/m/n/10 (+20
+) Im-ple-ment-ing \T1/cmtt/m/n/10 BaseEnvironment\T1/cmr/m/n/10 (+20) ,
  []
 
-[24]
-<figures/fig1_reward_trajectories.pdf, id=122, 1021.9763pt x 690.60701pt>
+
+Underfull \hbox (badness 2261) in paragraph at lines 236--237
+[] \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 (+20) 32\OML/cmm/m/it/10 :\OT1/cmr/m/n/
+10 (+20) 0)$\T1/cmr/m/n/10 (+20) , in-vokes \T1/cmtt/m/n/10 reset() \T1/cmr/m/n
+/10 (+20) on ev-ery \T1/cmtt/m/n/10 Ghost\T1/cmr/m/n/10 (+20) , \T1/cmtt/m/n/10
+ GraveMonster\T1/cmr/m/n/10 (+20) , and
+ []
+
+<figures/fig_step_pipeline.png, id=508, 596.9502pt x 429.2838pt>
+File: figures/fig_step_pipeline.png Graphic file (type png)
+<use figures/fig_step_pipeline.png>
+Package pdftex.def Info: figures/fig_step_pipeline.png  used on input line 243.
+
+(pdftex.def)             Requested size: 347.12354pt x 249.62671pt.
+
+Underfull \hbox (badness 1502) in paragraph at lines 244--244
+[]\T1/cmr/m/n/10 (+20) Fig.12: |Core physics ar-chi-tec-ture of \T1/cmtt/m/n/10
+ GameEnvironment.step(action) \T1/cmr/m/n/10 (+20) in
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 249--250
+\T1/cmr/bx/n/10 (+20) Guard\T1/cmr/m/n/10 (+20) : Be-fore ap-ply-ing hor-i-zon-
+tal mo-tion, the en-gine tests a vir-
+ []
+
+
+Underfull \hbox (badness 1975) in paragraph at lines 249--250
+\T1/cmr/m/n/10 (+20) tual stand-ing bound-ing box against all \T1/cmtt/m/n/10 O
+bstacle \T1/cmr/m/n/10 (+20) in-stances to set
+ []
+
+
+Underfull \hbox (badness 1668) in paragraph at lines 249--250
+\T1/cmr/m/n/10 (+20) the ceil-ing. Stand-ing out-doors re-stores $\OT1/cmr/m/n/
+10 (+20) 32[]$ \T1/cmr/m/n/10 (+20) height and moves at
+ []
+
+[35]
+Underfull \hbox (badness 1509) in paragraph at lines 250--251
+\T1/cmr/m/n/10 (+20) player launches with $[] \OT1/cmr/m/n/10 (+20) = \OMS/cmsy
+/m/n/10 ^^@\OT1/cmr/m/n/10 (+20) 13\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 (+20) 0[]$
+ \T1/cmr/m/n/10 (+20) and en-ables
+ []
+
+
+Underfull \hbox (badness 1769) in paragraph at lines 250--251
+\T1/cmtt/m/n/10 can_double_jump = True\T1/cmr/m/n/10 (+20) ; an air-borne playe
+r with \T1/cmtt/m/n/10 can_double_jump
+ []
+
+
+Underfull \hbox (badness 1448) in paragraph at lines 250--251
+\T1/cmtt/m/n/10 _resolve_pit_wall_collisions() \T1/cmr/m/n/10 (+20) ([]Fig-ure 
+12[][](c)) con-fines the falling
+ []
+
+[36 <./figures/fig_step_pipeline.png>]
+<figures/fig_collision_primitives.png, id=528, 608.2725pt x 270.2898pt>
+File: figures/fig_collision_primitives.png Graphic file (type png)
+<use figures/fig_collision_primitives.png>
+Package pdftex.def Info: figures/fig_collision_primitives.png  used on input li
+ne 260.
+(pdftex.def)             Requested size: 347.12354pt x 154.24825pt.
+
+Underfull \hbox (badness 2478) in paragraph at lines 267--268
+[]\T1/cmr/bx/n/10 (+20) 2D Line-Segment vs. AABB (\T1/cmtt/m/n/10 _segment_inte
+rsects_rect\T1/cmr/bx/n/10 (+20) )\T1/cmr/m/n/10 (+20) : Be-
+ []
+
+
+Underfull \hbox (badness 2460) in paragraph at lines 267--268
+\T1/cmr/m/n/10 (+20) cause \T1/cmtt/m/n/10 LaserGhost \T1/cmr/m/n/10 (+20) emit
+s an ar-bi-trar-ily an-gled beam seg-ment $[]$
+ []
+
+
+Underfull \hbox (badness 4060) in paragraph at lines 267--268
+\T1/cmr/m/n/10 (+20) that can-not be ap-prox-i-mated ac-cu-rately by an axis-al
+igned box,
+ []
+
+
+Underfull \hbox (badness 1142) in paragraph at lines 267--268
+\T1/cmtt/m/n/10 _segment_intersects_rect() \T1/cmr/m/n/10 (+20) per-forms an ex
+-act three-tier test ([]Fig-
+ []
+
+[37 <./figures/fig_collision_primitives.png>]
+Underfull \hbox (badness 2302) in paragraph at lines 305--306
+ []\T1/cmr/bx/n/10 (+20) Weighted A* Search Base-line[] \T1/cmr/m/n/10 (+20) To
+ au-dit level solv-abil-ity in-de-pen-
+ []
+
+
+Underfull \hbox (badness 3769) in paragraph at lines 305--306
+\T1/cmtt/m/n/10 core/base_planner.py \T1/cmr/m/n/10 (+20) de-fines a model-agno
+stic \T1/cmtt/m/n/10 BasePlanner \T1/cmr/m/n/10 (+20) in-ter-face
+ []
+
+<figures/fig_astar_flow.png, id=544, 462.2871pt x 292.6935pt>
+File: figures/fig_astar_flow.png Graphic file (type png)
+<use figures/fig_astar_flow.png>
+Package pdftex.def Info: figures/fig_astar_flow.png  used on input line 309.
+(pdftex.def)             Requested size: 347.12354pt x 219.77861pt.
+
+Underfull \hbox (badness 4505) in paragraph at lines 310--310
+[]\T1/cmr/m/n/10 (+20) Fig.14: |For-ward Weighted A* search loop in \T1/cmtt/m/
+n/10 AStarPlanner.solve()
+ []
+
+[38] [39 <./figures/fig_astar_flow.png>]
+<figures/fig_cultural_design.png, id=589, 596.9502pt x 425.1885pt>
+File: figures/fig_cultural_design.png Graphic file (type png)
+<use figures/fig_cultural_design.png>
+Package pdftex.def Info: figures/fig_cultural_design.png  used on input line 33
+6.
+(pdftex.def)             Requested size: 347.12354pt x 247.2453pt.
+ [40] [41 <./figures/fig_cultural_design.png>]) (./sections/07_experimental_res
+ults_evaluation/evaluation.tex [42]
+<figures/fig1_reward_trajectories.pdf, id=658, 1021.9763pt x 690.60701pt>
 File: figures/fig1_reward_trajectories.pdf Graphic file (type pdf)
 <use figures/fig1_reward_trajectories.pdf>
 Package pdftex.def Info: figures/fig1_reward_trajectories.pdf  used on input li
 ne 84.
 (pdftex.def)             Requested size: 347.12354pt x 234.57144pt.
- [25]
-<figures/fig2_balanced_overview.pdf, id=127, 916.0857pt x 565.79674pt>
+
+[43]
+<figures/fig2_balanced_overview.pdf, id=674, 916.0857pt x 565.79674pt>
 File: figures/fig2_balanced_overview.pdf Graphic file (type pdf)
 <use figures/fig2_balanced_overview.pdf>
 Package pdftex.def Info: figures/fig2_balanced_overview.pdf  used on input line
  103.
 (pdftex.def)             Requested size: 347.12354pt x 214.39201pt.
-<figures/fig3_spotlight_l3_l4_l6.pdf, id=128, 1086.56882pt x 548.78304pt>
+<figures/fig3_spotlight_l3_l4_l6.pdf, id=675, 1086.56882pt x 548.78304pt>
 File: figures/fig3_spotlight_l3_l4_l6.pdf Graphic file (type pdf)
 <use figures/fig3_spotlight_l3_l4_l6.pdf>
 Package pdftex.def Info: figures/fig3_spotlight_l3_l4_l6.pdf  used on input lin
 e 110.
 (pdftex.def)             Requested size: 347.12354pt x 175.3127pt.
-
-Overfull \hbox (4.93225pt too wide) in paragraph at lines 117--118
-\T1/cmr/m/n/10 beat-ing Tab-u-lar Cur-ricu-lum ($\OT1/cmr/m/n/10 87\OML/cmm/m/i
-t/10 :\OT1/cmr/m/n/10 5%$ \T1/cmr/m/n/10 Trained / $\OT1/cmr/m/n/10 83\OML/cmm/
-m/it/10 :\OT1/cmr/m/n/10 1%$ \T1/cmr/m/n/10 Blind WR, $\OML/cmm/m/it/10 ^^A \OT
-1/cmr/m/n/10 = +12\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5%$\T1/cmr/m/n/10 )
- []
-
-[26 <./figures/fig1_reward_trajectories.pdf>] [27 <./figures/fig2_balanced_over
-view.pdf>]
-<figures/fig4_sample_efficiency.pdf, id=347, 1004.78456pt x 610.05908pt>
+ [44] [45 <./figures/fig1_reward_trajectories.pdf>] [46 <./figures/fig2_balance
+d_overview.pdf> <./figures/fig3_spotlight_l3_l4_l6.pdf>]
+<figures/fig4_sample_efficiency.pdf, id=1007, 1004.78456pt x 610.05908pt>
 File: figures/fig4_sample_efficiency.pdf Graphic file (type pdf)
 <use figures/fig4_sample_efficiency.pdf>
 Package pdftex.def Info: figures/fig4_sample_efficiency.pdf  used on input line
  177.
 (pdftex.def)             Requested size: 347.12354pt x 210.74986pt.
- [28 <./figures/fig3_spotlight_l3_l4_l6.pdf>] [29] [30 <./figures/fig4_sample_e
-fficiency.pdf>]
-Overfull \hbox (35.79015pt too wide) in paragraph at lines 292--293
-[]\T1/cmr/bx/n/10 Level 1 gen-er-al-izes nearly per-fectly ($\OT1/cmr/m/n/10 81
-\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 6%$\T1/cmr/bx/n/10 --$\OT1/cmr/m/n/10 100\OML
-/cmm/m/it/10 :\OT1/cmr/m/n/10 0%$ \T1/cmr/bx/n/10 un-der Bal-anced/Dense).
+ [47] [48 <./figures/fig4_sample_efficiency.pdf>] [49])
+(./sections/08_conclusion_future_work/conclusion.tex [50] [51]) (./main.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 33--36
+[]\T1/cmr/m/n/9 (+20) Da My Nghe Quang Trung: An-cient Viet-namese ar-chi-tec-t
+ure and
  []
 
-[31]) (./sections/08_conclusion_future_work/conclusion.tex
-Overfull \hbox (0.32306pt too wide) in paragraph at lines 6--7
-[]\T1/cmr/m/n/10 Crucially, our com-par-a-tive bench-mark be-tween off-policy T
-ab-u-lar Q-Learning
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--36
+\T1/cmr/m/n/9 (+20) tra-di-tional stone tomb com-plexes. []$\T1/cmtt/m/n/9 http
+s : / / damynghequangtrung . com /
  []
 
-[32]) (./main.bbl
-Underfull \hbox (badness 1365) in paragraph at lines 28--31
-[]\T1/cmr/m/n/9 Chen, L., Wang, Y.: Adap-tive cur-ricu-lum learn-ing for dis-cr
-ete con-trol in
+
+Underfull \hbox (badness 1406) in paragraph at lines 63--65
+[]\T1/cmr/m/n/9 (+20) Pinterest Archive: Catholic cross stone tomb-stone ref-er
+-ence. []$\T1/cmtt/m/n/9 https : / / www .
  []
 
-[33]) [34] (./main.aux)
+[52]
+Underfull \hbox (badness 10000) in paragraph at lines 111--113
+[]\T1/cmr/m/n/9 (+20) TripGourmets: Hoi An lantern fes-ti-val. []$\T1/cmtt/m/n/
+9 https : / / tripgourmets . com /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 115--117
+[]\T1/cmr/m/n/9 (+20) VietNamNet: To-tal lu-nar eclipse and blood moon
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 115--117
+\T1/cmr/m/n/9 (+20) ob-served in Viet-nam. []$\T1/cmtt/m/n/9 https : / / vietna
+mnet . vn /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 115--117
+\T1/cmtt/m/n/9 viet-[]nam-[]sap-[]chung-[]kien-[]nguyet-[]thuc-[]toan-[]phan-[]
+va-[]trang-[]mau-[]i5006064 .
+ []
+
+) [53] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 46468B9E5CB30B31BE1AC7521CE274E7;690.
  ) 
 Here is how much of TeX's memory you used:
- 17703 strings out of 467525
- 352475 string characters out of 5418982
- 769380 words of memory out of 5000000
- 46254 multiletter control sequences out of 15000+600000
- 654925 words of font info for 98 fonts, out of 8000000 for 9000
+ 29205 strings out of 467525
+ 530360 string characters out of 5418982
+ 1418842 words of memory out of 5000000
+ 56906 multiletter control sequences out of 15000+600000
+ 671333 words of font info for 326 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,17n,104p,1860b,864s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,104p,1652b,1317s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><
 /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
@@ -1061,22 +1474,25 @@ st/fonts/type1/public/cm-super/sfbx0900.pfb></usr/local/texlive/2026/texmf-dist
 /fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/f
 onts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fon
 ts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts
-/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
-ype1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
-e1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
-/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
-ublic/cm-super/sfss0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pub
-lic/cm-super/sfss0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
-c/cm-super/sfsx0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
-cm-super/sfti0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm
--super/sfti0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-s
-uper/sfti1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-sup
-er/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super
-/sftt1000.pfb>
-Output written on main.pdf (34 pages, 1126026 bytes).
+/type1/public/cm-super/sfit0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/cm-super/sfit1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
+/public/cm-super/sfrm0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pub
+lic/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/cm-super/sfss0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
+cm-super/sfss0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm
+-super/sfsx0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-s
+uper/sfti0700.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-sup
+er/sfti0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super
+/sfti1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/s
+ftt0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sft
+t0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1
+000.pfb>
+Output written on main.pdf (53 pages, 6597006 bytes).
 PDF statistics:
- 752 PDF objects out of 1000 (max. 8388607)
- 263 compressed objects within 3 object streams
- 0 named destinations out of 1000 (max. 500000)
- 33 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1459 PDF objects out of 1728 (max. 8388607)
+ 901 compressed objects within 10 object streams
+ 271 named destinations out of 1000 (max. 500000)
+ 74351 words of extra memory for PDF output out of 89155 (max. 10000000)
 
