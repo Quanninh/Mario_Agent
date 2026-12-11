@@ -333,3 +333,16 @@ Lightweight keyboard runner (`A`/`Left`, `D`/`Right`, `Space`/`W`/`Up`, `S`/`Dow
   - `_draw_rich_ground()` slices visible ground dynamically by intersecting camera bounds $[camera\_x, camera\_x + canvas\_width]$ with visible pits, operating in $O(k)$ time complexity independent of map length.
 - **Verification**:
   - Full test suite passes 24/24 tests (`pytest tests/`). Verified visual rendering consistency across Levels 1, 2, 3, 7, and 8.
+
+### 5.12 `RawState` Bug Fixes, Cleanup & Weighted A\* Planner (Phase 7 — Complete)
+- **`RawState` Bug Fixes & Reorganization (`core/base_env.py`, `env/game_env.py`)**:
+  - **Fixed `monster_is_grounded`**: Now reads `not nearest_monster._is_jumping` for `QuyNhapTrang` and `nearest_monster._is_grounded` for `CuongThi` instead of `getattr(..., "is_grounded", True)`.
+  - **Fixed `LaserGhost` Tracking**: Tracks the nearest upcoming `LaserGhost` ahead (`eye_cx + laser_length > player.x`) even when the beam points upward, without overwriting `laser_angle` with passed ghosts.
+  - **Added `obstacle_dy` & `obstacle_width`**: Enables distinguishing ground tombstones from elevated/floating platforms.
+  - **Organized Field Layout**: Grouped all `RawState` fields into 8 clean entity sections (Player, Obstacles, Pits, Ghosts, LaserGhost, Wisps, Grave Monsters, Items/Goal) with full default values for backward compatibility.
+- **Model-Agnostic Forward Weighted A\* Planner (`core/base_planner.py`, `planner/astar_solver.py`, `scripts/play_astar.py`)**:
+  - Defined `BasePlanner`, `TrajectoryStep`, and `TrajectoryResult` in `core/base_planner.py` so any RL agent (Tabular Q-Learning, Hybrid Q-SARSA) can consume expert trajectories without depending on A\*.
+  - Implemented `AStarPlanner` using `heapq` (`f = g + weight * h`, `h = dist_to_goal / 4.0`), lightly discretized `visited` state-key pruning, and `copy.deepcopy(env)` node expansion.
+  - Added `scripts/play_astar.py` for headless solving + Pygame visual replay across any `--level` and `--seed`.
+- **Verification**:
+  - `python3 -m pytest tests/test_env.py tests/test_stage1_invariants.py -q`: **34/34 tests passing** (including `test_raw_state_bug_fixes`).

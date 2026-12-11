@@ -523,5 +523,49 @@ class TestGameEnvironment(unittest.TestCase):
                     for gx in grave_coords:
                         self.assertIn(gx, ground_xs)
 
+    def test_raw_state_bug_fixes(self) -> None:
+        """Verify RawState bug fixes (obstacle_dy/width, ahead-only LaserGhost tracking, monster_is_grounded)."""
+        import math
+        from env.entities import CuongThi, GraveMonsterState, Obstacle, QuyNhapTrang
+
+        # 1. Obstacle vertical clearance (obstacle_dy) and width
+        floating_obs = Obstacle(x=120.0, y=220.0, width=64.0, height=20.0)
+        env = GameEnvironment(obstacles=[floating_obs], pits=[], ghosts=[], items=[])
+        state = env.reset()
+        self.assertAlmostEqual(state.obstacle_dy, floating_obs.y - env.player.y)
+        self.assertAlmostEqual(state.obstacle_width, 64.0)
+
+        # 2. Ahead-only LaserGhost tracking even when beam points upward (-pi/2)
+        laser_ghost = LaserGhost(
+            x=200.0, y=260.0, patrol_min_x=200.0, patrol_max_x=200.0,
+            speed=0.0, float_amplitude=0.0,
+            laser_length=90.0, laser_rotation_speed=0.05, laser_initial_angle=-math.pi / 2.0,
+        )
+        env = GameEnvironment(obstacles=[], pits=[], ghosts=[laser_ghost], items=[])
+        state = env.reset()
+        self.assertEqual(state.dist_to_laser, -1.0)  # Beam points upward, not overlapping player Y
+        self.assertAlmostEqual(state.laser_angle, (-math.pi / 2.0) % (2.0 * math.pi), places=5)
+        self.assertAlmostEqual(state.laser_rot_speed, 0.05, places=5)
+
+        # 3. Monster grounded state & type for CuongThi and QuyNhapTrang
+        pit = Pit(x_start=150.0, x_end=210.0)
+        ct = CuongThi(x=300.0, y=288.0, state=GraveMonsterState.ACTIVE, pause_duration=10)
+        env = GameEnvironment(obstacles=[], pits=[pit], ghosts=[], monsters=[ct], items=[])
+        env.reset()
+        ct._is_grounded = False
+        ct.vy = -4.0
+        state = env._get_raw_state()
+        self.assertFalse(state.monster_is_grounded)
+        self.assertEqual(state.monster_type, "cuong_thi")
+        self.assertAlmostEqual(state.monster_vy, -4.0)
+
+        qnt = QuyNhapTrang(x=280.0, y=288.0, state=GraveMonsterState.ACTIVE)
+        env = GameEnvironment(obstacles=[], pits=[pit], ghosts=[], monsters=[qnt], items=[])
+        env.reset()
+        qnt._is_jumping = True
+        state = env._get_raw_state()
+        self.assertFalse(state.monster_is_grounded)
+        self.assertEqual(state.monster_type, "quy_nhap_trang")
+
 if __name__ == "__main__":
     unittest.main()
