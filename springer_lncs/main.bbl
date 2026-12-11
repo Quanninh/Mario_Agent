@@ -24,25 +24,38 @@ Bengio, Y., Louradour, J., Collobert, R., Weston, J.: Curriculum learning. In:
   Proceedings of the 26th Annual International Conference on Machine Learning
   (ICML). pp. 41--48. ACM (2009). \doi{10.1145/1553374.1553380}
 
-\bibitem{chen2024curriculum}
-Chen, L., Wang, Y.: Adaptive curriculum learning for discrete control in retro
-  platform environments. IEEE Transactions on Games pp. 1--12 (2024).
-  \doi{10.1109/TG.2024.10896424}
+\bibitem{cobbe2020leveraging}
+Cobbe, K., Hesse, C., Hilton, J., Schulman, J.: Leveraging procedural
+  generation to benchmark reinforcement learning. In: Proceedings of the 37th
+  International Conference on Machine Learning (ICML). Proceedings of Machine
+  Learning Research, vol.~119, pp. 2048--2056. PMLR (2020)
 
 \bibitem{damynghequangtrung_tomb}
 {Da My Nghe Quang Trung}: Ancient {Vietnamese} architecture and traditional
   stone tomb complexes.
   \url{https://damynghequangtrung.com/kien-truc-co-viet-nam-va-kien-truc-lang-mo-da-o-viet-nam/}
 
+\bibitem{hart1968formal}
+Hart, P.E., Nilsson, N.J., Raphael, B.: A formal basis for the heuristic
+  determination of minimum cost paths. IEEE Transactions on Systems Science and
+  Cybernetics  \textbf{4}(2),  100--107 (1968). \doi{10.1109/TSSC.1968.300136}
+
 \bibitem{isele2018selective}
 Isele, D., Cosgun, A.: Selective experience replay for lifelong learning. In:
   Proceedings of the AAAI Conference on Artificial Intelligence (AAAI).
   vol.~32, pp. 3335--3342 (2018). \doi{10.1609/aaai.v32i1.11697}
 
-\bibitem{khalid2024mario}
-Khalid, M.A., et~al.: Deep reinforcement learning for platformer games: A
-  benchmark on {Super Mario Bros.} In: IEEE Conference on Games (CoG).
-  pp.~1--8. IEEE (2024). \doi{10.1109/CoG58457.2024.10896445}
+\bibitem{justesen2020deep}
+Justesen, N., Bontrager, P., Togelius, J., Risi, S.: Deep learning for video
+  game playing. IEEE Transactions on Games  \textbf{12}(1),  1--20 (2020).
+  \doi{10.1109/TG.2019.2896986}
+
+\bibitem{mnih2016asynchronous}
+Mnih, V., Badia, A.P., Mirza, M., Graves, A., Lillicrap, T., Harley, T.,
+  Silver, D., Kavukcuoglu, K.: Asynchronous methods for deep reinforcement
+  learning. In: Proceedings of the 33rd International Conference on Machine
+  Learning (ICML). Proceedings of Machine Learning Research, vol.~48, pp.
+  1928--1937. PMLR (2016)
 
 \bibitem{mnih2015human}
 Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A.A., Veness, J., Bellemare, M.G.,
@@ -59,6 +72,18 @@ Narvekar, S., Peng, B., Leonetti, M., Sinapov, J., Taylor, M.E., Stone, P.:
   Curriculum learning for reinforcement learning domains: A framework and
   survey. Journal of Machine Learning Research  \textbf{21}(181),  1--50 (2020)
 
+\bibitem{ng1999policy}
+Ng, A.Y., Harada, D., Russell, S.J.: Policy invariance under reward
+  transformations: Theory and application to reward shaping. In: Proceedings of
+  the 16th International Conference on Machine Learning (ICML). pp. 278--287.
+  Morgan Kaufmann (1999)
+
+\bibitem{pathak2017curiosity}
+Pathak, D., Agrawal, P., Efros, A.A., Darrell, T.: Curiosity-driven exploration
+  by self-supervised prediction. In: Proceedings of the 34th International
+  Conference on Machine Learning (ICML). Proceedings of Machine Learning
+  Research, vol.~70, pp. 2778--2787. PMLR (2017)
+
 \bibitem{pinterest_catholic_tomb}
 {Pinterest Archive}: Catholic cross stone tombstone reference.
   \url{https://www.pinterest.com/pin/344947652682975661/}
@@ -70,6 +95,16 @@ Narvekar, S., Peng, B., Leonetti, M., Sinapov, J., Taylor, M.E., Stone, P.:
 \bibitem{pinterest_aodai}
 {Pinterest Archive}: Traditional {Vietnamese} {Ao Dai} and {Khan Dong} attire.
   \url{https://www.pinterest.com/pin/486036984795849882/}
+
+\bibitem{pohl1970heuristic}
+Pohl, I.: Heuristic search viewed as path finding in a graph. Artificial
+  Intelligence  \textbf{1}(3--4),  193--204 (1970).
+  \doi{10.1016/0004-3702(70)90007-X}
+
+\bibitem{randlov1998learning}
+Randl{\o}v, J., Alstr{\o}m, P.: Learning to drive a bicycle using reinforcement
+  learning and shaping. In: Proceedings of the 15th International Conference on
+  Machine Learning (ICML). pp. 463--471. Morgan Kaufmann (1998)
 
 \bibitem{ray2024dynamic}
 Ray, J.K., Logof{\u{a}}tu, D., B{\u{a}}dic{\u{a}}, C.: Dynamic stacking
@@ -118,10 +153,5 @@ Sutton, R.S., Barto, A.G.: Reinforcement Learning: An Introduction. MIT Press,
 \bibitem{watkins1992q}
 Watkins, C.J.C.H., Dayan, P.: Q-learning. Machine Learning  \textbf{8}(3),
   279--292 (1992). \doi{10.1007/BF00992698}
-
-\bibitem{zhang2023comparative}
-Zhang, H., Liu, X.: Comparative evaluation of reward shaping strategies in
-  reinforcement learning for obstacle navigation. IEEE Access  \textbf{11},
-  104210--104222 (2023). \doi{10.1109/ACCESS.2023.10310649}
 
 \end{thebibliography}
