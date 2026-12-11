@@ -1,0 +1,327 @@
+\section{Experimental Results \& Evaluation}
+\label{sec:eval}
+
+This section reports the test results for our agents across Levels~1--7. We first run a controlled ablation comparing the three hybrid variants (\texttt{hybrid\_expected}, \texttt{hybrid\_linear}, and \texttt{hybrid\_hazard\_gated}) to select \texttt{hybrid\_expected}, and then evaluate Tabular Q-Learning against Hybrid Expected SARSA~\cite{watkins1992q,van2009theoretical,sutton2018reinforcement} across Curriculum and Separate training and three reward settings, followed by sample efficiency, failure causes, and generalization on unseen maps.
+
+\subsection{Setup}
+\label{subsec:setup}
+
+We run all experiments on Levels~1--7 using $8$ random seeds ($42$ to $49$); Level~8 is excluded from automated evaluation as an un-evaluated showcase stage due to its high hazard density. Each level uses its own episode budget and procedural map rotation interval (re-warming $\epsilon \ge 0.25$ on map changes) so harder stages receive more training steps without overfitting to one layout (Table~\ref{tab:hyperparams}). Both agents use the state discretization, update rules, and reward strategies defined in Sections~\ref{sec:approach} and~\ref{sec:impl} (with $\gamma = 0.95$, linear $\alpha$ decay from $0.20$ to $0.05$, and action repeat $1$).
+
+As detailed in Section~\ref{subsec:training_modes} and Table~\ref{tab:training_modes}, \textbf{Curriculum} mode~\cite{bengio2009curriculum} carries a single shared $Q$-table across stages with winning-path backward replay~\cite{rolnick2019experience}, prior-stage rehearsal, zero-shot probes, and performance-gated reverse spawns (re-warming $\epsilon$ to $0.30$ or $0.25$ on shifts with decay $0.985$). By contrast, \textbf{Separate} mode trains a fresh $Q$-table per stage with no replay or rehearsal, using fixed-schedule reverse-spawn blocks ($75\%$, $50\%$, and $25\%$ over the first $18\%$, $36\%$, and $54\%$ of episodes on Levels~4--7) before full-start play ($x=50$).
+
+\begin{table}[t]
+\caption{Training setup and hyperparameters across Levels~1--7 (8 seeds: 42--49).}
+\label{tab:hyperparams}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+\textbf{Setting} & \textbf{Value} \\
+\midrule
+Episodes per level (L1--L7) & $1\text{k}$ (L1), $8\text{k}$ (L2), $10\text{k}$ (L3), $20\text{k}$ (L4), $100\text{k}$ each (L5--L7) \\
+Map rotation interval & $100$ (L1), $150$ (L2), $500$ (L3), $200$ (L4), $5{,}000$ eps (L5--L7); re-warms $\epsilon \ge 0.25$ \\
+Learning rate ($\alpha$) / Discount ($\gamma$) & Linear decay $0.20 \to 0.05$ per stage / $\gamma = 0.95$ \\
+Exploration ($\epsilon$) & $1.0 \to 0.01$; base decay $0.997$ ($0.993$ on L2, $0.9997$ on L4; $0.985$ in reverse spawns) \\
+Curriculum vs.\ Separate & Shared $Q$-table, path replay, rehearsal, gated spawns vs.\ fresh $Q$-table, fixed spawn blocks \\
+Evaluation protocol ($\epsilon = 0.0$) & $50$ canonical-map episodes; $100$ unseen procedural seeds ($0$--$99$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+At stage completion, we report \textbf{Canonical Trained WR} (greedy win rate on the canonical map), \textbf{Steps to Clear} (mean winning-episode length), \textbf{Blind Eval WR} (greedy win rate on unseen procedural maps), and \textbf{Blind Avg Progress} (mean fraction of the level traversed on unseen maps). All $84$ configurations ($7$ levels $\times$ $2$ agents $\times$ $2$ modes $\times$ $3$ rewards) completed all $8$ seeds ($672$ runs total).
+
+\subsection{Hybrid Architecture Comparison}
+\label{subsec:hybrid_arch}
+
+Before running the full $7$-level benchmark, we compared the three Hybrid Q-SARSA variants defined in Section~\ref{subsec:hybrid_formulation} (Table~\ref{tab:hybrid_comparison}): \textbf{Hybrid Expected} (\texttt{hybrid\_expected}), \textbf{Hybrid Linear} (\texttt{hybrid\_linear}, $\beta = 0.25$), and \textbf{Hybrid Hazard-Gated} (\texttt{hybrid\_hazard\_gated}, $\beta = 0.25$). This standalone $3$-variant ablation ran in Separate mode with Balanced reward (ghost-stage $\epsilon_{\text{rewarm}} = 0.45$) across $8$ seeds ($42$--$49$) on a representative $5$-level subset covering static obstacles (Level~1), single moving ghosts (Level~2), fire pits with ghosts (Level~3), dual lasers with cascading pits (Level~4), and dense multi-hazard corridors (Level~6), totaling $40$ runs per variant ($120$ runs). Levels~5 and~7 were omitted from this ablation because both yield $0.0\%$ Canonical Trained WR across all agents in the main benchmark. Because this ablation ran under its own standalone configuration, absolute values are compared strictly within Table~\ref{tab:hybrid_arch_comp} rather than directly against Table~\ref{tab:overall_winrates}.
+
+\begin{table}[t]
+\caption{Controlled 3-hybrid architecture comparison in Separate mode with Balanced reward and ghost-stage $\epsilon_{\text{rewarm}} = 0.45$ ($n=8$ seeds: $42$--$49$, $40$ runs per variant across Levels~1, 2, 3, 4, and~6). Values are mean $\pm$ SD. Note that \textit{Eps to $\ge 80\%$ Win} on Levels~4 and~6 reflects early reverse-spawn training rather than full-map clears (cf.\ DNC in Table~\ref{tab:sample_efficiency}).}
+\label{tab:hybrid_arch_comp}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Level} & \textbf{Variant} & \textbf{Canon.\ Train WR} & \textbf{100-Seed Blind WR} & \textbf{Blind Avg Prog.} & \textbf{Last-100 Train WR} & \textbf{Eps to $\ge 80\%$ Win ($k/8$)} \\
+\midrule
+Level 1 & Hybrid Expected      & \textbf{100.0 $\pm$ 0.0\%} & \textbf{100.0 $\pm$ 0.0\%} & \textbf{100.0 $\pm$ 0.0\%} & 100.0 $\pm$ 0.0\% & \textbf{122 $\pm$ 10} (8/8) \\
+Level 1 & Hybrid Linear        & 87.5 $\pm$ 35.4\%  & 87.5 $\pm$ 35.4\%  & 91.6 $\pm$ 23.6\%  & 100.0 $\pm$ 0.0\% & 127 $\pm$ 10 (8/8) \\
+Level 1 & Hybrid Hazard-Gated  & 87.5 $\pm$ 35.4\%  & 87.5 $\pm$ 35.4\%  & 91.6 $\pm$ 23.6\%  & 100.0 $\pm$ 0.0\% & 127 $\pm$ 10 (8/8) \\
+\midrule
+Level 2 & Hybrid Expected      & 12.5 $\pm$ 35.4\%  & 38.6 $\pm$ 46.9\%  & 56.6 $\pm$ 34.8\%  & \textbf{20.4 $\pm$ 5.3\%}  & DNC (0/8) \\
+Level 2 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & \textbf{56.4 $\pm$ 34.2\%}  & \textbf{74.1 $\pm$ 26.1\%}  & 19.0 $\pm$ 7.8\%  & DNC (0/8) \\
+Level 2 & Hybrid Hazard-Gated  & \textbf{25.0 $\pm$ 46.3\%}  & 18.6 $\pm$ 30.6\%  & 46.1 $\pm$ 24.0\%  & 15.4 $\pm$ 8.6\%  & 4{,}617 $\pm$ 0 (1/8) \\
+\midrule
+Level 3 & Hybrid Expected      & \textbf{12.5 $\pm$ 35.4\%}  & 48.6 $\pm$ 9.8\%   & 71.9 $\pm$ 6.4\%   & \textbf{17.5 $\pm$ 11.5\%} & DNC (0/8) \\
+Level 3 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & \textbf{53.8 $\pm$ 22.8\%}  & \textbf{74.8 $\pm$ 13.5\%}  & 8.5 $\pm$ 6.8\%   & DNC (0/8) \\
+Level 3 & Hybrid Hazard-Gated  & 0.0 $\pm$ 0.0\%    & 30.5 $\pm$ 32.3\%  & 53.2 $\pm$ 27.1\%  & 4.4 $\pm$ 2.4\%   & DNC (0/8) \\
+\midrule
+Level 4 & Hybrid Expected      & 0.0 $\pm$ 0.0\%    & 2.1 $\pm$ 2.5\%    & 32.8 $\pm$ 7.5\%   & 0.0 $\pm$ 0.0\%   & \textbf{2{,}544 $\pm$ 608} (7/8) \\
+Level 4 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & 2.2 $\pm$ 2.5\%    & 31.0 $\pm$ 7.7\%   & 0.0 $\pm$ 0.0\%   & 2{,}660 $\pm$ 669 (7/8) \\
+Level 4 & Hybrid Hazard-Gated  & 0.0 $\pm$ 0.0\%    & \textbf{2.5 $\pm$ 2.2\%}    & \textbf{32.8 $\pm$ 4.7\%}   & 0.0 $\pm$ 0.0\%   & 2{,}656 $\pm$ 670 (7/8) \\
+\midrule
+Level 6 & Hybrid Expected      & \textbf{12.5 $\pm$ 35.4\%}  & \textbf{3.1 $\pm$ 2.4\%}    & \textbf{31.0 $\pm$ 2.3\%}   & 22.5 $\pm$ 28.5\% & \textbf{877 $\pm$ 468} (8/8) \\
+Level 6 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & 1.4 $\pm$ 1.1\%    & 27.5 $\pm$ 1.9\%   & 20.6 $\pm$ 26.9\% & 910 $\pm$ 405 (8/8) \\
+Level 6 & Hybrid Hazard-Gated  & 0.0 $\pm$ 0.0\%    & 1.8 $\pm$ 3.0\%    & 28.6 $\pm$ 3.9\%   & \textbf{31.4 $\pm$ 31.4\%} & 968 $\pm$ 453 (8/8) \\
+\midrule
+Macro-Avg & Hybrid Expected    & \textbf{27.50\%} & 38.50\% & 58.45\% & --- & --- \\
+Macro-Avg & Hybrid Linear      & 17.50\% & \textbf{40.25\%} & \textbf{59.79\%} & --- & --- \\
+Macro-Avg & Hybrid Hazard-Gated & 22.50\% & 28.18\% & 50.46\% & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:hybrid_arch_comp} supports selecting \texttt{hybrid\_expected} for the full $7$-level evaluation in Sections~\ref{subsec:overall_rewards}--\ref{subsec:blind_eval}:
+\begin{itemize}
+    \item \textbf{Highest canonical reliability.} \texttt{hybrid\_expected} achieves the highest Macro Canonical Win Rate ($27.50\%$ vs.\ $17.50\%$ for Linear and $22.50\%$ for Hazard-Gated). It is the only variant to solve all $8/8$ seeds on Level~1 ($100.0\%$ Canonical and Blind WR, while both alternatives fail one seed at $87.5\%$) and the only variant with non-zero canonical clears on both Level~3 ($12.5\%$) and Level~6 ($12.5\%$, where it also leads Blind WR at $3.1\%$ vs.\ $1.4\%$ and $1.8\%$).
+    \item \textbf{Better balance than Hazard-Gated and lower variance than Linear.} \texttt{hybrid\_hazard\_gated} falls behind on Levels~2 and~3 ($18.6\%$ and $30.5\%$ Blind WR; $28.18\%$ Macro Blind WR) because switching to a pure greedy $\max$ target whenever a hazard channel is active drops $\epsilon$-risk protection near pits and ghosts. Although \texttt{hybrid\_linear} edges out \texttt{hybrid\_expected} in Macro Blind WR ($40.25\%$ vs.\ $38.50\%$) due to higher procedural scores on Levels~2 and~3 ($56.4\%$ vs.\ $38.6\%$ and $53.8\%$ vs.\ $48.6\%$), it suffers larger seed variance on Level~1 ($35.4\%$ vs.\ $0.0\%$) and Level~3 ($22.8\%$ vs.\ $9.8\%$), scores $0.0\%$ canonical wins on Levels~2, 3, and~6, and trails on Level~6 Blind WR ($1.4\%$ vs.\ $3.1\%$).
+    \item \textbf{Fastest early convergence without extra tuning.} \texttt{hybrid\_expected} reaches the $80\%$ training win-rate threshold fastest on every level where seeds cross it ($122$ episodes on Level~1, $2{,}544$ on Level~4, and $877$ on Level~6) and requires no fixed mixing parameter $\beta$.
+\end{itemize}
+
+\subsection{Overall Results \& Reward Choice}
+\label{subsec:overall_rewards}
+
+Table~\ref{tab:overall_winrates} gives the full win-rate scoreboard across Levels~1--7, and Fig.~\ref{fig:reward_trajectories} plots the smoothed training return curves.
+
+\begin{table}[t]
+\caption{Canonical Trained Win Rate (\%) and 100-Seed Blind Evaluation Win Rate (\%) across Levels~1--7 (mean $\pm$ SD over 8 seeds). $\Delta$ equals Hybrid minus Tabular on unrounded Trained WR means (e.g., Level~3 Balanced Curriculum: $0.75 - 12.50 = -11.75 \to -11.8\%$).}
+\label{tab:overall_winrates}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Level} & \textbf{Reward} & \textbf{Tabular Curr} & \textbf{Hybrid Curr} & \textbf{$\Delta$ Curr} & \textbf{Tabular Sep} & \textbf{Hybrid Sep} & \textbf{$\Delta$ Sep} \\
+ & & \textbf{(Train / Blind)} & \textbf{(Train / Blind)} & \textbf{(Train)} & \textbf{(Train / Blind)} & \textbf{(Train / Blind)} & \textbf{(Train)} \\
+\midrule
+Level 1 & Balanced & 87.5 $\pm$ 35.4\% / 83.1 $\pm$ 34.1\% & 100.0 $\pm$ 0.0\% / 100.0 $\pm$ 0.0\% & +12.5\% & 100.0 $\pm$ 0.0\% / 100.0 $\pm$ 0.0\% & 100.0 $\pm$ 0.0\% / 100.0 $\pm$ 0.0\% & +0.0\% \\
+Level 1 & Dense & 87.5 $\pm$ 35.4\% / 81.6 $\pm$ 36.9\% & 100.0 $\pm$ 0.0\% / 100.0 $\pm$ 0.0\% & +12.5\% & 100.0 $\pm$ 0.0\% / 94.1 $\pm$ 11.4\% & 100.0 $\pm$ 0.0\% / 100.0 $\pm$ 0.0\% & +0.0\% \\
+Level 1 & Sparse & 50.0 $\pm$ 53.5\% / 37.8 $\pm$ 46.5\% & 87.5 $\pm$ 35.4\% / 75.8 $\pm$ 44.9\% & +37.5\% & 75.0 $\pm$ 46.3\% / 53.1 $\pm$ 50.8\% & 62.5 $\pm$ 51.8\% / 51.0 $\pm$ 42.8\% & -12.5\% \\
+\midrule
+Level 2 & Balanced & 25.0 $\pm$ 46.3\% / 27.6 $\pm$ 20.0\% & 12.5 $\pm$ 35.4\% / 19.8 $\pm$ 21.2\% & -12.5\% & 75.0 $\pm$ 46.3\% / 58.2 $\pm$ 28.1\% & 37.5 $\pm$ 51.8\% / 29.6 $\pm$ 38.0\% & -37.5\% \\
+Level 2 & Dense & 0.0 $\pm$ 0.0\% / 47.4 $\pm$ 26.2\% & 12.5 $\pm$ 35.4\% / 27.9 $\pm$ 29.1\% & +12.5\% & 37.5 $\pm$ 51.8\% / 42.4 $\pm$ 28.6\% & 25.0 $\pm$ 46.3\% / 17.6 $\pm$ 23.1\% & -12.5\% \\
+Level 2 & Sparse & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+\midrule
+Level 3 & Balanced & 12.5 $\pm$ 35.4\% / 13.6 $\pm$ 10.8\% & 0.8 $\pm$ 2.1\% / 7.4 $\pm$ 9.6\% & -11.8\% & 25.0 $\pm$ 46.3\% / 25.9 $\pm$ 16.2\% & 12.5 $\pm$ 35.4\% / 10.6 $\pm$ 6.1\% & -12.5\% \\
+Level 3 & Dense & 0.0 $\pm$ 0.0\% / 16.8 $\pm$ 12.1\% & 0.0 $\pm$ 0.0\% / 6.6 $\pm$ 11.4\% & +0.0\% & 12.5 $\pm$ 35.4\% / 18.9 $\pm$ 14.3\% & 12.5 $\pm$ 35.4\% / 6.6 $\pm$ 8.5\% & +0.0\% \\
+Level 3 & Sparse & 0.0 $\pm$ 0.0\% / 0.1 $\pm$ 0.3\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.1 $\pm$ 0.3\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+\midrule
+Level 4 & Balanced & 0.0 $\pm$ 0.0\% / 1.8 $\pm$ 1.6\% & 0.0 $\pm$ 0.0\% / 1.6 $\pm$ 2.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 1.8 $\pm$ 1.7\% & 0.0 $\pm$ 0.0\% / 2.1 $\pm$ 2.0\% & +0.0\% \\
+Level 4 & Dense & 0.0 $\pm$ 0.0\% / 1.0 $\pm$ 1.4\% & 0.0 $\pm$ 0.0\% / 0.9 $\pm$ 1.2\% & +0.0\% & 0.0 $\pm$ 0.0\% / 1.2 $\pm$ 1.0\% & 0.0 $\pm$ 0.0\% / 1.6 $\pm$ 1.1\% & +0.0\% \\
+Level 4 & Sparse & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+\midrule
+Level 5 & Balanced & 0.0 $\pm$ 0.0\% / 0.2 $\pm$ 0.5\% & 0.0 $\pm$ 0.0\% / 0.4 $\pm$ 0.5\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.1 $\pm$ 0.3\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+Level 5 & Dense & 0.0 $\pm$ 0.0\% / 0.2 $\pm$ 0.5\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.4 $\pm$ 0.5\% & 0.0 $\pm$ 0.0\% / 0.1 $\pm$ 0.3\% & +0.0\% \\
+Level 5 & Sparse & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+\midrule
+Level 6 & Balanced & 0.0 $\pm$ 0.0\% / 1.0 $\pm$ 2.1\% & 0.0 $\pm$ 0.0\% / 1.2 $\pm$ 0.9\% & +0.0\% & 0.0 $\pm$ 0.0\% / 1.1 $\pm$ 1.0\% & 0.0 $\pm$ 0.0\% / 1.1 $\pm$ 1.4\% & +0.0\% \\
+Level 6 & Dense & 0.0 $\pm$ 0.0\% / 0.4 $\pm$ 0.7\% & 0.0 $\pm$ 0.0\% / 0.1 $\pm$ 0.3\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.4 $\pm$ 0.7\% & 0.0 $\pm$ 0.0\% / 0.5 $\pm$ 0.9\% & +0.0\% \\
+Level 6 & Sparse & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+\midrule
+Level 7 & Balanced & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+Level 7 & Dense & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+Level 7 & Sparse & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & 0.0 $\pm$ 0.0\% / 0.0 $\pm$ 0.0\% & +0.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_reward_trajectories.pdf}
+\caption{Smoothed training return trajectories (mean $\pm$ 1 SD across seeds 42--49) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}
+\label{fig:reward_trajectories}
+\end{figure}
+
+Comparing the three reward settings shows why Balanced is our main choice:
+\begin{itemize}
+    \item \textbf{Sparse breaks down after Level~1.} On Level~1, agents reach $50.0\%$--$87.5\%$ Trained WR ($37.8\%$--$75.8\%$ Blind WR). From Level~2 to Level~7, Trained WR is $0.0\%$ everywhere and Blind WR stays at $0.0\%$--$0.1\%$. In Fig.~\ref{fig:reward_trajectories} (top row), Sparse returns on Levels~3--7 hover near $-50$ to $+10$ (outside brief reverse-spawn peaks on Level~5 and Level~6 Separate) because random actions rarely cross rotating procedural maps without intermediate reward feedback.
+    \item \textbf{Dense learns early stages but lags on hard timing.} Dense matches Balanced on Level~1 ($87.5\%$--$100.0\%$ Trained WR) and reaches $47.4\%$ Blind WR on Level~2 Tabular Curriculum (vs.\ $27.6\%$ under Balanced) because distance shaping pushes the agent forward quickly. However, on Level~2 Separate ($37.5\%$ vs.\ $75.0\%$ Trained WR) and Level~3 Separate ($12.5\%$ vs.\ $25.0\%$ Trained WR), Dense falls behind Balanced. On Levels~4--7, Dense still earns high return curves in Fig.~\ref{fig:reward_trajectories} ($+300$ to $+1{,}240$, peaking on Level~6 Separate) simply by moving right before hitting hazards, while Trained WR stays at $0.0\%$.
+    \item \textbf{Balanced gives the strongest overall results.} Balanced achieves the highest win rates across Levels~1--4 and~6 (tying Dense on Level~5 at $0.0\%$ Trained WR and $0.4 \pm 0.5\%$ peak Blind WR), including the highest Blind WR on Level~4 ($1.6\%$--$2.1\%$) and Level~6 ($1.0\%$--$1.2\%$). We fix Reward to \textbf{Balanced} in Sections~\ref{subsec:curr_vs_sep}--\ref{subsec:sample_efficiency}.
+\end{itemize}
+
+\subsection{Curriculum vs.\ Separate \& Agent Comparison}
+\label{subsec:curr_vs_sep}
+
+With Reward fixed to \textbf{Balanced}, Fig.~\ref{fig:balanced_overview} shows the full 7-level training win-rate (\texttt{Win50}) curves, and Fig.~\ref{fig:spotlight_l3_l4_l6} zooms in on Levels~3, 4, and 6.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_balanced_overview.pdf}
+\caption{Balanced-reward training \texttt{Win50} (mean $\pm$ 1 SD) and exploration rate $\epsilon$ across Levels~1--7 for Curriculum (top; multi-stage Curriculum Mode) and Separate Training (bottom).}
+\label{fig:balanced_overview}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_spotlight_l3_l4_l6.pdf}
+\caption{Within-level training \texttt{Win50} on Level~3 (10k eps), Level~4 (20k eps), and Level~6 (100k eps) under Balanced reward for Curriculum (top) and Separate (bottom).}
+\label{fig:spotlight_l3_l4_l6}
+\end{figure}
+
+Three clear comparisons stand out across agents and training modes:
+\begin{itemize}
+    \item \textbf{Hybrid Expected SARSA vs.\ Tabular Q-Learning.} On Level~1, Hybrid Expected Curriculum ($100.0\%$ Trained and Blind WR) outperforms Tabular Curriculum ($87.5\%$ Trained / $83.1\%$ Blind WR, $\Delta = +12.5\%$), while both agents reach $100.0\%$ Trained and Blind WR in Separate mode. On Levels~2 and~3, however, Tabular outperforms Hybrid in both modes: $75.0\%$ vs.\ $37.5\%$ Trained WR ($58.2\%$ vs.\ $29.6\%$ Blind WR) on Level~2 Separate, and $25.0\%$ vs.\ $12.5\%$ Trained WR ($25.9\%$ vs.\ $10.6\%$ Blind WR) on Level~3 Separate. When maps rotate every $150$--$500$ episodes, Expected SARSA's $\epsilon$-weighted expectation~\eqref{eq:expected_sarsa} updates more cautiously, whereas Tabular's $\max$ update adapts faster before the next map change.
+    \item \textbf{Separate beats Curriculum on Levels~2 and~3.} On Level~2 Balanced, Curriculum drops to $25.0\%$ Trained WR ($27.6\%$ Blind) for Tabular and $12.5\%$ ($19.8\%$) for Hybrid---roughly half or less of Separate's rates above. The same gap holds on Level~3 ($12.5\%$ vs.\ $25.0\%$ for Tabular; $0.8\%$ vs.\ $12.5\%$ for Hybrid). This gap arises because Curriculum mode's winning-path self-imitation replay repeatedly reinforces early winning trajectories and overfits the Q-table to transient layouts before the procedural map rotates.
+    \item \textbf{Spotlight on Levels~3, 4, and 6 (Fig.~\ref{fig:spotlight_l3_l4_l6}).} Because every map rotation re-warms $\epsilon$ to at least $0.25$, Levels~1--3 never stay at $0.01$: on Level~3, sawtooth $\epsilon$ spikes appear every $500$ episodes, with Separate peaking higher ($20.2\%$ Tabular / $11.8\%$ Hybrid \texttt{Win50}) than Curriculum ($4.8\%$ / $7.2\%$). On Level~4, $200$-episode rotations with $0.9997$ decay hold Separate $\epsilon$ in $[0.235, 0.250]$, and both modes drop to $0.0\%$--$0.2\%$ \texttt{Win50} after reverse spawns end. On Level~6 Separate (bottom right), \texttt{Win50} reaches $98.8\%$ (Tabular) and $99.0\%$ (Hybrid) during the first $18\text{k}$ episodes ($75\%$ reverse spawn), drops sharply at each $5\text{k}$ map rotation and at the $18\text{k}$, $36\text{k}$, and $54\text{k}$ reverse-spawn shifts, and ends at $4.0\%$ / $18.0\%$ on rotated maps ($0.0\%$ on the canonical map).
+\end{itemize}
+
+\subsection{Sample Efficiency \& Compute Budget}
+\label{subsec:sample_efficiency}
+
+Holding Reward fixed to \textbf{Balanced}, Table~\ref{tab:sample_efficiency} compares convergence rate ($k/8$ seeds clearing the stage), Steps to Clear, Trained Reward, and 100-Seed Blind Avg Progress across Levels~1--7.
+
+\begin{table}[t]
+\caption{Convergence ($k/8$), Steps to Clear (over converging seeds; DNC = Did Not Converge), Trained Reward, and 100-Seed Blind Avg Progress (\%) under Balanced reward.}
+\label{tab:sample_efficiency}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Level} & \textbf{Agent \& Mode} & \textbf{Conv. ($k/8$)} & \textbf{Steps to Clear} & \textbf{Trained Reward} & \textbf{Blind Avg Progress} \\
+\midrule
+Level 1 & Tabular Curriculum & 7/8 & 198.3 $\pm$ 41.8 & +868.0 $\pm$ 395.2 & 86.5 $\pm$ 33.0\% \\
+Level 1 & Tabular Separate & 8/8 & 199.4 $\pm$ 41.9 & +1007.3 $\pm$ 5.8 & 100.0 $\pm$ 0.0\% \\
+Level 1 & Hybrid Expected Curriculum & 8/8 & 198.6 $\pm$ 13.2 & +1002.2 $\pm$ 4.6 & 100.0 $\pm$ 0.0\% \\
+Level 1 & Hybrid Expected Separate & 8/8 & 207.0 $\pm$ 0.0 & +999.0 $\pm$ 0.8 & 100.0 $\pm$ 0.0\% \\
+\midrule
+Level 2 & Tabular Curriculum & 2/8 & 239.5 $\pm$ 7.8 & +620.2 $\pm$ 387.4 & 57.6 $\pm$ 13.7\% \\
+Level 2 & Tabular Separate & 6/8 & 245.5 $\pm$ 7.7 & +1006.0 $\pm$ 370.3 & 74.5 $\pm$ 20.3\% \\
+Level 2 & Hybrid Expected Curriculum & 1/8 & 236.0 $\pm$ 0.0 & +464.7 $\pm$ 329.0 & 47.6 $\pm$ 17.9\% \\
+Level 2 & Hybrid Expected Separate & 3/8 & 228.7 $\pm$ 1.5 & +736.0 $\pm$ 403.6 & 52.7 $\pm$ 28.7\% \\
+\midrule
+Level 3 & Tabular Curriculum & 1/8 & 389.0 $\pm$ 0.0 & +536.3 $\pm$ 385.0 & 44.9 $\pm$ 10.4\% \\
+Level 3 & Tabular Separate & 2/8 & 325.5 $\pm$ 14.8 & +729.8 $\pm$ 426.1 & 53.7 $\pm$ 15.8\% \\
+Level 3 & Hybrid Expected Curriculum & 1/8 & 334.7 $\pm$ 0.0 & +485.8 $\pm$ 176.1 & 35.0 $\pm$ 11.3\% \\
+Level 3 & Hybrid Expected Separate & 1/8 & 361.0 $\pm$ 0.0 & +606.7 $\pm$ 355.7 & 38.8 $\pm$ 8.5\% \\
+\midrule
+Level 4 & Tabular Curriculum & 0/8 & DNC & +699.0 $\pm$ 337.8 & 32.9 $\pm$ 4.2\% \\
+Level 4 & Tabular Separate & 0/8 & DNC & +655.2 $\pm$ 459.0 & 30.4 $\pm$ 6.9\% \\
+Level 4 & Hybrid Expected Curriculum & 0/8 & DNC & +688.6 $\pm$ 358.6 & 29.5 $\pm$ 6.0\% \\
+Level 4 & Hybrid Expected Separate & 0/8 & DNC & +664.2 $\pm$ 194.2 & 29.9 $\pm$ 4.7\% \\
+\midrule
+Level 5 & Tabular Curriculum & 0/8 & DNC & +370.4 $\pm$ 182.7 & 22.7 $\pm$ 1.3\% \\
+Level 5 & Tabular Separate & 0/8 & DNC & +237.4 $\pm$ 86.2 & 23.5 $\pm$ 2.2\% \\
+Level 5 & Hybrid Expected Curriculum & 0/8 & DNC & +310.8 $\pm$ 90.4 & 23.8 $\pm$ 1.5\% \\
+Level 5 & Hybrid Expected Separate & 0/8 & DNC & +257.1 $\pm$ 73.8 & 23.5 $\pm$ 1.7\% \\
+\midrule
+Level 6 & Tabular Curriculum & 0/8 & DNC & +364.7 $\pm$ 225.1 & 26.7 $\pm$ 4.6\% \\
+Level 6 & Tabular Separate & 0/8 & DNC & +324.2 $\pm$ 324.8 & 27.8 $\pm$ 2.7\% \\
+Level 6 & Hybrid Expected Curriculum & 0/8 & DNC & +388.8 $\pm$ 123.1 & 26.4 $\pm$ 1.8\% \\
+Level 6 & Hybrid Expected Separate & 0/8 & DNC & +342.7 $\pm$ 229.3 & 28.1 $\pm$ 2.8\% \\
+\midrule
+Level 7 & Tabular Curriculum & 0/8 & DNC & +468.2 $\pm$ 176.1 & 14.6 $\pm$ 1.7\% \\
+Level 7 & Tabular Separate & 0/8 & DNC & +481.6 $\pm$ 165.8 & 13.7 $\pm$ 1.2\% \\
+Level 7 & Hybrid Expected Curriculum & 0/8 & DNC & +613.6 $\pm$ 353.5 & 15.1 $\pm$ 2.5\% \\
+Level 7 & Hybrid Expected Separate & 0/8 & DNC & +347.9 $\pm$ 170.2 & 15.0 $\pm$ 1.5\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:sample_efficiency} shows three trends across the compute budget:
+\begin{enumerate}
+    \item \textbf{Level~1 converges fast across all seeds except one.} Within $1{,}000$ episodes, $31/32$ runs converge ($7/8$ for Tabular Curriculum vs.\ $8/8$ in the other three settings) in $198.3$--$207.0$ steps to clear, with Trained Reward around $+999.0$ to $+1{,}007.3$.
+    \item \textbf{Moderate completion steps and reward on Levels~2 and~3.} On Level~2, converging seeds clear in $228.7$--$245.5$ steps, with Trained Reward reaching $+1{,}006.0$ (Tabular Separate) and Blind Avg Progress spanning $47.6\%$--$74.5\%$. On Level~3, clearing takes $325.5$--$389.0$ steps, with Trained Reward up to $+729.8$ and Blind Avg Progress between $35.0\%$ and $53.7\%$.
+    \item \textbf{Partial traversal without clears on Levels~4--7.} On Levels~4--7, Trained Reward stays positive ($+237.4$ to $+699.0$) from partial traversal while Blind Avg Progress drops from $29.5\%$--$32.9\%$ (Level~4) to $22.7\%$--$23.8\%$ (Level~5), $26.4\%$--$28.1\%$ (Level~6), and $13.7\%$--$15.1\%$ (Level~7).
+\end{enumerate}
+
+\subsection{Why Hard Levels Fail \& Limitations}
+\label{subsec:failures}
+
+Table~\ref{tab:discovered_states} reports the number of discovered Q-table states across all $7$ levels and $3$ rewards. Even though each level uses the same state representation (Section~\ref{sec:approach}), visited states jump up to $150\times$ from Level~1 ($117$--$126$) to Level~5 ($8{,}978$--$17{,}850$; around $88\times$--$95\times$ under Balanced alone).
+
+\begin{table}[t]
+\caption{Discovered Q-table states (mean $\pm$ SD across 8 seeds) for Levels~1--7.}
+\label{tab:discovered_states}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Level} & \textbf{Reward} & \textbf{Tabular Curriculum} & \textbf{Hybrid Curriculum} & \textbf{Tabular Separate} & \textbf{Hybrid Separate} \\
+\midrule
+Level 1 & Balanced & 123 $\pm$ 2 & 118 $\pm$ 3 & 123 $\pm$ 2 & 119 $\pm$ 2 \\
+Level 1 & Dense & 124 $\pm$ 2 & 119 $\pm$ 2 & 123 $\pm$ 2 & 117 $\pm$ 2 \\
+Level 1 & Sparse & 125 $\pm$ 2 & 123 $\pm$ 3 & 126 $\pm$ 2 & 125 $\pm$ 2 \\
+\midrule
+Level 2 & Balanced & 243 $\pm$ 4 & 239 $\pm$ 4 & 239 $\pm$ 3 & 237 $\pm$ 3 \\
+Level 2 & Dense & 240 $\pm$ 5 & 234 $\pm$ 4 & 239 $\pm$ 5 & 229 $\pm$ 3 \\
+Level 2 & Sparse & 234 $\pm$ 5 & 227 $\pm$ 9 & 234 $\pm$ 5 & 227 $\pm$ 9 \\
+\midrule
+Level 3 & Balanced & 633 $\pm$ 20 & 616 $\pm$ 22 & 642 $\pm$ 22 & 634 $\pm$ 18 \\
+Level 3 & Dense & 622 $\pm$ 22 & 593 $\pm$ 22 & 626 $\pm$ 15 & 604 $\pm$ 18 \\
+Level 3 & Sparse & 461 $\pm$ 43 & 395 $\pm$ 32 & 461 $\pm$ 43 & 395 $\pm$ 32 \\
+\midrule
+Level 4 & Balanced & 2,740 $\pm$ 129 & 2,717 $\pm$ 123 & 2,748 $\pm$ 135 & 2,718 $\pm$ 142 \\
+Level 4 & Dense & 2,560 $\pm$ 91 & 2,452 $\pm$ 75 & 2,570 $\pm$ 141 & 2,472 $\pm$ 108 \\
+Level 4 & Sparse & 2,940 $\pm$ 171 & 2,992 $\pm$ 183 & 3,001 $\pm$ 123 & 3,108 $\pm$ 113 \\
+\midrule
+Level 5 & Balanced & 10,522 $\pm$ 183 & 10,475 $\pm$ 472 & 11,236 $\pm$ 403 & 11,232 $\pm$ 478 \\
+Level 5 & Dense & 8,978 $\pm$ 819 & 9,012 $\pm$ 420 & 9,883 $\pm$ 353 & 9,149 $\pm$ 406 \\
+Level 5 & Sparse & 16,819 $\pm$ 1,541 & 17,138 $\pm$ 1,504 & 17,798 $\pm$ 894 & 17,850 $\pm$ 891 \\
+\midrule
+Level 6 & Balanced & 6,897 $\pm$ 457 & 6,535 $\pm$ 247 & 6,169 $\pm$ 300 & 5,948 $\pm$ 319 \\
+Level 6 & Dense & 6,324 $\pm$ 270 & 5,778 $\pm$ 494 & 5,546 $\pm$ 212 & 5,363 $\pm$ 307 \\
+Level 6 & Sparse & 8,376 $\pm$ 1,042 & 7,431 $\pm$ 847 & 8,051 $\pm$ 1,127 & 7,479 $\pm$ 1,193 \\
+\midrule
+Level 7 & Balanced & 10,509 $\pm$ 830 & 10,536 $\pm$ 745 & 10,252 $\pm$ 621 & 10,264 $\pm$ 641 \\
+Level 7 & Dense & 9,178 $\pm$ 581 & 8,840 $\pm$ 437 & 8,752 $\pm$ 692 & 8,431 $\pm$ 282 \\
+Level 7 & Sparse & 13,992 $\pm$ 1,242 & 14,320 $\pm$ 1,209 & 14,453 $\pm$ 1,494 & 14,169 $\pm$ 1,129 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Three structural bottlenecks explain why Levels~4, 5, and~7 fail (beyond the reverse-spawn drop on Level~6 in Section~\ref{subsec:curr_vs_sep}):
+\begin{enumerate}
+    \item \textbf{Dual laser scissors and cascading pits (Level~4).} Level~4 pairs cascading alternating fire pits separated by a $60\text{ px}$ solid island (with a $32\text{ px}$ tombstone at $x=980$) with dual counter-rotating laser ghosts ($x=1200$ and $x=1320$, $\pm 0.045\text{ rad/tick}$). Because the discretizer (Section~\ref{sec:approach}) tracks only the single nearest laser and single nearest pit, the agent cannot see the second oncoming laser beam or plan across the narrow landing island, so clearing the first pit often carries Ho{\'a} straight into the next pit or crossfire.
+    \item \textbf{Vertical squeeze and state explosion (Level~5).} Level~5 stacks $8$ sky wisp summoners above $5$ ground sweeping lasers (alongside ground summoners and low ghosts). Jumping to avoid a ground laser pushes Ho{\'a} into descending wisps or overhead beams, and because the discretizer records only the nearest entity per channel, conflicting survival actions collapse into the same discrete state. At the same time, visited states grow sharply across Level~5 (Table~\ref{tab:discovered_states}; Sparse explores the most states via undirected wandering). Since a tabular Q-table cannot share values across similar states, rare entries in this large tail do not get enough updates between $5{,}000$-episode map rotations for Q-values to settle.
+    \item \textbf{Missing platform features and dual ambushes (Level~7).} Level~7 requires timed jumps onto floating stone platforms sitting between hellfire chasms ($x=1270$ and $x=1980$) while facing emerging grave monsters. Because the 15-tuple discretizer has no features for platform elevation, width, or landing targets, the agent cannot learn aerial platform timing.
+\end{enumerate}
+
+\subsection{Procedural Map Generalization \& 100-Seed Blind Testing}
+\label{subsec:blind_eval}
+
+Table~\ref{tab:blind_eval} reports the Dense and Sparse 100-seed Blind Avg Progress (\%) across unseen procedural map seeds ($0$--$99$), complementing the Blind Win Rates in Table~\ref{tab:overall_winrates} and the Balanced Blind Avg Progress in Table~\ref{tab:sample_efficiency}.
+
+\begin{table}[t]
+\caption{Dense and Sparse 100-Seed Blind Evaluation Avg Progress (\%) across Levels~1--7 (mean $\pm$ SD; see Table~\ref{tab:overall_winrates} for Blind WR and Table~\ref{tab:sample_efficiency} for Balanced Blind Avg Progress).}
+\label{tab:blind_eval}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Level} & \textbf{Reward} & \textbf{Tabular Curr} & \textbf{Hybrid Curr} & \textbf{Tabular Sep} & \textbf{Hybrid Sep} \\
+\midrule
+Level 1 & Dense  & 85.5 $\pm$ 33.4\% & 100.0 $\pm$ 0.0\% & 98.2 $\pm$ 3.5\%  & 100.0 $\pm$ 0.0\% \\
+Level 1 & Sparse & 48.3 $\pm$ 47.5\% & 88.5 $\pm$ 21.6\% & 65.7 $\pm$ 40.6\% & 63.3 $\pm$ 42.1\% \\
+\midrule
+Level 2 & Dense  & 69.6 $\pm$ 18.8\% & 54.5 $\pm$ 21.5\% & 63.2 $\pm$ 20.8\% & 45.5 $\pm$ 19.6\% \\
+Level 2 & Sparse & 15.7 $\pm$ 0.1\%  & 0.1 $\pm$ 0.1\%   & 15.7 $\pm$ 0.1\%  & 0.1 $\pm$ 0.1\% \\
+\midrule
+Level 3 & Dense  & 46.6 $\pm$ 11.9\% & 34.4 $\pm$ 11.3\% & 48.4 $\pm$ 15.6\% & 34.5 $\pm$ 8.9\% \\
+Level 3 & Sparse & 8.4 $\pm$ 6.4\%   & 2.9 $\pm$ 5.4\%   & 8.4 $\pm$ 6.4\%   & 2.9 $\pm$ 5.4\% \\
+\midrule
+Level 4 & Dense  & 28.0 $\pm$ 6.1\%  & 26.4 $\pm$ 5.3\%  & 27.0 $\pm$ 4.7\%  & 29.9 $\pm$ 4.0\% \\
+Level 4 & Sparse & 9.1 $\pm$ 4.9\%   & 0.0 $\pm$ 0.1\%   & 9.5 $\pm$ 6.8\%   & 1.9 $\pm$ 3.5\% \\
+\midrule
+Level 5 & Dense  & 21.9 $\pm$ 2.0\%  & 22.7 $\pm$ 2.4\%  & 21.7 $\pm$ 1.9\%  & 22.1 $\pm$ 1.1\% \\
+Level 5 & Sparse & 8.1 $\pm$ 5.4\%   & 1.1 $\pm$ 3.2\%   & 6.2 $\pm$ 5.6\%   & 0.0 $\pm$ 0.1\% \\
+\midrule
+Level 6 & Dense  & 26.1 $\pm$ 1.6\%  & 24.3 $\pm$ 2.2\%  & 25.3 $\pm$ 3.0\%  & 25.9 $\pm$ 2.7\% \\
+Level 6 & Sparse & 11.3 $\pm$ 4.8\%  & 3.5 $\pm$ 6.6\%   & 8.6 $\pm$ 5.2\%   & 3.5 $\pm$ 6.6\% \\
+\midrule
+Level 7 & Dense  & 15.2 $\pm$ 1.5\%  & 14.2 $\pm$ 1.8\%  & 14.7 $\pm$ 1.2\%  & 14.0 $\pm$ 2.0\% \\
+Level 7 & Sparse & 3.4 $\pm$ 3.1\%   & 0.1 $\pm$ 0.1\%   & 3.3 $\pm$ 2.4\%   & 0.2 $\pm$ 0.5\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:blind_eval} isolates how Dense and Sparse reward shaping affects Blind Avg Progress on unseen procedural maps:
+\begin{itemize}
+    \item \textbf{Dense progress tracks forward movement across all levels.} Under Dense reward, Tabular Curriculum reaches $69.6\%$ Blind Avg Progress on Level~2, while Levels~2--3 span $34.4\%$--$63.2\%$ across the remaining configurations before dropping to $14.0\%$--$29.9\%$ on Levels~4--7.
+    \item \textbf{Sparse reward exposes the $\max$ vs.\ $\epsilon$-expectation contrast on Levels~2--7.} Under Sparse reward, Tabular Q-Learning still reaches $3.3\%$--$15.7\%$ Blind Avg Progress via optimistic $\max$ wandering, whereas Hybrid Expected SARSA stalls at $0.0\%$--$3.5\%$ ($0.1\%$ on Level~2, $0.0\%$--$1.9\%$ on Level~4, $0.0\%$--$1.1\%$ on Level~5, and $0.1\%$--$0.2\%$ on Level~7) because its $\epsilon$-averaged bootstrap penalizes unrewarded steps. Overall, procedural map rotation helps discrete agents generalize on static and single-hazard stages, while solving Levels~4--7 reliably will require continuous function approximation beyond discrete Q-tables.
+\end{itemize}

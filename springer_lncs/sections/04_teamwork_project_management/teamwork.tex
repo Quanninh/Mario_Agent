@@ -1,0 +1,38 @@
+\section{Teamwork \& Project Management}
+\label{sec:teamwork}
+
+This study was developed by a four-member team with responsibilities partitioned along subsystem boundaries. This section summarizes task distribution, development workflow, and concept ideation.
+
+\subsection{Task Distribution and Member Contributions}
+To enable parallel development across the simulator, agents, training harness, and evaluation suite, responsibilities were divided across subsystem boundaries as summarized in \autoref{tab:team_roles}.
+
+\begin{table}[htbp]
+\caption{Task distribution and primary module ownership across the four-member team.}
+\label{tab:team_roles}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Author} & \textbf{Modules} & \textbf{Primary Contributions} \\
+\midrule
+\textbf{Tran Ninh Nhat Minh} & \texttt{core/}, \texttt{env/}, \texttt{planner/} & Headless-first \texttt{GameEnvironment} physics (axis-separated AABB, crouch-slide, double jump, 360$^\circ$ laser intersection); \texttt{RawState} representation; procedural \texttt{LevelGenerator} (Levels~1--8); Pygame \texttt{GameRenderer}; Weighted A* (\texttt{AStarPlanner}). \\
+\addlinespace
+\textbf{Ninh Hoang Quan} & \texttt{discretizer/}, \texttt{agent/} & Invariant 15-tuple state discretizer (\texttt{MarioStateDiscretizer}); \texttt{TabularQAgent} and \texttt{HybridQSARSAAgent} (Expected SARSA, linear blending, hazard-gated switching); multi-seed generalization runs. \\
+\addlinespace
+\textbf{Nguyen Vu Minh Khoi} & \texttt{rewards/}, \texttt{training/} & Sparse, Dense, and Balanced reward strategies; curriculum and separate \texttt{Trainer} loops with $\epsilon$ re-warming, path replay, and map-seed rotation; interactive playback (\texttt{play\_agent.py}). \\
+\addlinespace
+\textbf{Nguyen Duy Khanh} & \texttt{evaluation/}, \texttt{outputs/} & 8-seed evaluation and 100-seed blind-testing pipeline (Levels~1--7); multi-variant hybrid architecture comparison; vector figures (Section~\ref{sec:eval}); failure-mode analysis. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Workflow, Version Control, and Software Engineering Practices}
+\begin{itemize}
+    \item \textbf{Communication Channels and Decision-Making}: The team coordinated through weekly synchronous sprint meetings and asynchronous Discord channels. Architectural and experimental decisions (such as state-space revisions, reward scaling, and dropping unstable DQN trials in favor of tabular methods and A*) were reached by team consensus during pull-request reviews.
+    \item \textbf{Version Control (Repository)}: All code and experiments were maintained in a shared GitHub repository. Each subsystem evolved on dedicated branches (\texttt{game\_frontend}--\texttt{game\_frontend\_v4} for the environment and UI; \texttt{agent}, \texttt{generalized\_agent}, and \texttt{training} for discretization, agents, and training; \texttt{evaluation}--\texttt{evaluation\_v3} and \texttt{report}--\texttt{report\_v3} for benchmarks and LaTeX authoring), with changes merged into \texttt{main} via peer-reviewed pull requests.
+    \item \textbf{Bug Tracking and Verification}: Defects, physics edge cases, and milestone tasks were tracked via GitHub Issues, while automated \texttt{pytest} regression suites guarded against physics or interface regressions before merging.
+    \item \textbf{Software Engineering Practices (SOLID Principles)}: The codebase adheres to SOLID principles, particularly Single Responsibility, Open/Closed, and Dependency Inversion. Subsystems communicate exclusively through abstract interfaces in \texttt{core/base\_env.py} (\texttt{BaseEnvironment}, \texttt{RawState}, \texttt{GameEvents}), \texttt{core/base\_planner.py} (\texttt{BasePlanner}), and \texttt{core/interfaces.py} (\texttt{BaseDiscretizer}, \texttt{BaseRewardStrategy}, \texttt{BaseAgent}), allowing physics, UI, and learning algorithms to evolve independently.
+\end{itemize}
+
+\subsection{Ideation and Concept Development}
+During initial ideation, the team considered standard benchmarks such as grid-world mazes and generic platformer clones before designing \textit{Ho{\'a}'s Midnight Escape} around Vietnamese cultural heritage and folklore. This framing naturally introduced diverse hazard mechanics (erupting fire pits, sweeping laser spirits, parabolic wisp projectiles, and pit-vaulting grave monsters). Although the team also explored Deep Q-Networks (DQN) in preliminary trials, training proved unstable under sparse multi-hazard rewards, motivating a focused comparison between Tabular Q-Learning, Hybrid Expected SARSA, and a deterministic Weighted A* baseline.
