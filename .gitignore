@@ -17,3 +17,5 @@ venv/
 specs/
 checkpoints/
 outputs/
+.pytest_cache/
+texput.log

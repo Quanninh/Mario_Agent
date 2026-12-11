@@ -1,17 +1,11 @@
-# Core RL and Simulation
-gymnasium>=0.29.0
-pygame>=2.5.0
+# Core RL, Simulation, and Data Logging
 numpy>=1.24.0
+pygame>=2.5.0
+pandas>=2.0.0
 
-# Optional classic NES Mario environment
-gym-super-mario-bros==7.4.0
-nes-py==8.2.1
-
-# Deep RL & Neural Networks
-torch>=2.0.0
-torchvision>=0.15.0
-
-# Visualization and Logging
+# Evaluation, Statistical Analysis, and Plotting
 matplotlib>=3.7.0
-tensorboard>=2.13.0
-opencv-python>=4.8.0
+scipy>=1.11.0
+
+# Automated Testing
+pytest>=7.4.0

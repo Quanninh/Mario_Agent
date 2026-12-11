@@ -1,16 +1,14 @@
 [project]
 name = "mario-agent"
-version = "0.1.0"
-requires-python = ">=3.12"
+version = "1.0.0"
+description = "Hoá's Midnight Escape — Curriculum-Driven Evaluation of Tabular Q-Learning, Hybrid Expected Q-SARSA, and Weighted A* in a 2D Platformer"
+readme = "README.md"
+requires-python = ">=3.9"
 dependencies = [
-    "gym-super-mario-bros==7.4.0",
-    "gymnasium>=0.29.0",
-    "matplotlib>=3.7.0",
-    "nes-py==8.2.1",
     "numpy>=1.24.0",
-    "opencv-python>=4.8.0",
     "pygame>=2.5.0",
-    "tensorboard>=2.13.0",
-    "torch>=2.0.0",
-    "torchvision>=0.15.0",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "scipy>=1.11.0",
+    "pytest>=7.4.0",
 ]
