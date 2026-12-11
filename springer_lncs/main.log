@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  11 DEC 2026 11:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  11 DEC 2026 21:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1210,13 +1210,8 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                protrusion for this font on input line 10.
 
 ) (./sections/02_related_work/related_work.tex [2])
-(./sections/03_objectives_problem_gaps/objectives.tex [3] [4]
-Overfull \hbox (3.76996pt too wide) in paragraph at lines 28--29
-[]\T5/cmr/m/n/10 (-20) Implement a mod-u-lar pro-gres-sion re-ward func-tion (\
-T5/cmtt/m/n/10 BalancedRewardStrategy\T5/cmr/m/n/10 (-20) )
- []
-
-) (./sections/04_teamwork_project_management/teamwork.tex [5]
+(./sections/03_objectives_problem_gaps/objectives.tex [3])
+(./sections/04_teamwork_project_management/teamwork.tex [4]
 Underfull \hbox (badness 1112) in paragraph at lines 34--35
 \T5/cmr/m/n/10 (+20) base ad-heres to SOLID prin-ci-ples, par-tic-u-larly Sin-g
 le Re-spon-si-bil-ity,
@@ -1236,16 +1231,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 34--35
 wardStrategy\T5/cmr/m/n/10 (+20) ,
  []
 
-[6]) (./sections/05_proposed_approach/approach.tex
+) [5] (./sections/05_proposed_approach/approach.tex
 Underfull \hbox (badness 1824) in paragraph at lines 8--9
 \T5/cmr/m/n/10 (+20) Our re-in-force-ment learn-ing plat-former agent op-er-ate
 s as a closed-loop
  []
 
-[7] [8] [9]
+[6] [7]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 105.
-
+ [8]
 Overfull \hbox (10.48917pt too wide) detected at line 139
 [][][]\OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]; a[]\OT1/cmr/m/n/
 10 ) \OMS/cmsy/m/n/10   \OML/cmm/m/it/10 Q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 s[]
@@ -1253,17 +1248,17 @@ Overfull \hbox (10.48917pt too wide) detected at line 139
 /cmm/m/it/10 ;  [];  []\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
  []
 
-[10] [11]
+[9] [10]
 Overfull \hbox (1.43582pt too wide) detected at line 204
 [][]
  []
 
-[12] [13] [14]
+[11] [12] [13]
 Underfull \hbox (badness 4403) in paragraph at lines 344--347
 []\T5/cmr/bx/n/10 (+20) (Convergence and Safety-Abstraction In-vari-ance of
  []
 
-[15]
+[14]
 LaTeX Font Info:    Trying to load font information for T5+cmss on input line 4
 94.
  (/usr/local/texlive/2026basic/texmf-dist/tex/latex/vntex/t5cmss.fd
@@ -1294,7 +1289,7 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/cmss/m/n/7'. Switching off
 (microtype)                protrusion for this font on input line 494.
 
-[16]
+[15]
 Underfull \hbox (badness 1320) in paragraph at lines 501--502
 \T5/cmr/m/n/10 (+20) To eval-u-ate knowl-edge trans-fer, within-level scaf-fold
 -ing, and pro-ce-du-ral
@@ -1307,7 +1302,7 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/cmtt/m/n/9'. Switching off
 (microtype)                protrusion for this font on input line 522.
 
-[17] [18]
+[16] [17]
 Underfull \hbox (badness 2073) in paragraph at lines 545--545
 []\T5/cmr/m/n/10 (+20) Table 6: |Com-par-i-son of the three mod-u-lar re-ward e
 n-gi-neer-ing strate-
@@ -1327,7 +1322,7 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/cmtt/m/n/10'. Switching off
 (microtype)                protrusion for this font on input line 568.
 
-[19]
+[18]
 Overfull \hbox (21.61171pt too wide) in paragraph at lines 620--621
 []\T5/cmr/m/it/10 (-20) Part (a). \T5/cmr/m/n/10 (-20) Since $\OMS/cmsy/m/n/10 
 j\OML/cmm/m/it/10 ^^Ax\OMS/cmsy/m/n/10 j ^^T \OML/cmm/m/it/10 ^^Ax[]$ \T5/cmr/m
@@ -1337,7 +1332,7 @@ mr/m/n/10 (-20) (\OML/cmm/m/it/10 w[]; w[]\OT1/cmr/m/n/10 (-20) )\OML/cmm/m/it/
 10 ^^Ax[]$\T5/cmr/m/n/10 (-20) ,
  []
 
-[20]
+[19]
 Overfull \hbox (23.64926pt too wide) detected at line 625
 [][]\OML/cmm/m/it/10 r[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^Ax[]\OT1/cmr/m/n/10
  ) + \OML/cmm/m/it/10 r[][] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 w[] ^^A[] \OMS/c
@@ -1355,7 +1350,7 @@ Underfull \hbox (badness 5893) in paragraph at lines 9--10
 m/n/10 solve(env_factory)\T5/cmr/m/n/10 (+20) ), and
  []
 
-<figures/fig_overall_architecture.png, id=381, 700.6175pt x 564.1075pt>
+<figures/fig_overall_architecture.png, id=368, 700.6175pt x 564.1075pt>
 File: figures/fig_overall_architecture.png Graphic file (type png)
 <use figures/fig_overall_architecture.png>
 Package pdftex.def Info: figures/fig_overall_architecture.png  used on input li
@@ -1375,8 +1370,8 @@ parseRewardStrategy \T5/cmr/m/n/10 (-20) re-al-ize \T5/cmtt/m/n/10 BaseRewardSt
 rategy
  []
 
-[21]
-<figures/fig_env_planner_uml.png, id=393, 905.3825pt x 837.1275pt>
+[20]
+<figures/fig_env_planner_uml.png, id=380, 905.3825pt x 837.1275pt>
 File: figures/fig_env_planner_uml.png Graphic file (type png)
 <use figures/fig_env_planner_uml.png>
 Package pdftex.def Info: figures/fig_env_planner_uml.png  used on input line 32
@@ -1388,8 +1383,8 @@ Underfull \hbox (badness 1354) in paragraph at lines 40--41
 \T5/cmr/bx/n/10 (+20) )\T5/cmr/m/n/10 (+20) : De-cou-ples sim-u-la-tion
  []
 
-[22 <./figures/fig_overall_architecture.png>]
-<figures/fig_aabb_entities.png, id=408, 596.9502pt x 554.7927pt>
+[21 <./figures/fig_overall_architecture.png>]
+<figures/fig_aabb_entities.png, id=389, 596.9502pt x 554.7927pt>
 File: figures/fig_aabb_entities.png Graphic file (type png)
 <use figures/fig_aabb_entities.png>
 Package pdftex.def Info: figures/fig_aabb_entities.png  used on input line 52.
@@ -1400,8 +1395,8 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/cmtt/m/it/10'. Switching off
 (microtype)                protrusion for this font on input line 58.
 
-[23 <./figures/fig_env_planner_uml.png>] [24 <./figures/fig_aabb_entities.png>]
-<figures/fig_pit_mechanics.png, id=424, 599.841pt x 465.4188pt>
+[22 <./figures/fig_env_planner_uml.png>] [23 <./figures/fig_aabb_entities.png>]
+<figures/fig_pit_mechanics.png, id=406, 599.841pt x 465.4188pt>
 File: figures/fig_pit_mechanics.png Graphic file (type png)
 <use figures/fig_pit_mechanics.png>
 Package pdftex.def Info: figures/fig_pit_mechanics.png  used on input line 68.
@@ -1413,15 +1408,15 @@ mains \T5/cmtt/m/n/10 None\T5/cmr/m/n/10 (+20) ), pro-vid-ing a $\OT1/cmr/m/n/1
 0 (+20) 15$\T5/cmr/m/n/10 (+20) -tick vi-sual and
  []
 
-[25 <./figures/fig_pit_mechanics.png>]
-<figures/fig_wisp_mechanics.png, id=435, 641.5167pt x 358.4592pt>
+[24 <./figures/fig_pit_mechanics.png>]
+<figures/fig_wisp_mechanics.png, id=416, 641.5167pt x 358.4592pt>
 File: figures/fig_wisp_mechanics.png Graphic file (type png)
 <use figures/fig_wisp_mechanics.png>
 Package pdftex.def Info: figures/fig_wisp_mechanics.png  used on input line 87.
 
 (pdftex.def)             Requested size: 347.12354pt x 193.96436pt.
- [26 <./figures/fig_wisp_mechanics.png>]
-<figures/fig_monster_base.png, id=445, 641.5167pt x 211.5102pt>
+ [25 <./figures/fig_wisp_mechanics.png>]
+<figures/fig_monster_base.png, id=427, 641.5167pt x 211.5102pt>
 File: figures/fig_monster_base.png Graphic file (type png)
 <use figures/fig_monster_base.png>
 Package pdftex.def Info: figures/fig_monster_base.png  used on input line 102.
@@ -1441,14 +1436,14 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/cmtt/m/n/7'. Switching off
 (microtype)                protrusion for this font on input line 118.
 
-[27 <./figures/fig_monster_base.png>]
-<figures/fig_quynhaptrang.png, id=463, 596.9502pt x 378.213pt>
+[26 <./figures/fig_monster_base.png>]
+<figures/fig_quynhaptrang.png, id=445, 596.9502pt x 378.213pt>
 File: figures/fig_quynhaptrang.png Graphic file (type png)
 <use figures/fig_quynhaptrang.png>
 Package pdftex.def Info: figures/fig_quynhaptrang.png  used on input line 130.
 (pdftex.def)             Requested size: 326.29697pt x 206.7366pt.
- [28 <./figures/fig_quynhaptrang.png>]
-<figures/fig_cuongthi.png, id=473, 596.9502pt x 378.213pt>
+ [27 <./figures/fig_quynhaptrang.png>]
+<figures/fig_cuongthi.png, id=455, 596.9502pt x 378.213pt>
 File: figures/fig_cuongthi.png Graphic file (type png)
 <use figures/fig_cuongthi.png>
 Package pdftex.def Info: figures/fig_cuongthi.png  used on input line 145.
@@ -1459,13 +1454,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 153--154
 -tion-ary on $[]$ for
  []
 
-<figures/fig_ghost_mechanics.png, id=477, 591.1686pt x 538.8933pt>
+<figures/fig_ghost_mechanics.png, id=459, 591.1686pt x 538.8933pt>
 File: figures/fig_ghost_mechanics.png Graphic file (type png)
 <use figures/fig_ghost_mechanics.png>
 Package pdftex.def Info: figures/fig_ghost_mechanics.png  used on input line 16
 2.
 (pdftex.def)             Requested size: 326.29697pt x 297.44475pt.
-[29 <./figures/fig_cuongthi.png>] [30 <./figures/fig_ghost_mechanics.png>]
+[28 <./figures/fig_cuongthi.png>] [29 <./figures/fig_ghost_mechanics.png>]
 Underfull \hbox (badness 1210) in paragraph at lines 207--208
 \T5/cmr/m/n/10 (+20) ve-loc-i-ties, and tim-ing tele-graphs (\T5/cmtt/m/n/10 pi
 t_fire_countdown\T5/cmr/m/n/10 (+20) , \T5/cmtt/m/n/10 laser_angle\T5/cmr/m/n/1
@@ -1478,8 +1473,8 @@ Underfull \hbox (badness 2205) in paragraph at lines 208--209
 0 RawState \T5/cmr/m/n/10 (+20) acts as the struc-tured in-put to
  []
 
-[31]
-<figures/fig_raw_state.png, id=506, 589.9641pt x 405.6756pt>
+[30]
+<figures/fig_raw_state.png, id=488, 589.9641pt x 405.6756pt>
 File: figures/fig_raw_state.png Graphic file (type png)
 <use figures/fig_raw_state.png>
 Package pdftex.def Info: figures/fig_raw_state.png  used on input line 213.
@@ -1490,7 +1485,7 @@ Underfull \hbox (badness 1117) in paragraph at lines 226--227
 le\T5/cmr/m/n/10 (+20) ), and six lethal haz-ard flags
  []
 
-[32 <./figures/fig_raw_state.png>]
+[31 <./figures/fig_raw_state.png>]
 Underfull \hbox (badness 3977) in paragraph at lines 235--236
  []\T5/cmr/bx/n/10 (+20) Game En-vi-ron-ment Core Log-ics[] \T5/cmr/m/n/10 (+20
 ) Im-ple-ment-ing \T5/cmtt/m/n/10 BaseEnvironment\T5/cmr/m/n/10 (+20) ,
@@ -1504,7 +1499,7 @@ Underfull \hbox (badness 2213) in paragraph at lines 238--239
  GraveMonster\T5/cmr/m/n/10 (+20) , and
  []
 
-<figures/fig_step_pipeline.png, id=515, 596.9502pt x 429.2838pt>
+<figures/fig_step_pipeline.png, id=498, 596.9502pt x 429.2838pt>
 File: figures/fig_step_pipeline.png Graphic file (type png)
 <use figures/fig_step_pipeline.png>
 Package pdftex.def Info: figures/fig_step_pipeline.png  used on input line 245.
@@ -1553,8 +1548,8 @@ Underfull \hbox (badness 1281) in paragraph at lines 252--253
 12[][](c)) con-fines the falling
  []
 
-[33] [34 <./figures/fig_step_pipeline.png>]
-<figures/fig_collision_primitives.png, id=536, 608.2725pt x 270.2898pt>
+[32] [33 <./figures/fig_step_pipeline.png>]
+<figures/fig_collision_primitives.png, id=520, 608.2725pt x 270.2898pt>
 File: figures/fig_collision_primitives.png Graphic file (type png)
 <use figures/fig_collision_primitives.png>
 Package pdftex.def Info: figures/fig_collision_primitives.png  used on input li
@@ -1566,7 +1561,7 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/cmtt/m/it/7'. Switching off
 (microtype)                protrusion for this font on input line 281.
 
-[35 <./figures/fig_collision_primitives.png>]
+[34 <./figures/fig_collision_primitives.png>]
 Underfull \hbox (badness 2478) in paragraph at lines 298--299
 []\T5/cmr/bx/n/10 (+20) 2D Line-Segment vs. AABB (\T5/cmtt/m/n/10 _segment_inte
 rsects_rect\T5/cmr/bx/n/10 (+20) )\T5/cmr/m/n/10 (+20) : Be-
@@ -1602,7 +1597,7 @@ Underfull \hbox (badness 3657) in paragraph at lines 310--311
 stic \T5/cmtt/m/n/10 BasePlanner \T5/cmr/m/n/10 (+20) in-ter-face
  []
 
-<figures/fig_astar_flow.png, id=577, 462.2871pt x 292.6935pt>
+<figures/fig_astar_flow.png, id=561, 462.2871pt x 292.6935pt>
 File: figures/fig_astar_flow.png Graphic file (type png)
 <use figures/fig_astar_flow.png>
 Package pdftex.def Info: figures/fig_astar_flow.png  used on input line 314.
@@ -1613,14 +1608,14 @@ Underfull \hbox (badness 4181) in paragraph at lines 315--315
 n/10 AStarPlanner.solve()
  []
 
-[36] [37 <./figures/fig_astar_flow.png>]
-<figures/fig_cultural_design.png, id=597, 596.9502pt x 425.1885pt>
+[35] [36 <./figures/fig_astar_flow.png>]
+<figures/fig_cultural_design.png, id=580, 596.9502pt x 425.1885pt>
 File: figures/fig_cultural_design.png Graphic file (type png)
 <use figures/fig_cultural_design.png>
 Package pdftex.def Info: figures/fig_cultural_design.png  used on input line 34
 1.
 (pdftex.def)             Requested size: 312.40906pt x 222.52013pt.
- [38 <./figures/fig_cultural_design.png>]
+ [37 <./figures/fig_cultural_design.png>]
 Underfull \hbox (badness 2503) in paragraph at lines 351--352
 []\T5/cmr/bx/it/10 (+20) Qu^^[ Nhªp Tr ng \T5/cmr/bx/n/10 (+20) (\T5/cmtt/m/n/1
 0 QuyNhapTrang\T5/cmr/bx/n/10 (+20) ) & \T5/cmr/bx/it/10 (+20) C÷ìng Thi \T5/cm
@@ -1642,66 +1637,67 @@ Underfull \hbox (badness 2103) in paragraph at lines 368--369
 \T5/cmtt/m/n/10 Balanced\T5/cmr/m/n/10 (+20) ) com-pute
  []
 
-[39]) (./sections/07_experimental_results_evaluation/evaluation.tex [40]
-[41]
-<figures/fig1_reward_trajectories.pdf, id=695, 1021.9763pt x 690.60701pt>
+[38]) (./sections/07_experimental_results_evaluation/evaluation.tex [39]
+[40]
+<figures/fig1_reward_trajectories.pdf, id=679, 1021.9763pt x 690.60701pt>
 File: figures/fig1_reward_trajectories.pdf Graphic file (type pdf)
 <use figures/fig1_reward_trajectories.pdf>
 Package pdftex.def Info: figures/fig1_reward_trajectories.pdf  used on input li
 ne 133.
 (pdftex.def)             Requested size: 347.12354pt x 234.57144pt.
- [42] [43 <./figures/fig1_reward_trajectories.pdf>]
-<figures/fig2_balanced_overview.pdf, id=811, 916.0857pt x 565.79674pt>
+ [41] [42 <./figures/fig1_reward_trajectories.pdf>]
+<figures/fig2_balanced_overview.pdf, id=794, 916.0857pt x 565.79674pt>
 File: figures/fig2_balanced_overview.pdf Graphic file (type pdf)
 <use figures/fig2_balanced_overview.pdf>
 Package pdftex.def Info: figures/fig2_balanced_overview.pdf  used on input line
  152.
 (pdftex.def)             Requested size: 347.12354pt x 214.39201pt.
-<figures/fig3_spotlight_l3_l4_l6.pdf, id=812, 1086.56882pt x 548.78304pt>
+<figures/fig3_spotlight_l3_l4_l6.pdf, id=795, 1086.56882pt x 548.78304pt>
 File: figures/fig3_spotlight_l3_l4_l6.pdf Graphic file (type pdf)
 <use figures/fig3_spotlight_l3_l4_l6.pdf>
 Package pdftex.def Info: figures/fig3_spotlight_l3_l4_l6.pdf  used on input lin
 e 159.
 (pdftex.def)             Requested size: 347.12354pt x 175.3127pt.
- [44 <./figures/fig2_balanced_overview.pdf>] [45 <./figures/fig3_spotlight_l3_l
-4_l6.pdf>] [46] [47])
-(./sections/08_conclusion_future_work/conclusion.tex [48] [49]) (./main.bbl
-[50]
-Underfull \hbox (badness 10000) in paragraph at lines 137--139
+ [43 <./figures/fig2_balanced_overview.pdf>] [44 <./figures/fig3_spotlight_l3_l
+4_l6.pdf>] [45] [46])
+(./sections/08_conclusion_future_work/conclusion.tex [47] [48]) (./main.bbl
+[49{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t
+1.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 108--110
 []\T5/cmr/m/n/9 (+20) TripGourmets: Hëi An lantern fes-ti-val. []$\T5/cmtt/m/n/
 9 https : / / tripgourmets . com /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 141--143
+Underfull \hbox (badness 10000) in paragraph at lines 112--114
 []\T5/cmr/m/n/9 (+20) VietNamNet: To-tal lu-nar eclipse and blood moon
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 141--143
+Underfull \hbox (badness 10000) in paragraph at lines 112--114
 \T5/cmr/m/n/9 (+20) ob-served in Viet-nam. []$\T5/cmtt/m/n/9 https : / / vietna
 mnet . vn /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 141--143
+Underfull \hbox (badness 10000) in paragraph at lines 112--114
 \T5/cmtt/m/n/9 viet-[]nam-[]sap-[]chung-[]kien-[]nguyet-[]thuc-[]toan-[]phan-[]
 va-[]trang-[]mau-[]i5006064 .
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 149--152
+Underfull \hbox (badness 10000) in paragraph at lines 120--123
 []\T5/cmr/m/n/9 (+20) ^^^¡ Mÿ Ngh» Quang Trung: An-cient Viet-namese ar-chi-tec
 -ture and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 149--152
+Underfull \hbox (badness 10000) in paragraph at lines 120--123
 \T5/cmr/m/n/9 (+20) tra-di-tional stone tomb com-plexes. []$\T5/cmtt/m/n/9 http
 s : / / damynghequangtrung . com /
  []
 
-) [51] (./main.aux)
+) [50] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1710,11 +1706,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 46468B9E5CB30B31BE1AC7521CE274E7;690.
  ) 
 Here is how much of TeX's memory you used:
- 29623 strings out of 469006
- 536077 string characters out of 5454814
+ 29641 strings out of 469006
+ 537182 string characters out of 5454814
  1415024 words of memory out of 5000000
- 57084 multiletter control sequences out of 15000+600000
- 674133 words of font info for 329 fonts, out of 8000000 for 9000
+ 57112 multiletter control sequences out of 15000+600000
+ 674675 words of font info for 327 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  84i,17n,104p,1652b,1290s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx1
@@ -1759,10 +1755,10 @@ ocal/texlive/2026basic/texmf-dist/fonts/type1/vntex/vnr/vnti9.pfb></usr/local/t
 exlive/2026basic/texmf-dist/fonts/type1/vntex/vnr/vntt10.pfb></usr/local/texliv
 e/2026basic/texmf-dist/fonts/type1/vntex/vnr/vntt8.pfb></usr/local/texlive/2026
 basic/texmf-dist/fonts/type1/vntex/vnr/vntt9.pfb>
-Output written on main.pdf (51 pages, 6275951 bytes).
+Output written on main.pdf (50 pages, 6280432 bytes).
 PDF statistics:
- 1367 PDF objects out of 1440 (max. 8388607)
- 913 compressed objects within 10 object streams
- 281 named destinations out of 1000 (max. 500000)
- 71786 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 1351 PDF objects out of 1440 (max. 8388607)
+ 898 compressed objects within 9 object streams
+ 275 named destinations out of 1000 (max. 500000)
+ 73834 words of extra memory for PDF output out of 74296 (max. 10000000)
 

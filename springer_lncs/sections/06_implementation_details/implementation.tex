@@ -35,9 +35,9 @@ As shown in \autoref{fig:arch_uml}, concrete implementations realize these abstr
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{Physics Engine (\texttt{GameEnvironment})}: Implements \texttt{BaseEnvironment} via composition over \texttt{Player}, \texttt{GoalFlag}, and entity collections, executing deterministic four-stage physics ticks and collision detection (Section~\ref{subsubsec:game_env}).
-    \item \textbf{Entity Hierarchy (\texttt{env/entities.py})}: Models world objects as resettable dataclasses with polymorphic subclassing for \texttt{Ghost} (\texttt{LaserGhost}, \texttt{WispGhost}) and \texttt{GraveMonster} (\texttt{QuyNhapTrang}, \texttt{CuongThi}) (Section~\ref{subsubsec:entities}).
-    \item \textbf{Environment Contract (\texttt{core/base\_env.py})}: Decouples simulation physics from learning and search through the $6$-action \texttt{Action} space, $40$-field egocentric \texttt{RawState}, and \texttt{GameEvents} outcome record (Section~\ref{subsubsec:state_space}).
+    \item \textbf{Physics Engine (\texttt{GameEnvironment})}: Implements \texttt{BaseEnvironment} via composition over \texttt{Player}, \texttt{GoalFlag}, and entity collections, executing deterministic four-stage physics ticks and collision detection.
+    \item \textbf{Entity Hierarchy (\texttt{env/entities.py})}: Models world objects as resettable dataclasses with polymorphic subclassing for \texttt{Ghost} (\texttt{LaserGhost}, \texttt{WispGhost}) and \texttt{GraveMonster} (\texttt{QuyNhapTrang}, \texttt{CuongThi}).
+    \item \textbf{Environment Contract (\texttt{core/base\_env.py})}: Decouples simulation physics from learning and search through the $6$-action \texttt{Action} space, $40$-field egocentric \texttt{RawState}, and \texttt{GameEvents} outcome record.
     \item \textbf{Cultural Rendering (\texttt{GameRenderer})}: Lazy-initialized (\texttt{0..1}) Pygame renderer providing headless-first training alongside $60\text{ FPS}$ viewport-sliced Vietnamese folklore visuals.
     \item \textbf{Weighted A* Baseline (\texttt{AStarPlanner})}: Model-agnostic search baseline over \texttt{BaseEnvironment} using $f(n) = g(n) + 1.5\,h(n)$ to audit level solvability and generate deterministic replays.
 \end{itemize}
@@ -364,7 +364,7 @@ The application provides two runtime modes:
 Complementing the formal algorithms in Section~\ref{sec:approach}, the learning and training modules are implemented around lightweight, interface-driven Python components:
 \begin{itemize}
     \item \textbf{State Discretizer (\texttt{discretizer/})}: \texttt{MarioStateDiscretizer} maps each 40-field \texttt{RawState} snapshot into an immutable 15-integer tuple for $O(1)$ hash-table lookup, keeping state abstraction stateless and reusable across all agents.
-    \item \textbf{Tabular \& Hybrid Agents (\texttt{agent/})}: \texttt{TabularQAgent} and \texttt{HybridQSARSAAgent} store Q-values in a lazily allocated \texttt{collections.defaultdict} of length-6 NumPy arrays (avoiding dense allocation of all $35{,}389{,}440 \times 6$ entries), serialize trained checkpoints via \texttt{pickle}, and eliminate early-stage directional bias through uniform random tie-breaking (Listing~\ref{lst:tie_break}).
+    \item \textbf{Tabular \& Hybrid Agents (\texttt{agent/})}: \texttt{TabularQAgent} and \texttt{HybridQSARSAAgent} store Q-values in a lazily allocated \texttt{collections.defaultdict} of length-6 NumPy arrays (avoiding dense allocation of all $8{,}847{,}360 \times 6$ entries), serialize trained checkpoints via \texttt{pickle}, and eliminate early-stage directional bias through uniform random tie-breaking (Listing~\ref{lst:tie_break}).
     \item \textbf{Reward Strategies \& Training Harness (\texttt{rewards/}, \texttt{training/})}: \texttt{BaseRewardStrategy} subclasses (\texttt{Sparse}, \texttt{Dense}, \texttt{Balanced}) compute per-tick rewards purely from \texttt{GameEvents} and \texttt{RawState}, while \texttt{Trainer} executes headless training loops with procedural seed rotation, curriculum $\epsilon$-rewarming, and Pandas CSV telemetry logging for Section~\ref{sec:eval}.
 \end{itemize}
 
