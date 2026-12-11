@@ -523,7 +523,7 @@ Best checkpointing & Global 4-tuple across all unlocked stages & Per-stage $(\te
 \end{table}
 
 \subsubsection{Curriculum Mode.}
-Curriculum Mode combines progressive cross-stage transfer~\cite{bengio2009curriculum,narvekar2020curriculum} with within-level scaffolding and continual rehearsal~\cite{rolnick2019experience,isele2018selective}:
+Curriculum Mode combines progressive cross-stage transfer~\cite{bengio2009curriculum,narvekar2020curriculum} with within-level scaffolding and continual rehearsal~\cite{rolnick2019experience}:
 \begin{enumerate}
     \item \textbf{Cross-Stage $Q$-Table Transfer, Zero-Shot Probes, and Re-Warming:} A single lazy $Q$-table persists across sequential levels $\ell \in \mathcal{L}$. Before adapting to Levels~3 and~5 (after completing Levels~2 and~4, respectively), the trainer runs $50$-episode greedy zero-shot evaluations to measure immediate transfer. Exploration then re-warms to $\epsilon \gets \max(\epsilon, \epsilon_{\text{rewarm}}(\ell))$ ($\epsilon_{\text{rewarm}} = 0.30$ for $\ell < 4$ and default $\epsilon_{\text{rewarm}} = 0.35$ for ghost/adversary stages $\ell \ge 4$), allowing discovery of new hazard mechanics while retaining foundational jumping reflexes.
     \item \textbf{Self-Imitation Winning-Path Replay:} For each stage, the trainer maintains a bounded buffer (\texttt{deque(maxlen=5)}) of full-start winning trajectories. Whenever an episode clears the level, its transitions are replayed in reverse order via a backward temporal-difference sweep; on non-winning episodes, a randomly sampled stored winning trajectory is replayed instead, accelerating goal-credit propagation back to early states.

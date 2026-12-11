@@ -30,20 +30,10 @@ Cobbe, K., Hesse, C., Hilton, J., Schulman, J.: Leveraging procedural
   International Conference on Machine Learning (ICML). Proceedings of Machine
   Learning Research, vol.~119, pp. 2048--2056. PMLR (2020)
 
-\bibitem{damynghequangtrung_tomb}
-{Da My Nghe Quang Trung}: Ancient {Vietnamese} architecture and traditional
-  stone tomb complexes.
-  \url{https://damynghequangtrung.com/kien-truc-co-viet-nam-va-kien-truc-lang-mo-da-o-viet-nam/}
-
 \bibitem{hart1968formal}
 Hart, P.E., Nilsson, N.J., Raphael, B.: A formal basis for the heuristic
   determination of minimum cost paths. IEEE Transactions on Systems Science and
   Cybernetics  \textbf{4}(2),  100--107 (1968). \doi{10.1109/TSSC.1968.300136}
-
-\bibitem{isele2018selective}
-Isele, D., Cosgun, A.: Selective experience replay for lifelong learning. In:
-  Proceedings of the AAAI Conference on Artificial Intelligence (AAAI).
-  vol.~32, pp. 3335--3342 (2018). \doi{10.1609/aaai.v32i1.11697}
 
 \bibitem{justesen2020deep}
 Justesen, N., Bontrager, P., Togelius, J., Risi, S.: Deep learning for video
@@ -64,8 +54,8 @@ Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A.A., Veness, J., Bellemare, M.G.,
   \textbf{518}(7540),  529--533 (2015). \doi{10.1038/nature14236}
 
 \bibitem{modadepninhbinh_gate}
-{Mo Da Dep Ninh Binh}: Traditional {Vietnamese} stone cemetery pillars and
-  railings. \url{https://modadepninhbinh.net/nhung-ngoi-mo-dep-o-viet-nam/}
+{Mộ Đá Đẹp Ninh Bình}: Traditional {Vietnamese} stone cemetery pillars
+  and railings. \url{https://modadepninhbinh.net/nhung-ngoi-mo-dep-o-viet-nam/}
 
 \bibitem{narvekar2020curriculum}
 Narvekar, S., Peng, B., Leonetti, M., Sinapov, J., Taylor, M.E., Stone, P.:
@@ -89,12 +79,12 @@ Pathak, D., Agrawal, P., Efros, A.A., Darrell, T.: Curiosity-driven exploration
   \url{https://www.pinterest.com/pin/344947652682975661/}
 
 \bibitem{pinterest_khuevancac}
-{Pinterest Archive}: {Khue Van Cac} -- pavilion of the constellation of
+{Pinterest Archive}: {Khuê Văn Các} -- pavilion of the constellation of
   literature, {Hanoi}. \url{https://www.pinterest.com/pin/1134766437367513253/}
 
 \bibitem{pinterest_aodai}
-{Pinterest Archive}: Traditional {Vietnamese} {Ao Dai} and {Khan Dong} attire.
-  \url{https://www.pinterest.com/pin/486036984795849882/}
+{Pinterest Archive}: Traditional {Vietnamese} {Áo Dài} and {Khăn Đống}
+  attire. \url{https://www.pinterest.com/pin/486036984795849882/}
 
 \bibitem{pohl1970heuristic}
 Pohl, I.: Heuristic search viewed as path finding in a graph. Artificial
@@ -138,12 +128,13 @@ Sutton, R.S., Barto, A.G.: Reinforcement Learning: An Introduction. MIT Press,
   Cambridge, MA, 2nd edn. (2018)
 
 \bibitem{thesmartlocal_vn_ghosts}
-{TheSmartLocal Vietnam}: Vietnamese ghosts and demons: {Ma Tranh} and {Quy Nhap
-  Trang}. \url{https://thesmartlocal.com/vietnam/vietnamese-ghosts-demons/},
-  cultural folklore reference for Ma Tranh and Quy Nhap Trang
+{TheSmartLocal Vietnam}: Vietnamese ghosts and demons: {Ma Trành} and {Quỷ
+  Nhập Tràng}.
+  \url{https://thesmartlocal.com/vietnam/vietnamese-ghosts-demons/}, cultural
+  folklore reference for Ma Trành and Quỷ Nhập Tràng
 
 \bibitem{tripgourmets_hoian}
-{TripGourmets}: {Hoi An} lantern festival.
+{TripGourmets}: {Hội An} lantern festival.
   \url{https://tripgourmets.com/hoi-an-lantern-festival/}
 
 \bibitem{vietnamnet_bloodmoon}
@@ -153,5 +144,10 @@ Sutton, R.S., Barto, A.G.: Reinforcement Learning: An Introduction. MIT Press,
 \bibitem{watkins1992q}
 Watkins, C.J.C.H., Dayan, P.: Q-learning. Machine Learning  \textbf{8}(3),
   279--292 (1992). \doi{10.1007/BF00992698}
+
+\bibitem{damynghequangtrung_tomb}
+{Đá Mỹ Nghệ Quang Trung}: Ancient {Vietnamese} architecture and
+  traditional stone tomb complexes.
+  \url{https://damynghequangtrung.com/kien-truc-co-viet-nam-va-kien-truc-lang-mo-da-o-viet-nam/}
 
 \end{thebibliography}

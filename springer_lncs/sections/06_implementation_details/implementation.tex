@@ -47,6 +47,13 @@ As shown in \autoref{fig:arch_uml}, concrete implementations realize these abstr
 
 World objects in \texttt{env/entities.py} are modeled as Python dataclasses, where stateful entities expose deterministic \texttt{reset()} hooks and specialized adversaries are organized into inheritance hierarchies rather than boolean-flag monoliths. We group the entities by their geometric and behavioral complexity, beginning with the four pure rectangular entities and proceeding to dynamic hazards.
 
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_aabb_entities.png}
+\caption{Pure rectangular AABB entities in \texttt{env/entities.py}: (a) shared bounding-box geometry, coordinate accessors (\texttt{rect}, \texttt{right}, \texttt{bottom}), and state extensions across \texttt{Player}, \texttt{Obstacle}, \texttt{WarmthItem}, and \texttt{GoalFlag}; (b) corresponding in-game sprites rendered by \texttt{GameRenderer}.}
+\label{fig:aabb_entities}
+\end{figure}
+
 \paragraph{Pure Rectangular AABB Entities (\texttt{Player}, \texttt{Obstacle}, \texttt{WarmthItem}, \texttt{GoalFlag}).}
 Geometrically, these four classes are modeled strictly as axis-aligned bounding boxes (AABBs) anchored at a top-left screen coordinate $(x, y)$ (with $+x$ pointing right and $+y$ pointing downward) and parameterized by $(\text{width}, \text{height})$ (\autoref{fig:aabb_entities}). Each class exposes the \texttt{rect} property returning the $4$-tuple $(x, y, \text{width}, \text{height})$ for unified overlap tests, while \texttt{Player}, \texttt{Obstacle}, and \texttt{WarmthItem} additionally provide computed edge accessors \texttt{right} $= x + \text{width}$ and \texttt{bottom} $= y + \text{height}$ so collision resolution never duplicates boundary arithmetic:
 \begin{itemize}
@@ -58,20 +65,13 @@ Geometrically, these four classes are modeled strictly as axis-aligned bounding 
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=1.0\textwidth]{figures/fig_aabb_entities.png}
-\caption{Pure rectangular AABB entities in \texttt{env/entities.py}: (a) shared bounding-box geometry, coordinate accessors (\texttt{rect}, \texttt{right}, \texttt{bottom}), and state extensions across \texttt{Player}, \texttt{Obstacle}, \texttt{WarmthItem}, and \texttt{GoalFlag}; (b) corresponding in-game sprites rendered by \texttt{GameRenderer}.}
-\label{fig:aabb_entities}
+\includegraphics[width=0.94\textwidth]{figures/fig_pit_mechanics.png}
+\caption{\texttt{Pit} logic and periodic fire behavior: (a) chasm containment without fire versus active lethal AABB from \texttt{get\_flame\_rect()}, (b) deterministic $100$-tick fire state cycle, and (c) corresponding in-game visuals for all three phases rendered by \texttt{GameRenderer}.}
+\label{fig:pit_mechanics}
 \end{figure}
 
 \paragraph{Chasms and Periodic Fire Jets (\texttt{Pit}).}
 Unlike solid obstacles, a \texttt{Pit} defines a floorless horizontal interval $[x_{\text{start}}, x_{\text{end}}]$ with optional time-varying hazard geometry (\autoref{fig:pit_mechanics}). Floor loss is evaluated through center-point containment in \texttt{contains(x, width)}, which tests $x_{\text{start}} < x + w/2 < x_{\text{end}}$ so an entity remains supported near the pit rim until its horizontal center crosses into the gap. When \texttt{has\_fire} is disabled, \texttt{get\_flame\_rect()} always returns \texttt{None} and the pit acts purely as a bottomless chasm. When \texttt{has\_fire} is enabled, \texttt{get\_fire\_phase(step\_count)} evaluates a deterministic $100$-tick cycle (\texttt{FIRE\_CYCLE = 100.0}) shifted by a per-pit \texttt{fire\_offset} so adjacent chasms can be staggered:
-
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=1.0\textwidth]{figures/fig_pit_mechanics.png}
-\caption{\texttt{Pit} logic and periodic fire behavior: (a) chasm containment without fire versus active lethal AABB from \texttt{get\_flame\_rect()}, (b) deterministic $100$-tick fire state cycle, and (c) corresponding in-game visuals for all three phases rendered by \texttt{GameRenderer}.}
-\label{fig:pit_mechanics}
-\end{figure}
 
 \begin{itemize}
     \item \textbf{Phase~0 (Safe / Off, $0 \le \text{phase} < 65$)}: No flame hitbox is active (\texttt{get\_flame\_rect()} returns \texttt{None}), allowing safe crossing over the chasm.
@@ -124,6 +124,15 @@ def _vault_pit(self, pit: Pit) -> None:
 \end{lstlisting}
 Here, subtracting the hitbox width $w$ plus a $15\text{ px}$ clearance buffer from $x_{\text{start}}$ ensures the monster's trailing edge ($\text{right} = x + w$) lands completely clear of the pit rim. Because takeoff and landing occur at the same ground elevation $\text{stand\_y}$ under constant vertical acceleration $g = 0.4$, the total flight duration is symmetric ($t_{\text{air}} = 2|v_{\text{leap},y}|/g = 37.5\text{ ticks}$ for $v_{\text{leap},y} = -7.5$). Dividing $d_{\text{leap}}$ by $t_{\text{air}}$ (negated for leftward motion) yields the exact horizontal velocity $v_x$ paired with fixed $v_y = v_{\text{leap},y}$, adapting automatically to any procedurally generated pit width without hardcoding jump speeds.
 
+\begin{figure}[!ht]
+\vspace{14pt}
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_quynhaptrang.png}
+\caption{\texttt{QuyNhapTrang} specialization in \texttt{env/entities.py}: (a) ground pursuit and elevated platform sentry logic in \texttt{update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting pursuit, and platform patrol.}
+\label{fig:quynhaptrang}
+\vspace{12pt}
+\end{figure}
+
 \paragraph{Accelerating Sprinter (\texttt{QuyNhapTrang}).}
 Overrides \texttt{update\_pursuit()} with two distinct movement regimes illustrated in \autoref{fig:quynhaptrang}(a), with the corresponding in-game stages (emerging from the grave, vaulting a chasm during pursuit, and patrolling an elevated platform) shown in \autoref{fig:quynhaptrang}(b):
 \begin{itemize}
@@ -133,9 +142,9 @@ Overrides \texttt{update\_pursuit()} with two distinct movement regimes illustra
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=1.0\textwidth]{figures/fig_quynhaptrang.png}
-\caption{\texttt{QuyNhapTrang} specialization in \texttt{env/entities.py}: (a) ground pursuit and elevated platform sentry logic in \texttt{update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting pursuit, and platform patrol.}
-\label{fig:quynhaptrang}
+\includegraphics[width=0.94\textwidth]{figures/fig_cuongthi.png}
+\caption{\texttt{CuongThi} specialization in \texttt{env/entities.py}: (a) ground hopping and elevated platform sentry logic in \texttt{update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting hops, and platform hopping.}
+\label{fig:cuongthi}
 \end{figure}
 
 \paragraph{Rhythmic Hopper (\texttt{CuongThi}).}
@@ -145,19 +154,12 @@ Overrides \texttt{update\_pursuit()} with an intermittent pause-and-hop cycle in
     \item \textbf{Elevated Platform Sentry Mode}: When spawned on top of an elevated obstacle (\texttt{platform\_y} with \texttt{patrol\_min\_x} and \texttt{patrol\_max\_x} defined), \texttt{CuongThi} likewise stays on the obstacle rather than falling off onto the ground below, hopping back and forth across its top surface. After each $18$-tick pause on the platform, it checks whether it is within $6\text{ px}$ of the edge it is facing (\texttt{patrol\_min\_x} when facing left, or \texttt{patrol\_max\_x} when facing right); if so, it turns around by flipping \texttt{facing\_dir} before launching the next hop ($v_x = \text{facing\_dir} \cdot 2.4$, $v_y = -5.5$) and lands back on $\text{stand\_y}$.
 \end{itemize}
 
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=1.0\textwidth]{figures/fig_cuongthi.png}
-\caption{\texttt{CuongThi} specialization in \texttt{env/entities.py}: (a) ground hopping and elevated platform sentry logic in \texttt{update\_pursuit()}, and (b) corresponding in-game visuals for emerging, pit-vaulting hops, and platform hopping.}
-\label{fig:cuongthi}
-\end{figure}
-
 \paragraph{Polymorphic Aerial Adversaries (\texttt{Ghost}, \texttt{LaserGhost}, \texttt{WispGhost}).}
 Airborne enemies share a base \texttt{Ghost} dataclass ($24 \times 28\text{ px}$ AABB with \texttt{rect}, \texttt{right}, and \texttt{bottom}) and extend it via inheritance rather than boolean flags (\autoref{fig:ghost_mechanics}):
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=1.0\textwidth]{figures/fig_ghost_mechanics.png}
+\includegraphics[width=0.94\textwidth]{figures/fig_ghost_mechanics.png}
 \caption{Polymorphic \texttt{Ghost} hierarchy in \texttt{env/entities.py} (left: logic geometry; right: in-game visuals rendered by \texttt{GameRenderer}): (a1)--(a2) base \texttt{Ghost} patrol and sinusoidal hovering; (b1)--(b2) \texttt{LaserGhost} beam rotation and sweep geometry; (c1)--(c2) \texttt{WispGhost} $140$-tick casting cycle with dual parabolic arcs.}
 \label{fig:ghost_mechanics}
 \end{figure}
@@ -240,7 +242,7 @@ Each call to \texttt{step(action)} increments \texttt{step\_count} and executes 
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=1.0\textwidth]{figures/fig_step_pipeline.png}
+\includegraphics[width=0.94\textwidth]{figures/fig_step_pipeline.png}
 \caption{Core physics architecture of \texttt{GameEnvironment.step(action)} in \texttt{env/game\_env.py}: (a) four-stage deterministic tick pipeline; (b) axis-separated crouch-slide transition ($32\text{ px} \rightarrow 18\text{ px}$) with virtual standing-box low-ceiling guard; (c) pit-wall horizontal confinement and \texttt{old\_bottom <= floor\_y} floor guard.}
 \label{fig:step_pipeline}
 \end{figure}
@@ -257,15 +259,10 @@ All spatial interactions rely on two pure geometric helpers (\autoref{fig:collis
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=1.0\textwidth]{figures/fig_collision_primitives.png}
+\includegraphics[width=0.94\textwidth]{figures/fig_collision_primitives.png}
 \caption{Geometric collision primitives in \texttt{env/game\_env.py}: (a) $O(1)$ AABB-to-AABB overlap test (\texttt{\_rects\_overlap}); (b) three-tier 2D segment-vs-AABB intersection (\texttt{\_segment\_intersects\_rect}) using fast bounding-box rejection, endpoint containment, and 4-edge \texttt{ccw()} orientation tests for \texttt{LaserGhost} beams.}
 \label{fig:collision_primitives}
 \end{figure}
-
-\begin{itemize}
-    \item \textbf{AABB-to-AABB Overlap (\texttt{\_rects\_overlap})}: Tests two axis-aligned rectangles $r_1 = (x_1, y_1, w_1, h_1)$ and $r_2 = (x_2, y_2, w_2, h_2)$ in $O(1)$ time via four strict inequalities (\autoref{fig:collision_primitives}(a)). It handles solid obstacle resolution, item pickups, pit flame columns, ghosts, wisps, and grave monsters.
-    \item \textbf{2D Line-Segment vs.\ AABB (\texttt{\_segment\_intersects\_rect})}: Because \texttt{LaserGhost} emits an arbitrarily angled beam segment $\overline{p_1 p_2}$ that cannot be approximated accurately by an axis-aligned box, \texttt{\_segment\_intersects\_rect()} performs an exact three-tier test (\autoref{fig:collision_primitives}(b)): (i) a fast bounding-box rejection comparing $\overline{p_1 p_2}$'s envelope against the player rectangle, (ii) an endpoint-containment check for $p_1$ or $p_2$ inside the box, and (iii) exact segment-edge intersection against all four box edges using Counter-Clockwise (\texttt{ccw}) orientation predicates.
-\end{itemize}
 
 \begin{lstlisting}[float=!ht,caption={AABB overlap and 2D laser segment-vs-AABB collision primitives in \texttt{GameEnvironment} (\texttt{env/game\_env.py}).},label={lst:collision_primitives}]
 @staticmethod
@@ -295,6 +292,11 @@ def _segment_intersects_rect(seg, rect) -> bool:
          or intersect(p1, p2, (rx, r_bottom), (r_right, r_bottom))
          or intersect(p1, p2, (rx, ry), (rx, r_bottom)))
 \end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{AABB-to-AABB Overlap (\texttt{\_rects\_overlap})}: Tests two axis-aligned rectangles $r_1 = (x_1, y_1, w_1, h_1)$ and $r_2 = (x_2, y_2, w_2, h_2)$ in $O(1)$ time via four strict inequalities (\autoref{fig:collision_primitives}(a)). It handles solid obstacle resolution, item pickups, pit flame columns, ghosts, wisps, and grave monsters.
+    \item \textbf{2D Line-Segment vs.\ AABB (\texttt{\_segment\_intersects\_rect})}: Because \texttt{LaserGhost} emits an arbitrarily angled beam segment $\overline{p_1 p_2}$ that cannot be approximated accurately by an axis-aligned box, \texttt{\_segment\_intersects\_rect()} performs an exact three-tier test (\autoref{fig:collision_primitives}(b)): (i) a fast bounding-box rejection comparing $\overline{p_1 p_2}$'s envelope against the player rectangle, (ii) an endpoint-containment check for $p_1$ or $p_2$ inside the box, and (iii) exact segment-edge intersection against all four box edges using Counter-Clockwise (\texttt{ccw}) orientation predicates.
+\end{itemize}
 
 \paragraph{Local-Vision Observation Extraction (\texttt{\_get\_raw\_state()}).}
 At the end of every \texttt{reset()} and \texttt{step()}, \texttt{\_get\_raw\_state()} scans each entity collection using ahead-only spatial filtering (\texttt{entity.right > player.x}) to select the nearest upcoming obstacle, pit, ghost, active laser, wisp, emerging/active monster, dormant grave trigger, and uncollected warmth item, populating all $40$ fields of \texttt{RawState} (\autoref{tab:raw_state_schema}) with a $-1.0$ sentinel when none is ahead. Notably, it computes the exact analytical vertical velocity of hovering ghosts via $v_{y,\text{ghost}} = A \cdot \text{float\_speed} \cdot \cos(\phi)$, tracks both incoming (\texttt{wisp\_dir = 1}) and chasing-from-behind (\texttt{wisp\_dir = -1}, $v_x > 0$) wisps, and flags \texttt{laser\_is\_blocking} whenever an ahead beam sweeps within $48\text{ px}$ of \texttt{floor\_y}.
@@ -336,18 +338,18 @@ To give the platformer a cohesive cultural identity, every visual asset rendered
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=1.0\textwidth]{figures/fig_cultural_design.png}
+\includegraphics[width=0.90\textwidth]{figures/fig_cultural_design.png}
 \caption{Cultural visual mapping in \texttt{GameRenderer} (\texttt{env/game\_renderer.py}): real-world Vietnamese attire, architecture, astronomical, and folklore references~\cite{pinterest_aodai,tripgourmets_hoian,pinterest_khuevancac,damynghequangtrung_tomb,pinterest_catholic_tomb,modadepninhbinh_gate,vietnamnet_bloodmoon,thesmartlocal_vn_ghosts} (left) paired with their corresponding procedural pixel-art sprites (right).}
 \label{fig:cultural_design}
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{Traditional Attire \& Hoi An Lantern (\texttt{Player})}: The protagonist \textit{Hoa} wears a blue Vietnamese \textit{Ao Dai} and \textit{Khan Dong} symbolizing cultural pride and resilience~\cite{pinterest_aodai}, carrying a glowing Hoi An lantern~\cite{tripgourmets_hoian} that projects a warm radial light cone ahead (\autoref{fig:cultural_design}(a)).
-    \item \textbf{Khue Van Cac (\texttt{GoalFlag})}: The finish-line sanctuary is modeled on \textit{Khue Van Cac} (Pavilion of the Constellation of Literature) inside Hanoi's Temple of Literature (\textit{Van Mieu -- Quoc Tu Giam}), the official symbol of Hanoi in classical Nguyen-dynasty architecture representing knowledge and studiousness~\cite{pinterest_khuevancac} (\autoref{fig:cultural_design}(b)).
-    \item \textbf{Sacred Architecture \& Blood Moon (\texttt{Obstacle}, Sky)}: Static obstacles draw directly from Vietnamese Buddhist arched stone tombs~\cite{damynghequangtrung_tomb}, Catholic cross gravestones~\cite{pinterest_catholic_tomb}, and carved Ninh Binh stone cemetery pillars and railings~\cite{modadepninhbinh_gate} (\autoref{fig:cultural_design}(c)), set beneath a total lunar eclipse Blood Moon~\cite{vietnamnet_bloodmoon} that awakens in higher levels (\autoref{fig:cultural_design}(d)).
-    \item \textbf{Folklore Spirits -- \textit{Ma Tranh} (\texttt{Ghost} Hierarchy)}: Aerial spirits draw from Muong folklore (Thanh Hoa), in which a tiger that preys on $100$ humans transforms into a demon whose victims' enslaved souls (\textit{Ma Tranh}) wander the night wilderness to lure travelers into danger~\cite{thesmartlocal_vn_ghosts} (\autoref{fig:cultural_design}(e)).
-    \item \textbf{\textit{Quy Nhap Trang} (\texttt{QuyNhapTrang})}: Inspired by the Vietnamese legend of an evil spirit possessing a corpse---traditionally triggered when a black cat leaps over it---causing the body to bolt upright and pursue the living, alongside the modern scientific explanation of a post-mortem muscular reflex induced by static electricity from cat fur~\cite{thesmartlocal_vn_ghosts} (\autoref{fig:cultural_design}(f)).
-    \item \textbf{Garlic / \textit{Toi ta} (\texttt{WarmthItem})}: Collectible garlic bulbs reflect both traditional folklore (strong \textit{Yang} energy warding off evil spirits and cold graveyard air) and scientific grounding (natural antibacterial compounds protecting travelers against damp night chills).
+    \item \textbf{Traditional Attire \& Hội An Lantern (\texttt{Player})}: The protagonist \textit{Hoá} wears a blue Vietnamese \textit{áo dài} and \textit{khăn đống} symbolizing cultural pride and resilience~\cite{pinterest_aodai}, carrying a glowing Hội An lantern~\cite{tripgourmets_hoian} that projects a warm radial light cone ahead (\autoref{fig:cultural_design}(a)).
+    \item \textbf{Khuê Văn Các (\texttt{GoalFlag})}: The finish-line sanctuary is modeled on \textit{Khuê Văn Các} (Pavilion of the Constellation of Literature) inside Hanoi's Temple of Literature (\textit{Văn Miếu -- Quốc Tử Giám}), the official symbol of Hanoi in classical Nguyễn-dynasty architecture representing knowledge and studiousness~\cite{pinterest_khuevancac} (\autoref{fig:cultural_design}(b)).
+    \item \textbf{Sacred Architecture \& Blood Moon (\texttt{Obstacle}, Sky)}: Static obstacles draw directly from Vietnamese Buddhist arched stone tombs~\cite{damynghequangtrung_tomb}, Catholic cross gravestones~\cite{pinterest_catholic_tomb}, and carved Ninh Bình stone cemetery pillars and railings~\cite{modadepninhbinh_gate} (\autoref{fig:cultural_design}(c)), set beneath a total lunar eclipse Blood Moon~\cite{vietnamnet_bloodmoon} that awakens in higher levels (\autoref{fig:cultural_design}(d)).
+    \item \textbf{Folklore Spirits -- \textit{Ma Trành} (\texttt{Ghost} Hierarchy)}: Aerial spirits draw from Mường folklore (Thanh Hóa), in which a tiger that preys on $100$ humans transforms into a demon whose victims' enslaved souls (\textit{Ma Trành}) wander the night wilderness to lure travelers into danger~\cite{thesmartlocal_vn_ghosts} (\autoref{fig:cultural_design}(e)); in particular, \texttt{LaserGhost} pairs a traditional conical hat (\textit{nón lá}) with a crimson body inspired by the Vietnamese national flag.
+    \item \textbf{\textit{Quỷ Nhập Tràng} (\texttt{QuyNhapTrang}) \& \textit{Cương Thi} (\texttt{CuongThi})}: \texttt{QuyNhapTrang} is inspired by the Vietnamese legend of an evil spirit possessing a corpse---traditionally triggered when a black cat leaps over it---causing the body to bolt upright and pursue the living, alongside the modern scientific explanation of a post-mortem muscular reflex induced by static electricity from cat fur~\cite{thesmartlocal_vn_ghosts} (\autoref{fig:cultural_design}(f)). By contrast, \texttt{CuongThi} (\textit{Cương Thi}) originates from Chinese folklore (\textit{jiangshi}) and is borrowed strictly as a recognizable visual motif for the rhythmic hopping variant.
+    \item \textbf{Garlic / \textit{tỏi ta} (\texttt{WarmthItem})}: Collectible garlic bulbs reflect both traditional folklore (strong \textit{Yang} energy warding off evil spirits and cold graveyard air) and scientific grounding (natural antibacterial compounds protecting travelers against damp night chills).
 \end{itemize}
 
 \paragraph{Execution Modes.}
@@ -356,6 +358,26 @@ The application provides two runtime modes:
     \item \textbf{Interactive GUI and Replay Modes ($60\text{ FPS}$)}: Displays the live HUD (level stage, remaining steps, collected garlic items, and God Mode status) across dedicated entry points for manual playtesting (\texttt{play\_human.py}), trained RL agent evaluation (\texttt{play\_agent.py}), and deterministic A* playback (\texttt{scripts/play\_astar.py}).
     \item \textbf{Headless Training and Search Mode}: Leaves \texttt{\_renderer = None} to bypass Pygame initialization completely during high-speed multi-seed training (\texttt{train.py}) and A* trajectory search.
 \end{itemize}
+
+\subsection{RL Subsystem Implementation and Code Highlights}
+\label{subsec:rl_code_highlights}
+Complementing the formal algorithms in Section~\ref{sec:approach}, the learning and training modules are implemented around lightweight, interface-driven Python components:
+\begin{itemize}
+    \item \textbf{State Discretizer (\texttt{discretizer/})}: \texttt{MarioStateDiscretizer} maps each 40-field \texttt{RawState} snapshot into an immutable 15-integer tuple for $O(1)$ hash-table lookup, keeping state abstraction stateless and reusable across all agents.
+    \item \textbf{Tabular \& Hybrid Agents (\texttt{agent/})}: \texttt{TabularQAgent} and \texttt{HybridQSARSAAgent} store Q-values in a lazily allocated \texttt{collections.defaultdict} of length-6 NumPy arrays (avoiding dense allocation of all $35{,}389{,}440 \times 6$ entries), serialize trained checkpoints via \texttt{pickle}, and eliminate early-stage directional bias through uniform random tie-breaking (Listing~\ref{lst:tie_break}).
+    \item \textbf{Reward Strategies \& Training Harness (\texttt{rewards/}, \texttt{training/})}: \texttt{BaseRewardStrategy} subclasses (\texttt{Sparse}, \texttt{Dense}, \texttt{Balanced}) compute per-tick rewards purely from \texttt{GameEvents} and \texttt{RawState}, while \texttt{Trainer} executes headless training loops with procedural seed rotation, curriculum $\epsilon$-rewarming, and Pandas CSV telemetry logging for Section~\ref{sec:eval}.
+\end{itemize}
+
+\begin{lstlisting}[caption={Uniform random tie-breaking during greedy action selection in \texttt{agent/tabular\_q\_agent.py}.}, label={lst:tie_break}]
+def select_action(self, state: Tuple[int, ...]) -> int:
+    if self.training and np.random.rand() < self.epsilon:
+        return int(np.random.choice(self.num_actions))
+    q_values = self.q_table[state]
+    max_val = np.max(q_values)
+    candidates = np.flatnonzero(q_values == max_val)
+    return int(np.random.choice(candidates))
+\end{lstlisting}
+When a newly encountered discrete state is initialized to all zeros, standard \texttt{np.argmax()} always returns index~$0$ (\texttt{Action.STAY}), biasing early episodes toward passive standing. Collecting all maximizing indices with \texttt{np.flatnonzero()} and sampling uniformly via \texttt{np.random.choice()} removes this index bias, while guarding the $\epsilon$-random branch with \texttt{self.training} ensures purely greedy control during evaluation.
 
 \subsection{Tech Stack}
 The system is implemented in Python 3.10 and relies on standard open-source libraries:
@@ -366,25 +388,3 @@ The system is implemented in Python 3.10 and relies on standard open-source libr
     \item \textbf{Pandas 2.2}: Manages tabular telemetry logging, data frame transformations, and rolling performance window calculations.
     \item \textbf{Matplotlib 3.8 \& Seaborn 0.13}: Renders publication-grade vector graphics (PDF) adhering to IEEE/Springer typographical styles.
 \end{itemize}
-
-\subsection{Code Highlights}
-Listing~\ref{lst:tie_break} illustrates the deterministic uniform tie-breaking implementation in \texttt{agent/tabular\_q\_agent.py}, which eliminates early-stage action selection bias.
-
-\begin{figure}[h]
-\begin{center}
-\begin{minipage}{0.9\textwidth}
-\begin{verbatim}
-def select_action(self, state: Tuple[int, ...]) -> int:
-    if self.training and np.random.rand() < self.epsilon:
-        return int(np.random.choice(self.num_actions))
-    
-    q_values = self.q_table[state]
-    max_val = np.max(q_values)
-    candidates = np.flatnonzero(q_values == max_val)
-    return int(np.random.choice(candidates))
-\end{verbatim}
-\end{minipage}
-\end{center}
-\caption{Deterministic random tie-breaking during action selection.}
-\label{lst:tie_break}
-\end{figure}

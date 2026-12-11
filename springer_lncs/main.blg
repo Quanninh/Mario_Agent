@@ -4,46 +4,45 @@ The top-level auxiliary file: main.aux
 The style file: splncs04.bst
 Database file #1: references.bib
 Warning--can't use both volume and number fields in de2018multi
-Warning--can't use both volume and number fields in isele2018selective
-You've used 30 entries,
+You've used 29 entries,
             2850 wiz_defined-function locations,
-            779 strings with 10840 characters,
-and the built_in function-call counts, 17171 in all, are:
-= -- 1413
-> -- 555
-< -- 32
-+ -- 230
-- -- 198
-* -- 1050
-:= -- 2151
-add.period$ -- 59
-call.type$ -- 30
-change.case$ -- 211
+            774 strings with 10746 characters,
+and the built_in function-call counts, 16477 in all, are:
+= -- 1347
+> -- 543
+< -- 30
++ -- 225
+- -- 194
+* -- 1007
+:= -- 2070
+add.period$ -- 56
+call.type$ -- 29
+change.case$ -- 204
 chr.to.int$ -- 0
-cite$ -- 32
-duplicate$ -- 1480
-empty$ -- 1551
-format.name$ -- 219
-if$ -- 3775
+cite$ -- 30
+duplicate$ -- 1420
+empty$ -- 1488
+format.name$ -- 214
+if$ -- 3616
 int.to.chr$ -- 0
-int.to.str$ -- 30
-missing$ -- 311
-newline$ -- 96
-num.names$ -- 60
-pop$ -- 637
+int.to.str$ -- 29
+missing$ -- 300
+newline$ -- 93
+num.names$ -- 58
+pop$ -- 616
 preamble$ -- 1
-purify$ -- 158
+purify$ -- 154
 quote$ -- 0
-skip$ -- 493
+skip$ -- 468
 stack$ -- 0
-substring$ -- 912
-swap$ -- 845
-text.length$ -- 32
+substring$ -- 859
+swap$ -- 811
+text.length$ -- 30
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 118
-warning$ -- 2
-while$ -- 136
-width$ -- 32
-write$ -- 322
-(There were 2 warnings)
+type$ -- 114
+warning$ -- 1
+while$ -- 130
+width$ -- 31
+write$ -- 309
+(There was 1 warning)
