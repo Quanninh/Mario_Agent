@@ -1,7 +1,7 @@
 \section{Implementation Details}
 \label{sec:impl}
 
-This section describes the software architecture, simulation engine, graphical user interface, search baseline, technology stack, and key implementation highlights.
+This section describes the overall software architecture, simulation engine, reinforcement learning and training components, deterministic search baseline, graphical user interface, technology stack, and key implementation highlights.
 
 \subsection{Overall System Architecture}
 \label{subsec:arch}
@@ -11,7 +11,7 @@ The application follows a decoupled, interface-driven architecture centered on f
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1.0\textwidth]{figures/fig_overall_architecture.png}
-\caption{Overall UML class architecture of the system. High-level orchestrators (\texttt{Trainer} and \texttt{AStarPlanner}) depend solely on abstract contracts in \texttt{core/}, enabling independent development and plug-and-play substitution of environments, reward profiles, discretizers, and learning agents.}
+\caption{Overall UML class architecture of the system.}
 \label{fig:arch_uml}
 \end{figure}
 
@@ -298,6 +298,9 @@ def _segment_intersects_rect(seg, rect) -> bool:
 
 \paragraph{Local-Vision Observation Extraction (\texttt{\_get\_raw\_state()}).}
 At the end of every \texttt{reset()} and \texttt{step()}, \texttt{\_get\_raw\_state()} scans each entity collection using ahead-only spatial filtering (\texttt{entity.right > player.x}) to select the nearest upcoming obstacle, pit, ghost, active laser, wisp, emerging/active monster, dormant grave trigger, and uncollected warmth item, populating all $40$ fields of \texttt{RawState} (\autoref{tab:raw_state_schema}) with a $-1.0$ sentinel when none is ahead. Notably, it computes the exact analytical vertical velocity of hovering ghosts via $v_{y,\text{ghost}} = A \cdot \text{float\_speed} \cdot \cos(\phi)$, tracks both incoming (\texttt{wisp\_dir = 1}) and chasing-from-behind (\texttt{wisp\_dir = -1}, $v_x > 0$) wisps, and flags \texttt{laser\_is\_blocking} whenever an ahead beam sweeps within $48\text{ px}$ of \texttt{floor\_y}.
+
+\paragraph{Procedural Level Generation (\texttt{LevelGenerator}).}
+To support curriculum training and blind-seed evaluation across Levels~1--7 without hardcoding fixed layouts, \texttt{LevelGenerator} in \texttt{env/level\_generator.py} synthesizes deterministic \texttt{LevelConfig} maps from an isolated \texttt{random.Random(seed)} stream. All generated obstacle heights, pit widths, and landing buffers ($\ge 140\text{ px}$) are bounded within the engine's kinematic jump reachability limits (single jump $\le 128\text{ px}$ span / $105.6\text{ px}$ height; double jump $\le 188\text{ px}$ span / $153.6\text{ px}$ height), ensuring every seed remains physically solvable.
 
 \subsubsection{Weighted A* Search Baseline}
 \label{subsubsec:astar}
