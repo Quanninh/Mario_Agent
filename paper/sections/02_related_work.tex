@@ -1,0 +1,20 @@
+% =========================================================================
+% OWNER: Ninh Hoang Quan (10423097)
+% BUDGET: ~1.5 pages
+% GUIDELINES (§3.4):
+%   - Substantiate the research gap & justify our chosen methods.
+%   - Keep each subsection focused (no textbook padding).
+%   - Cite at sentence level; ensure every cited key exists in references.bib.
+% =========================================================================
+
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Tabular Temporal-Difference Control and Hybrid Targets}
+[TODO — Quan: Condense Section 2.1 of the report. Contrast off-policy Q-Learning~\cite{watkins1992q} (maximization bias / cliff-walking risk under exploration) with on-policy SARSA~\cite{singh2000convergence} and variance-reduced Expected SARSA~\cite{van2009theoretical,sutton2018reinforcement}. Discuss multi-step/unifying TD perspectives~\cite{de2018multi}, safe shielding~\cite{alshiekh2017safe}, and recent off-/on-policy blending~\cite{ahmed2025combining} to motivate our Hybrid Expected SARSA variants.]
+
+\subsection{Reward Shaping and Curriculum Learning}
+[TODO — Quan: Condense Section 2.2 of the report. Review potential-based reward shaping~\cite{ng1999policy} and the trade-off between sparse terminal rewards and dense shaping signals. Summarize curriculum learning~\cite{bengio2009curriculum,narvekar2020curriculum} and catastrophic forgetting / continual replay~\cite{rolnick2019experience}, directly motivating our Curriculum vs.\ Separate comparison and $\epsilon$-rewarming.]
+
+\subsection{Platformer Benchmarks and Heuristic Search Baselines}
+[TODO — Quan: Condense Section 2.3 of the report. Survey 2D video-game RL benchmarks~\cite{justesen2020deep}, deep RL baselines (DQN~\cite{mnih2015human}, PPO~\cite{schulman2017proximal}), dynamic scheduling/optimization parallels~\cite{ray2024dynamic}, and Weighted A* heuristic search~\cite{pohl1970heuristic} as a deterministic solvability and path-efficiency oracle.]

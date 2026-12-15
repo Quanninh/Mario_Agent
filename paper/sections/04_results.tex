@@ -1,0 +1,51 @@
+% =========================================================================
+% OWNER: Nguyen Duy Khanh (10423056)
+% BUDGET: ~3.3 pages total
+% GUIDELINES (§3.6):
+%   - Strictly FACTUAL and NEUTRAL presentation of results!
+%   - Do NOT interpret against prior literature here (save that for Section 5).
+%   - Keep ONLY the 4–5 highest-impact figures and 2–3 summary tables.
+%   - Table captions ABOVE tables; figure captions BELOW figures.
+%   - Explicitly reference and explain every table/figure in prose.
+% =========================================================================
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Experimental Setup and Evaluation Protocol}
+\label{subsec:exp_setup}
+
+[TODO — Khanh: Summarize the training and evaluation protocol concisely: 8-seed training regime, 100-seed blind zero-shot generalization benchmark (Levels~1--7), fixed Level~8 showcase, and statistical tests (e.g., Mann--Whitney U / Welch's $t$-test / confidence intervals). Fill \autoref{tab:hyperparams}.]
+
+\begin{table}[htbp]
+\caption{Core hyperparameter configuration shared across Tabular Q-Learning and Hybrid Expected SARSA experiments.}
+\label{tab:hyperparams}
+\centering
+\scriptsize
+\begin{tabular}{llp{5.5cm}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Role} \\
+\midrule
+Learning rate ($\alpha$) & [TODO] & Temporal-difference step size \\
+Discount factor ($\gamma$) & [TODO] & Long-horizon return weighting \\
+Exploration ($\epsilon_0 \to \epsilon_{\min}$) & [TODO] & $\epsilon$-greedy decay schedule \& re-warming \\
+Episodes per stage & [TODO] & Training budget per curriculum level \\
+Evaluation seeds & 8 train / 100 blind & Seeded procedural generalization suite \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Impact of Reward Shaping and Training Regime}
+\label{subsec:res_rewards_curriculum}
+
+[TODO — Khanh: Neutrally report quantitative results comparing Sparse, Dense, and Balanced rewards under Curriculum vs.\ Separate training (addressing RQ2). Include 1 summary table and 1--2 curated vector figures copied into \texttt{paper/figures/}.]
+
+\subsection{Tabular Q-Learning versus Hybrid Expected SARSA Variants}
+\label{subsec:res_hybrid_variants}
+
+[TODO — Khanh: Neutrally report performance comparisons across Tabular Q-Learning, Hybrid Expected SARSA, Linear $\beta$-Blending, and Hazard-Gated variants (addressing RQ1), including convergence curves, survival/win rates, and statistical significance $p$-values.]
+
+\subsection{Zero-Shot Procedural Generalization versus Weighted A*}
+\label{subsec:res_generalization_astar}
+
+[TODO — Khanh: Neutrally report the 100-seed blind evaluation across Levels~1--7 (plus Level~8 results) alongside the deterministic Weighted A* solvability and step-count baseline (addressing RQ3). Include 1 compact comparison table and 1--2 curated figures.]

@@ -1,0 +1,43 @@
+% =========================================================================
+% OWNER: Ninh Hoang Quan (10423097)
+% BUDGET: ~1.9 pages total (3.2: ~0.8 p | 3.3: ~1.1 p)
+% INCLUDE:
+%   - 3.2: Compact mathematical definition of the 15-tuple egocentric state
+%          space (|S| = 8,847,360), spatial-invariance justification, sparse
+%          defaultdict storage, uniform random tie-breaking.
+%   - 3.3: Formal Bellman updates for Tabular Q-Learning & Hybrid Expected
+%          Q-SARSA (Expected, Linear beta-blending, Hazard-Gated switching)
+%          + Algorithm 1 (one compact unified pseudocode block).
+% =========================================================================
+
+\subsection{Egocentric State Discretization}
+\label{subsec:discretization}
+
+[TODO — Quan: Condense Section 5.2 of the report. Define the 40-field raw egocentric observation \texttt{RawState} and its mapping $\phi: \mathcal{S}_{\text{raw}} \to \mathcal{S}$ into an immutable 15-tuple of discrete bins yielding exactly:
+\begin{equation}
+\label{eq:state_space}
+|\mathcal{S}| = 8{,}847{,}360.
+\end{equation}
+Explain why relative distances to nearest obstacles, pits, fire phases, and aerial/ground threats ensure translation invariance across unseen procedural seeds, and briefly note lazy \texttt{defaultdict} allocation and uniform random tie-breaking among equal-value greedy actions.]
+
+\subsection{Learning Algorithms and Hybrid Target Formulations}
+\label{subsec:algorithms}
+
+[TODO — Quan: Condense Section 5.3 of the report. Present the standard off-policy Tabular Q-Learning TD target~\cite{watkins1992q}, the on-policy Expected SARSA target~\cite{van2009theoretical}, and the three Hybrid Q-SARSA formulations evaluated in this work: (i) Expected SARSA, (ii) Linear $\beta$-blended target $y = (1-\beta) y_{\text{Q}} + \beta y_{\text{ExpSARSA}}$, and (iii) Hazard-Gated dynamic switching.]
+
+% Algorithm 1: Unified compact pseudocode (adjust lines to match final equations)
+\begin{algorithm}[htbp]
+\caption{Unified Tabular Q-Learning and Hybrid Expected SARSA Training Step}
+\label{alg:unified_td}
+\begin{algorithmic}[1]
+\Require State discretizer $\phi$, learning rate $\alpha$, discount $\gamma$, exploration $\epsilon$, mode $m \in \{\text{Q}, \text{Expected}, \text{Linear}, \text{HazardGated}\}$
+\State Observe initial raw state $s_{\text{raw}}$; compute $s \gets \phi(s_{\text{raw}})$
+\While{episode not terminated}
+    \State Select action $a$ via $\epsilon$-greedy policy with uniform random tie-breaking
+    \State Execute $a$, observe $(s'_{\text{raw}}, r, \text{done})$ and compute $s' \gets \phi(s'_{\text{raw}})$
+    \State Compute target $y$ according to mode $m$ (max-$Q$, Expected SARSA, $\beta$-blend, or hazard gate)
+    \State $Q(s, a) \gets Q(s, a) + \alpha \bigl(r + \gamma (1 - \text{done})\, y - Q(s, a)\bigr)$
+    \State $s \gets s'$
+\EndWhile
+\end{algorithmic}
+\end{algorithm}

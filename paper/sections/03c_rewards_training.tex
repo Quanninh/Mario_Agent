@@ -1,0 +1,15 @@
+% =========================================================================
+% OWNER: Nguyen Vu Minh Khoi (10423144)
+% BUDGET: ~1.0 page (Section 3.4 inside Section 3 Methodology)
+% INCLUDE:
+%   - Formal equations for Sparse, Dense, and Balanced reward profiles
+%   - Curriculum vs. Separate training regimes
+%   - Exploration epsilon-rewarming, map-seed rotation, and best-path replay
+% =========================================================================
+
+\subsection{Reward Shaping and Curriculum Training Protocol}
+\label{subsec:rewards_training}
+
+[TODO — Khoi: Condense Section 5.4 of the report. Define the three reward functions---Sparse (terminal goal/death only), Dense (continuous forward-progress shaping plus hazard penalties), and Balanced (calibrated progress, garlic-collection bonus, mild step cost, and terminal signals)---and link the design to potential-based shaping theory~\cite{ng1999policy}.]
+
+[TODO — Khoi: Describe the two training regimes evaluated across Levels~1--7: (1) \textbf{Separate Training} (independent Q-table initialized per level) and (2) \textbf{Curriculum Training} (sequential Q-table transfer from Level~1 to Level~7 with $\epsilon$-rewarming at stage transitions~\cite{bengio2009curriculum,narvekar2020curriculum}, periodic procedural map-seed rotation to prevent memorization, and elite trajectory replay~\cite{rolnick2019experience}).]

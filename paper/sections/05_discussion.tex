@@ -1,0 +1,28 @@
+% =========================================================================
+% OWNERS:
+%   - Section 5.1 & 5.2: Nguyen Vu Minh Khoi (10423144) (~1.0 p)
+%   - Section 5.3: Tran Ninh Nhat Minh (A*/Env) & Nguyen Duy Khanh (Failure modes) (~0.5 p)
+% BUDGET: ~1.5 pages total
+% GUIDELINES (§3.7):
+%   1. Directly connect results back to RQ1–RQ3
+%   2. Interpret findings relative to cited literature (correct citations!)
+%   3. Critical reflection on methods, scope, advantages, and limitations
+% =========================================================================
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Synthesis of Findings for Research Questions}
+\label{subsec:disc_rqs}
+
+[TODO — Khoi: Synthesize direct, evidence-backed answers to \textbf{RQ1} (Hybrid Expected SARSA vs.\ Tabular Q), \textbf{RQ2} (Balanced shaping and Curriculum vs.\ Separate trade-offs), and \textbf{RQ3} (100-seed zero-shot generalization vs.\ Weighted A*).]
+
+\subsection{Comparison with Prior Literature}
+\label{subsec:disc_literature}
+
+[TODO — Khoi: Interpret why our empirical trends align with or diverge from prior theory---e.g., Expected SARSA variance reduction~\cite{van2009theoretical}, off-policy risk in hazard-dense zones~\cite{watkins1992q,alshiekh2017safe}, reward-shaping sensitivity~\cite{ng1999policy}, and catastrophic interference vs.\ positive transfer in curriculum RL~\cite{bengio2009curriculum,narvekar2020curriculum,rolnick2019experience}.]
+
+\subsection{Failure Modes, Search Trade-Offs, and Limitations}
+\label{subsec:disc_limitations}
+
+[TODO — Khanh \& Minh: Critically reflect on (i) dominant failure modes across high-hazard levels (e.g., simultaneous laser/wisp/ambush timing), (ii) state-aliasing limits of the 15-tuple discretization and tabular memory scaling, and (iii) the fundamental trade-off between offline/model-free RL generalization and Weighted A*'s reliance on a deterministic simulator clone~\cite{pohl1970heuristic}.]

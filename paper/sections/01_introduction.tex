@@ -1,0 +1,38 @@
+% =========================================================================
+% OWNER: Tran Ninh Nhat Minh (10423077)
+% BUDGET: ~1.5 pages
+% GUIDELINES (§3.3):
+%   1. Broad topic introduction & scientific relevance
+%   2. Knowledge gap in existing platformer / tabular RL studies
+%   3. Explicit Research Questions (RQ1–RQ3) & bulleted contributions
+%   4. Brief outlook of paper structure (Sections 2–6)
+% RULE: No acronyms in headings; cite at sentence level; present tense for facts.
+% =========================================================================
+
+\section{Introduction}
+\label{sec:introduction}
+
+% Paragraph 1: Broad context & relevance of 2D platformers as RL benchmarks
+[TODO — Minh: Introduce autonomous navigation in two-dimensional (2D) platformers as a testbed for sequential decision-making under sparse rewards, lethal hazards, and procedural layout variation~\cite{justesen2020deep,sutton2018reinforcement}. Briefly contrast sample-hungry deep reinforcement learning (DRL)~\cite{mnih2015human,schulman2017proximal} with interpretable, lightweight tabular temporal-difference (TD) methods~\cite{watkins1992q,van2009theoretical}.]
+
+% Paragraph 2: Research gap & motivation
+[TODO — Minh: Identify the concrete research gap: prior tabular studies rarely evaluate cross-seed generalization under simultaneous multi-hazard dynamics (erupting fire pits, rotating lasers, ballistic projectiles, and pursuing ambushes) or systematically isolate the interaction between off-policy/on-policy TD targets, reward shaping~\cite{ng1999policy}, and curriculum transfer~\cite{bengio2009curriculum,narvekar2020curriculum} against a deterministic heuristic search oracle~\cite{pohl1970heuristic}.]
+
+% Paragraph 3: Research questions (RQ1–RQ3)
+To address this gap, this study investigates three research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Algorithmic Target Formulation):} How does Hybrid Expected SARSA (and its linear-blending and hazard-gated variants) compare with standard Tabular Q-Learning in convergence stability, hazard survival, and zero-shot generalization?
+    \item \textbf{RQ2 (Reward Shaping and Curriculum Transfer):} How do Sparse, Dense, and Balanced reward profiles interact with progressive curriculum training versus per-level separate training across escalating hazard complexity?
+    \item \textbf{RQ3 (Generalization versus Deterministic Search):} How effectively does a compact egocentric state representation generalize across 100 unseen procedural seeds relative to a deterministic Weighted A* solvability baseline?
+\end{itemize}
+
+% Paragraph 4: Main contributions (3–4 crisp bullets)
+The main contributions of this paper are summarized as follows:
+\begin{enumerate}
+    \item A deterministic, headless-first, eight-level procedural 2D platformer benchmark (\textit{Ho{\'a}'s Midnight Escape}) paired with a forward Weighted A* solvability oracle.
+    \item A spatially invariant 15-tuple egocentric state discretizer ($|\mathcal{S}| = 8{,}847{,}360$) enabling tabular RL policies to generalize across unseen procedurally generated layouts.
+    \item A systematic empirical evaluation of Tabular Q-Learning and three Hybrid Expected SARSA formulations across three reward profiles, two training regimes, 8-seed training, and 100-seed blind testing.
+\end{enumerate}
+
+% Paragraph 5: Paper organization outlook
+The remainder of this paper is organized as follows. \autoref{sec:related_work} reviews the relevant literature on tabular TD control, reward shaping, curriculum learning, and platformer benchmarks. \autoref{sec:methodology} formalizes the benchmark environment, state abstraction, learning algorithms, and training protocol. \autoref{sec:results} presents the empirical findings, \autoref{sec:discussion} interprets the results against RQ1--RQ3 and discusses limitations, and \autoref{sec:conclusion} concludes the paper with directions for future work.

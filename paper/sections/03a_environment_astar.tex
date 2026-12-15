@@ -1,0 +1,48 @@
+% =========================================================================
+% OWNER: Tran Ninh Nhat Minh (10423077)
+% BUDGET: ~1.5 pages (Section 3.1 inside Section 3 Methodology)
+% INCLUDE:
+%   - Compact MDP tuple (S_raw, A, T, R, gamma) & 6 discrete actions
+%   - Table 1: Compact 8-level difficulty & hazard progression summary
+%   - Procedural LevelGenerator (seeded solvable layouts for Levels 1–7)
+%   - Weighted A* solvability baseline: f(n) = g(n) + 1.5 h(n)
+%   - Fig. 1: ONE compact composite figure (environment overview / hazards)
+% EXCLUDE: Pygame rendering details, sprite art, UML/dataclasses, God Mode.
+% =========================================================================
+
+\subsection{Benchmark Environment, Procedural Generation, and Search Baseline}
+\label{subsec:env_astar}
+
+[TODO — Minh: Formalize \textit{Ho{\'a}'s Midnight Escape} as a deterministic finite-horizon Markov Decision Process (MDP) $\mathcal{M} = (\mathcal{S}_{\text{raw}}, \mathcal{A}, \mathcal{T}, \mathcal{R}, \gamma)$ operating on an $800 \times 400$ logical canvas with axis-separated AABB kinematics (walk speed $4.0\text{ px/tick}$, gravity, mid-air double jump, and crouch-slide lowering hitbox height from $32\text{ px}$ to $18\text{ px}$). State the six discrete actions $\mathcal{A} = \{\text{STAY}, \text{LEFT}, \text{RIGHT}, \text{JUMP}, \text{RIGHT\_JUMP}, \text{CROUCH}\}$.]
+
+% Table 1: Compact summary of the 8 progressive stages (caption ABOVE table!)
+\begin{table}[htbp]
+\caption{Progressive eight-level benchmark structure and active hazard classes (Levels~1--7 support seeded procedural generation; Level~8 is a fixed boss gauntlet).}
+\label{tab:levels_overview}
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{clccX}
+\toprule
+\textbf{Lvl} & \textbf{Stage Name} & \textbf{Max Steps} & \textbf{Procedural} & \textbf{Introduced / Active Hazards} \\
+\midrule
+1 & Quiet Graveyard & 800 & Yes & Static tombstones (basic jump timing) \\
+2 & Open Graves Pits & 1,000 & Yes & Bottomless chasm pits + tombstones \\
+3 & Whispering Graves & 1,000 & Yes & Sinusoidal ghosts, periodic fire pits, garlic items \\
+4 & Nightmare Catacombs & 1,400 & Yes & Staggered fire pits, $360^\circ$ rotating laser ghosts \\
+5 & Valley of the Wisp Maidens & 10,000 & Yes & Aerial/ground wisp projectiles, laser ghosts, fire pits \\
+6 & Awakening of the Corpse Demon & 1,500 & Yes & Pit-vaulting \textit{Quỷ Nhập Tràng} ambushes, lasers, wisps \\
+7 & Cataclysm of the Undead & 10,000 & Yes & All hazards + hopping \textit{Cương Thi} \& elevated platforms \\
+8 & The Celestial Purgatory & 20,000 & Fixed & High-density showcase gauntlet combining all mechanics \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+[TODO — Minh: Reference \autoref{tab:levels_overview} explicitly in prose. Briefly describe the seeded \texttt{LevelGenerator} (enforcing jump-reachability and single-monster-per-grave constraints for Levels~1--7) and the forward Weighted A* solvability oracle~\cite{pohl1970heuristic} (\texttt{AStarPlanner}) minimizing $f(n) = g(n) + w \cdot h(n)$ with $w = 1.5$, $h(n) = \max(0, \text{dist\_to\_goal}) / 4.0$, and duplicate-pruning state keys up to $20{,}000$ expansions.]
+
+% Fig. 1 slot (caption BELOW figure; copy selected high-res image into paper/figures/)
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/fig_env_overview.png}
+% \caption{Overview of the procedural platformer benchmark and active hazard classes.}
+% \label{fig:env_overview}
+% \end{figure}

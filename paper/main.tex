@@ -1,0 +1,81 @@
+% Springer LNCS Conference Paper Template (Target: 14–16 pages total)
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1,T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% Standard LNCS cross-reference naming
+\renewcommand{\figureautorefname}{Fig.}
+\renewcommand{\tableautorefname}{Table}
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\equationautorefname}{Eq.}
+\providecommand{\algorithmautorefname}{Algorithm}
+
+\begin{document}
+
+% Title rule (Guideline §3.1): clear, meaningful, NO acronyms in title
+\title{Curriculum-Driven Evaluation of Tabular Q-Learning and Hybrid Expected SARSA in Procedurally Generated Two-Dimensional Platformers}
+\titlerunning{Tabular Q-Learning and Hybrid Expected SARSA in 2D Platformers}
+
+\author{Tran Ninh Nhat Minh \and
+Ninh Hoang Quan \and
+Nguyen Duy Khanh \and
+Nguyen Vu Minh Khoi}
+
+\authorrunning{T. N. N. Minh et al.}
+
+\institute{Vietnamese-German University, Binh Duong, Vietnam\\
+\email{\{10423077, 10423097, 10423056, 10423144\}@student.vgu.edu.vn}}
+
+\maketitle
+
+% =========================================================================
+% MODULAR PAPER SECTIONS (Target: 14–16 pages total including References)
+% =========================================================================
+
+% Abstract & Keywords (Owner: Nguyen Duy Khanh | Budget: ~0.4 p)
+\input{sections/00_abstract}
+
+% Section 1: Introduction (Owner: Tran Ninh Nhat Minh | Budget: ~1.5 p)
+\input{sections/01_introduction}
+
+% Section 2: Related Work (Owner: Ninh Hoang Quan | Budget: ~1.5 p)
+\input{sections/02_related_work}
+
+% Section 3: Methodology (Budget: ~4.4 p total)
+\section{Methodology}
+\label{sec:methodology}
+
+% 3.1 Benchmark Environment & Search Baseline (Owner: Tran Ninh Nhat Minh | ~1.5 p)
+\input{sections/03a_environment_astar}
+
+% 3.2 State Discretization & 3.3 Learning Algorithms (Owner: Ninh Hoang Quan | ~1.9 p)
+\input{sections/03b_discretization_agents}
+
+% 3.4 Reward Shaping & Training Protocol (Owner: Nguyen Vu Minh Khoi | ~1.0 p)
+\input{sections/03c_rewards_training}
+
+% Section 4: Experimental Results (Owner: Nguyen Duy Khanh | Budget: ~3.3 p)
+\input{sections/04_results}
+
+% Section 5: Discussion (Owners: Khoi [5.1–5.2], Minh & Khanh [5.3] | Budget: ~1.5 p)
+\input{sections/05_discussion}
+
+% Section 6: Conclusion and Future Work (Owner: Nguyen Vu Minh Khoi | Budget: ~0.7 p)
+\input{sections/06_conclusion}
+
+% References (Owner: Ninh Hoang Quan | Budget: ~1.2 p)
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}
