@@ -1,38 +1,30 @@
 % =========================================================================
 % OWNER: Tran Ninh Nhat Minh (10423077)
 % BUDGET: ~1.5 pages
-% GUIDELINES (§3.3):
-%   1. Broad topic introduction & scientific relevance
-%   2. Knowledge gap in existing platformer / tabular RL studies
-%   3. Explicit Research Questions (RQ1–RQ3) & bulleted contributions
-%   4. Brief outlook of paper structure (Sections 2–6)
-% RULE: No acronyms in headings; cite at sentence level; present tense for facts.
 % =========================================================================
 
 \section{Introduction}
 \label{sec:introduction}
 
-% Paragraph 1: Broad context & relevance of 2D platformers as RL benchmarks
-[TODO — Minh: Introduce autonomous navigation in two-dimensional (2D) platformers as a testbed for sequential decision-making under sparse rewards, lethal hazards, and procedural layout variation~\cite{justesen2020deep,sutton2018reinforcement}. Briefly contrast sample-hungry deep reinforcement learning (DRL)~\cite{mnih2015human,schulman2017proximal} with interpretable, lightweight tabular temporal-difference (TD) methods~\cite{watkins1992q,van2009theoretical}.]
+Reinforcement learning (RL) provides a principled framework for autonomous decision-making in sequential control problems and interactive video games~\cite{sutton2018reinforcement,justesen2020deep}. Two-dimensional (2D) side-scrolling platformers constitute a demanding benchmark within this domain because agents must coordinate continuous kinematic physics---gravitational acceleration, jump arcs, mid-air double jumps, and crouch-slides---with millisecond-level reaction to static obstacles, bottomless chasms, and moving hazards. Although deep reinforcement learning (DRL) algorithms such as Deep Q-Networks (DQN)~\cite{mnih2015human} and Proximal Policy Optimization (PPO)~\cite{schulman2017proximal} achieve strong performance in high-dimensional visual games, they typically require millions of environment frames, substantial GPU compute, and fragile hyperparameter tuning. In preliminary trials on multi-hazard platformer stages with sparse terminal feedback, DQN exhibited unstable convergence and poor sample efficiency.
 
-% Paragraph 2: Research gap & motivation
-[TODO — Minh: Identify the concrete research gap: prior tabular studies rarely evaluate cross-seed generalization under simultaneous multi-hazard dynamics (erupting fire pits, rotating lasers, ballistic projectiles, and pursuing ambushes) or systematically isolate the interaction between off-policy/on-policy TD targets, reward shaping~\cite{ng1999policy}, and curriculum transfer~\cite{bengio2009curriculum,narvekar2020curriculum} against a deterministic heuristic search oracle~\cite{pohl1970heuristic}.]
+These practical limitations motivate a systematic reassessment of lightweight, interpretable tabular temporal-difference (TD) control~\cite{watkins1992q,van2009theoretical}. Despite decades of theoretical analysis, four concrete gaps persist when deploying tabular RL in procedurally varied 2D platformers. First, the capability boundary between compact tabular methods and deep function approximation remains under-characterized on multi-hazard side-scrollers that combine static terrain with periodic, rotating, and pursuing threats. Second, naive state discretizations based on absolute screen coordinates $(x, y)$ overfit to fixed layouts and fail to transfer across unseen procedural seeds, whereas spatially invariant egocentric features introduce perceptual aliasing when multiple hazards overlap. Third, reward design exhibits a delicate trade-off: purely sparse rewards yield weak intermediate learning signals, while symmetric dense progress rewards can induce forward--backward dithering unless offset by step costs or asymmetric regression penalties~\cite{ng1999policy}. Fourth, standard off-policy Q-Learning updates over $\max_{a'} Q(s', a')$, which induces maximization bias and ignores catastrophic exploratory deaths near lethal traps~\cite{watkins1992q}; whether on-policy Expected SARSA~\cite{van2009theoretical} or hybrid off-/on-policy targets~\cite{de2018multi,ahmed2025combining} consistently improve hazard survival and curriculum transfer~\cite{bengio2009curriculum,narvekar2020curriculum} requires controlled empirical evaluation.
 
-% Paragraph 3: Research questions (RQ1–RQ3)
-To address this gap, this study investigates three research questions:
+To investigate these gaps, this study introduces \textit{Hoá's Midnight Escape}, a deterministic, headless-first 2D platformer grounded in Vietnamese folklore. The protagonist \textit{Hoá}, wearing a traditional \textit{áo dài} and \textit{khăn đống} with a Hội An lantern, navigates eight progressive stages toward Hanoi's \textit{Khuê Văn Các} pavilion while collecting warding garlic bulbs (\textit{củ tỏi trừ tà}) and evading escalating hazards: static tombstones, bottomless and periodically erupting fire pits, patrolling ghosts, $360^\circ$ rotating conical-hat (\textit{nón lá}) laser spirits, projectile-casting wisp maidens (\textit{Bạch Y Ma Nữ}), and pit-vaulting grave ambushes (\textit{Quỷ Nhập Tràng}, alongside \textit{Cương Thi} borrowed from Chinese folklore as a visual motif). Levels~1--7 form our structured experimental and 100-seed procedural generalization suite, whereas Level~8 serves as a fixed extreme showcase stage excluded from automated benchmarking due to its compounding hazard density.
+
+Guided by the identified gaps, this paper addresses three research questions:
 \begin{itemize}
-    \item \textbf{RQ1 (Algorithmic Target Formulation):} How does Hybrid Expected SARSA (and its linear-blending and hazard-gated variants) compare with standard Tabular Q-Learning in convergence stability, hazard survival, and zero-shot generalization?
-    \item \textbf{RQ2 (Reward Shaping and Curriculum Transfer):} How do Sparse, Dense, and Balanced reward profiles interact with progressive curriculum training versus per-level separate training across escalating hazard complexity?
-    \item \textbf{RQ3 (Generalization versus Deterministic Search):} How effectively does a compact egocentric state representation generalize across 100 unseen procedural seeds relative to a deterministic Weighted A* solvability baseline?
+    \item \textbf{Research Question 1 (Algorithmic Target Formulation):} How do Hybrid Expected SARSA formulations---pure Expected SARSA, linear $Q(\sigma)$ blending, and hazard-gated switching---compare with off-policy Tabular Q-Learning in convergence stability, hazard survival, and zero-shot generalization?
+    \item \textbf{Research Question 2 (Reward Shaping and Curriculum Transfer):} How do Sparse, Dense, and Balanced reward profiles interact with progressive Curriculum training versus independent Separate training as hazard complexity escalates across Levels~1--7?
+    \item \textbf{Research Question 3 (Generalization versus Heuristic Search):} To what extent does a compact egocentric state representation generalize across 100 unseen procedural seeds relative to a deterministic Weighted A* solvability baseline~\cite{pohl1970heuristic}?
 \end{itemize}
 
-% Paragraph 4: Main contributions (3–4 crisp bullets)
-The main contributions of this paper are summarized as follows:
+The main contributions of this work are fourfold:
 \begin{enumerate}
-    \item A deterministic, headless-first, eight-level procedural 2D platformer benchmark (\textit{Ho{\'a}'s Midnight Escape}) paired with a forward Weighted A* solvability oracle.
-    \item A spatially invariant 15-tuple egocentric state discretizer ($|\mathcal{S}| = 8{,}847{,}360$) enabling tabular RL policies to generalize across unseen procedurally generated layouts.
-    \item A systematic empirical evaluation of Tabular Q-Learning and three Hybrid Expected SARSA formulations across three reward profiles, two training regimes, 8-seed training, and 100-seed blind testing.
+    \item \textbf{Multi-Hazard Procedural Benchmark and Search Oracle:} We formalize a deterministic, headless-first eight-level 2D platformer environment with seeded procedural generation (Levels~1--7) and a forward Weighted A* planner that independently verifies level solvability and establishes path-efficiency references.
+    \item \textbf{Spatially Invariant Egocentric Discretization:} We design a 15-tuple relative state abstraction ($|\mathcal{S}| = 8{,}847{,}360$ theoretical states, lazily hash-allocated) that enables cross-seed policy transfer while exposing clear perceptual-aliasing boundaries under simultaneous hazards.
+    \item \textbf{Controlled Empirical Evaluation of Hybrid TD Control:} We systematically compare Tabular Q-Learning against three Hybrid Q-SARSA variants across three reward profiles (Sparse, Dense, Balanced) and two training regimes (Curriculum with $\epsilon$-rewarming and map-seed rotation versus Separate per-level training).
+    \item \textbf{Zero-Shot Procedural Generalization Audit:} We evaluate trained policies across canonical layouts and 100 unseen procedural seeds per level, quantifying both success rates and dominant failure modes relative to Weighted A*.
 \end{enumerate}
 
-% Paragraph 5: Paper organization outlook
-The remainder of this paper is organized as follows. \autoref{sec:related_work} reviews the relevant literature on tabular TD control, reward shaping, curriculum learning, and platformer benchmarks. \autoref{sec:methodology} formalizes the benchmark environment, state abstraction, learning algorithms, and training protocol. \autoref{sec:results} presents the empirical findings, \autoref{sec:discussion} interprets the results against RQ1--RQ3 and discusses limitations, and \autoref{sec:conclusion} concludes the paper with directions for future work.
+The remainder of this paper is organized as follows. \autoref{sec:related_work} reviews prior literature on tabular and hybrid TD learning, reward shaping, curriculum transfer, and game-playing search baselines. \autoref{sec:methodology} formalizes the benchmark Markov Decision Process (MDP), Weighted A* baseline, 15-tuple state discretizer, learning algorithms, and reward/training protocols. \autoref{sec:results} presents the neutral empirical findings across Levels~1--7 and the 100-seed generalization benchmark. \autoref{sec:discussion} interprets these results with respect to the three research questions, prior literature, and methodological limitations. Finally, \autoref{sec:conclusion} summarizes the study and outlines directions for future research.

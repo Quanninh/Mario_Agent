@@ -1,23 +1,28 @@
 % =========================================================================
 % OWNER: Tran Ninh Nhat Minh (10423077)
 % BUDGET: ~1.5 pages (Section 3.1 inside Section 3 Methodology)
-% INCLUDE:
-%   - Compact MDP tuple (S_raw, A, T, R, gamma) & 6 discrete actions
-%   - Table 1: Compact 8-level difficulty & hazard progression summary
-%   - Procedural LevelGenerator (seeded solvable layouts for Levels 1–7)
-%   - Weighted A* solvability baseline: f(n) = g(n) + 1.5 h(n)
-%   - Fig. 1: ONE compact composite figure (environment overview / hazards)
-% EXCLUDE: Pygame rendering details, sprite art, UML/dataclasses, God Mode.
 % =========================================================================
 
 \subsection{Benchmark Environment, Procedural Generation, and Search Baseline}
 \label{subsec:env_astar}
 
-[TODO — Minh: Formalize \textit{Ho{\'a}'s Midnight Escape} as a deterministic finite-horizon Markov Decision Process (MDP) $\mathcal{M} = (\mathcal{S}_{\text{raw}}, \mathcal{A}, \mathcal{T}, \mathcal{R}, \gamma)$ operating on an $800 \times 400$ logical canvas with axis-separated AABB kinematics (walk speed $4.0\text{ px/tick}$, gravity, mid-air double jump, and crouch-slide lowering hitbox height from $32\text{ px}$ to $18\text{ px}$). State the six discrete actions $\mathcal{A} = \{\text{STAY}, \text{LEFT}, \text{RIGHT}, \text{JUMP}, \text{RIGHT\_JUMP}, \text{CROUCH}\}$.]
+We formulate navigation in \textit{Hoá's Midnight Escape} as a deterministic, finite-horizon Markov Decision Process (MDP) $\mathcal{M} = (\mathcal{S}_{\text{raw}}, \mathcal{A}, \mathcal{T}, \mathcal{R}, \gamma)$ with discount factor $\gamma = 0.95$. As illustrated in \autoref{fig:system_arch}, the system enforces modular separation between the headless-first physics simulator, the egocentric state discretizer, the reward-shaping module, the reinforcement learning agents, and the deterministic Weighted A* search baseline.
 
-% Table 1: Compact summary of the 8 progressive stages (caption ABOVE table!)
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_overall_architecture.png}
+\caption{Decoupled system architecture separating the deterministic physics simulator, egocentric state discretizer, modular reward strategies, tabular RL agents, training harness, and Weighted A* planner.}
+\label{fig:system_arch}
+\end{figure}
+
+\paragraph{Kinematics, Action Space, and Observations.}
+Physics updates execute deterministically on an $800 \times 400$ logical canvas using four-stage, axis-separated Axis-Aligned Bounding Box (AABB) collision resolution. At each discrete time step, the agent selects from six atomic actions: $\mathcal{A} = \{$\texttt{STAY}(0), \texttt{LEFT}(1), \texttt{JUMP}(2), \texttt{RIGHT}(3), \texttt{RIGHT\_JUMP}(4), \texttt{CROUCH}(5)$\}$. Horizontal walking operates at $4.0\text{ px/tick}$ under gravitational acceleration $g = 0.8\text{ px/tick}^2$. A grounded jump spans up to $128\text{ px}$ horizontally ($105.6\text{ px}$ peak height), while an airborne double jump extends reach to $188\text{ px}$ ($153.6\text{ px}$ height). Executing \texttt{CROUCH} reduces the player bounding box from $24 \times 32\text{ px}$ to $24 \times 18\text{ px}$, initiating a damped momentum slide ($6.8\text{ px/tick}$, friction coefficient $0.90$) with an automated low-ceiling clearance check. Each step emits a 40-dimensional continuous local-vision vector encoding player kinematics, posture flags, relative distances and heights to the nearest terrain and collectibles, and timing channels for active hazards. Because nearest-entity sensing occludes secondary simultaneous threats, this observation space induces partial observability under compound hazards.
+
+\paragraph{Progressive Stages and Seeded Procedural Generation.}
+\autoref{tab:levels_overview} summarizes the eight progressive stages. Levels~1--7 constitute the formal experimental suite, escalating from static tombstones and open chasms to periodic $100$-tick fire pits, sinusoidal ghosts, $360^\circ$ rotating laser beams, parabolic wisp projectiles, and pit-vaulting grave ambushes (\textit{Quỷ Nhập Tràng} and \textit{Cương Thi}). Level~8 serves as a fixed extreme showcase stage excluded from automated benchmarking. To prevent layout memorization and support blind zero-shot evaluation across Levels~1--7, a procedural level generator synthesizes deterministic maps from an isolated integer-seeded pseudorandom number generator while bounding obstacle heights, pit widths, landing buffers ($\ge 140\text{ px}$), and single-monster-per-grave spacing within the simulator's kinematic jump reachability limits.
+
 \begin{table}[htbp]
-\caption{Progressive eight-level benchmark structure and active hazard classes (Levels~1--7 support seeded procedural generation; Level~8 is a fixed boss gauntlet).}
+\caption{Progressive eight-level benchmark structure and active hazard classes (Levels~1--7 support seeded procedural generation; Level~8 is a fixed showcase gauntlet).}
 \label{tab:levels_overview}
 \centering
 \scriptsize
@@ -26,23 +31,21 @@
 \textbf{Lvl} & \textbf{Stage Name} & \textbf{Max Steps} & \textbf{Procedural} & \textbf{Introduced / Active Hazards} \\
 \midrule
 1 & Quiet Graveyard & 800 & Yes & Static tombstones (basic jump timing) \\
-2 & Open Graves Pits & 1,000 & Yes & Bottomless chasm pits + tombstones \\
+2 & Open Graves Pits & 1,000 & Yes & Bottomless chasm pits and tombstones \\
 3 & Whispering Graves & 1,000 & Yes & Sinusoidal ghosts, periodic fire pits, garlic items \\
 4 & Nightmare Catacombs & 1,400 & Yes & Staggered fire pits, $360^\circ$ rotating laser ghosts \\
 5 & Valley of the Wisp Maidens & 10,000 & Yes & Aerial/ground wisp projectiles, laser ghosts, fire pits \\
 6 & Awakening of the Corpse Demon & 1,500 & Yes & Pit-vaulting \textit{Quỷ Nhập Tràng} ambushes, lasers, wisps \\
-7 & Cataclysm of the Undead & 10,000 & Yes & All hazards + hopping \textit{Cương Thi} \& elevated platforms \\
+7 & Cataclysm of the Undead & 10,000 & Yes & All hazards plus hopping \textit{Cương Thi} and platforms \\
 8 & The Celestial Purgatory & 20,000 & Fixed & High-density showcase gauntlet combining all mechanics \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-[TODO — Minh: Reference \autoref{tab:levels_overview} explicitly in prose. Briefly describe the seeded \texttt{LevelGenerator} (enforcing jump-reachability and single-monster-per-grave constraints for Levels~1--7) and the forward Weighted A* solvability oracle~\cite{pohl1970heuristic} (\texttt{AStarPlanner}) minimizing $f(n) = g(n) + w \cdot h(n)$ with $w = 1.5$, $h(n) = \max(0, \text{dist\_to\_goal}) / 4.0$, and duplicate-pruning state keys up to $20{,}000$ expansions.]
-
-% Fig. 1 slot (caption BELOW figure; copy selected high-res image into paper/figures/)
-% \begin{figure}[htbp]
-% \centering
-% \includegraphics[width=0.92\textwidth]{figures/fig_env_overview.png}
-% \caption{Overview of the procedural platformer benchmark and active hazard classes.}
-% \label{fig:env_overview}
-% \end{figure}
+\paragraph{Deterministic Weighted A* Solvability Baseline.}
+To verify physical solvability independently of RL training and provide path-efficiency references, we employ a forward Weighted A* planner~\cite{pohl1970heuristic} operating over cloned deterministic simulator states. Search nodes in a priority queue are ordered by:
+\begin{equation}
+\label{eq:astar_f}
+f(n) = g(n) + w \cdot h(n), \qquad w = 1.5, \qquad h(n) = \frac{\max(0,\; x_{\text{goal}} - x_n)}{4.0},
+\end{equation}
+where $g(n)$ is the elapsed step count and $h(n)$ estimates the minimum remaining steps to the goal coordinate $x_{\text{goal}}$ at maximum walking speed ($4.0\text{ px/tick}$). Inflating $h(n)$ by $w = 1.5$ accelerates forward convergence within an expansion budget of $20{,}000$ nodes. At each expansion, all six actions are simulated; terminal non-goal branches are pruned, and surviving states are deduplicated via a quantized state key $(\lfloor x/4 \rfloor,\allowbreak\; \lfloor y/4 \rfloor,\allowbreak\; \tilde{v}_x,\allowbreak\; \tilde{v}_y,\allowbreak\; b_{\text{gnd}},\allowbreak\; b_{\text{dj}},\allowbreak\; \lfloor t/2 \rfloor)$, where $(\tilde{v}_x, \tilde{v}_y)$ denote velocities rounded to one decimal place and $(b_{\text{gnd}}, b_{\text{dj}})$ indicate ground contact and double-jump availability. Upon reaching the goal, the winning action sequence is replayed on a fresh environment instance to verify deterministic solvability and record reference step counts.
