@@ -1,12 +1,12 @@
 % =========================================================================
 % OWNER: Nguyen Duy Khanh (10423056)
-% BUDGET: 150–200 words (single paragraph) + 4–5 Keywords
+% BUDGET: 175–190 words (single paragraph) + 5 Keywords
 % STRUCTURE: Problem -> Research Objective -> Methods -> Core Results -> Conclusion
 % RULE: No bold text inside the abstract body; sync state count = 8,847,360.
 % =========================================================================
 
 \begin{abstract}
-[TODO — Khanh: Adapt our finalized 197-word report abstract into a tight conference-paper abstract covering: (1) problem and motivation in multi-hazard procedural 2D platformers, (2) our invariant 15-tuple egocentric state space ($|\mathcal{S}| = 8{,}847{,}360$) and experimental comparison of Tabular Q-Learning, Hybrid Expected SARSA variants, reward shaping, curriculum vs.\ separate training, and a Weighted A* solvability baseline, (3) headline quantitative metrics across 8-seed training and 100-seed blind evaluation, and (4) main takeaway.]
+Sequential control in multi-hazard procedural 2D platformers requires balancing exploration risk, hazard timing, and spatial transfer. We introduce \textit{Hoá's Midnight Escape}, a deterministic benchmark with seven procedural stages (Levels~1--7), a fixed showcase stage (Level~8), and a Weighted A* solvability baseline. Using a spatially invariant 15-tuple egocentric state space ($|\mathcal{S}| = 8{,}847{,}360$ theoretical states, lazily hash-allocated) and six actions, we compare Tabular Q-Learning against hybrid Temporal-Difference targets. A 120-run ablation selects Expected SARSA ($27.50\%$ macro canonical win rate) over Linear and Hazard-Gated variants. Across a 672-run benchmark ($7$ levels, $2$ agents, $2$ regimes, $3$ rewards, $8$ seeds) and 100-seed blind evaluation, Balanced shaping achieves $100.0\%$ canonical and blind win rates on Level~1 in three of four configurations. On Levels~2--3, Separate training outperforms Curriculum replay (up to $75.0\%$ and $25.0\%$ canonical; $58.2\%$ and $25.9\%$ blind). On Levels~4--7, canonical win rates drop to $0.0\%$ ($13.7\%$--$32.9\%$ Balanced blind progress; up to $17{,}850$ states on Level~5), while Weighted A* verifies solvability. Compact egocentric tabular control generalizes on simple stages, whereas multi-hazard perceptual aliasing and state growth motivate richer features and continuous function approximation.
 
 \keywords{Reinforcement Learning \and Tabular Q-Learning \and Expected SARSA \and Curriculum Learning \and Procedural Platformer Benchmark.}
 \end{abstract}

@@ -1,12 +1,10 @@
 % =========================================================================
 % OWNER: Nguyen Duy Khanh (10423056)
-% BUDGET: ~3.3 pages total
-% GUIDELINES (§3.6):
-%   - Strictly FACTUAL and NEUTRAL presentation of results!
-%   - Do NOT interpret against prior literature here (save that for Section 5).
-%   - Keep ONLY the 4–5 highest-impact figures and 2–3 summary tables.
+% GUIDELINES:
+%   - Strictly FACTUAL and NEUTRAL presentation of results (no causal claims).
+%   - Zero citations, zero search baseline mentions, zero statistical tests, zero Level 8 metrics.
 %   - Table captions ABOVE tables; figure captions BELOW figures.
-%   - Explicitly reference and explain every table/figure in prose.
+%   - Acronym-free subsection headings; explicit \autoref cross-references.
 % =========================================================================
 
 \section{Experimental Results}
@@ -15,37 +13,234 @@
 \subsection{Experimental Setup and Evaluation Protocol}
 \label{subsec:exp_setup}
 
-[TODO — Khanh: Summarize the training and evaluation protocol concisely: 8-seed training regime, 100-seed blind zero-shot generalization benchmark (Levels~1--7), fixed Level~8 showcase, and statistical tests (e.g., Mann--Whitney U / Welch's $t$-test / confidence intervals). Fill \autoref{tab:hyperparams}.]
+All experiments run across Levels~1--7 over $8$ random seeds ($42$--$49$), while Level~8 is excluded from automated evaluation as a fixed showcase stage. The evaluation follows a two-stage protocol using the hyperparameter schedule summarized in \autoref{tab:hyperparams}. In Stage~1, a standalone $120$-run ablation compares the three hybrid target formulations across Levels~1, 2, 3, 4, and~6 ($5$ levels $\times$ $3$ variants $\times$ $8$ seeds) in Separate mode under Balanced reward with $\epsilon_{\text{rewarm}} = 0.45$ on stages containing moving ghosts. Levels~5 and~7 are omitted from Stage~1, where all Stage~2 configurations record $0.0\%$ Canonical Trained Win Rate (\texttt{Canon.\ WR}) on both stages; Stage~1 metrics are compared strictly within \autoref{tab:hybrid_arch_comp}.
+
+In Stage~2, the full factorial benchmark evaluates all $84$ configurations ($7$ levels $\times$ $2$ agents $\times$ $2$ training regimes $\times$ $3$ rewards $\times$ $8$ seeds), with all $672$ runs completing $8$ seeds ($336$ Curriculum runs and $336$ Separate runs). At stage completion, policies are evaluated greedily ($\epsilon = 0.0$) using four primary metrics: \textbf{Canonical Trained Win Rate} (\texttt{Canon.\ WR (\%)}, win rate over $50$ canonical-map episodes), \textbf{Steps to Clear} (\texttt{Steps ($k/8$)}, mean winning-episode step count over the $k/8$ converging seeds, or \texttt{DNC ($0/8$)} for \textit{Did Not Converge} when $k = 0$), \textbf{100-Seed Blind Win Rate} (\texttt{Blind WR (\%)}, win rate over $100$ unseen procedural seeds $0$--$99$), and \textbf{Blind Average Progress} (\texttt{Blind Prog.\ (\%)}, mean fraction of level distance traversed across seeds $0$--$99$). We also report canonical mean episode return (\textbf{Trained R}) and the count of lazily allocated \textbf{Visited States}.
 
 \begin{table}[htbp]
-\caption{Core hyperparameter configuration shared across Tabular Q-Learning and Hybrid Expected SARSA experiments.}
+\caption{Training setup and hyperparameters across Levels~1--7 ($8$ seeds: $42$--$49$; action repeat $1$).}
 \label{tab:hyperparams}
 \centering
 \scriptsize
-\begin{tabular}{llp{5.5cm}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll}
 \toprule
-\textbf{Parameter} & \textbf{Value} & \textbf{Role} \\
+\textbf{Setting} & \textbf{Value} \\
 \midrule
-Learning rate ($\alpha$) & [TODO] & Temporal-difference step size \\
-Discount factor ($\gamma$) & [TODO] & Long-horizon return weighting \\
-Exploration ($\epsilon_0 \to \epsilon_{\min}$) & [TODO] & $\epsilon$-greedy decay schedule \& re-warming \\
-Episodes per stage & [TODO] & Training budget per curriculum level \\
-Evaluation seeds & 8 train / 100 blind & Seeded procedural generalization suite \\
+Episodes per level (L1--L7) & $1\text{k}$ (L1), $8\text{k}$ (L2), $10\text{k}$ (L3), $20\text{k}$ (L4), $100\text{k}$ each (L5--L7) \\
+Map rotation interval & $100$ (L1), $150$ (L2), $500$ (L3), $200$ (L4), $5{,}000$ eps (L5--L7); re-warms $\epsilon \ge 0.25$ \\
+Learning rate ($\alpha$) / Discount ($\gamma$) & Linear decay $0.20 \to 0.05$ per stage / $\gamma = 0.95$ \\
+Exploration ($\epsilon$) & $1.0 \to 0.01$; base decay $0.997$ ($0.993$ on L2, $0.9997$ on L4; $0.985$ in reverse spawns) \\
+Reverse spawn schedules (L4--L7) & Curriculum gated ($80\%, 60\%, 40\%, 20\%$); Separate fixed ($75\%, 50\%, 25\%$ over first $18\%, 36\%, 54\%$, then $x = 50$) \\
+Evaluation protocol ($\epsilon = 0.0$) & $50$ canonical-map episodes; $100$ unseen procedural seeds ($0$--$99$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
-\subsection{Impact of Reward Shaping and Training Regime}
-\label{subsec:res_rewards_curriculum}
-
-[TODO — Khanh: Neutrally report quantitative results comparing Sparse, Dense, and Balanced rewards under Curriculum vs.\ Separate training (addressing RQ2). Include 1 summary table and 1--2 curated vector figures copied into \texttt{paper/figures/}.]
-
-\subsection{Tabular Q-Learning versus Hybrid Expected SARSA Variants}
+\subsection{Hybrid Target Variant Selection}
 \label{subsec:res_hybrid_variants}
 
-[TODO — Khanh: Neutrally report performance comparisons across Tabular Q-Learning, Hybrid Expected SARSA, Linear $\beta$-Blending, and Hazard-Gated variants (addressing RQ1), including convergence curves, survival/win rates, and statistical significance $p$-values.]
+\autoref{tab:hybrid_arch_comp} reports the Stage~1 comparison across \textbf{Hybrid Expected}, \textbf{Hybrid Linear} ($\beta = 0.25$), and \textbf{Hybrid Hazard-Gated} ($\beta = 0.25$) over $120$ runs. Among the three formulations, Hybrid Expected achieves the highest Macro-Avg Canonical Trained WR at $27.50\%$, compared with $17.50\%$ for Hybrid Linear and $22.50\%$ for Hybrid Hazard-Gated. On Level~1, Hybrid Expected solves $8/8$ seeds with $100.0 \pm 0.0\%$ Canonical and Blind WR, whereas both alternative variants reach $87.5 \pm 35.4\%$. On Levels~3 and~6, Hybrid Expected is the only variant with non-zero canonical clears ($12.5\%$ on both levels) and records the highest Level~6 Blind WR ($3.1\%$ vs.\ $1.4\%$ and $1.8\%$).
 
-\subsection{Zero-Shot Procedural Generalization versus Weighted A*}
-\label{subsec:res_generalization_astar}
+Across episode-threshold metrics, Hybrid Expected reaches the $\ge 80\%$ training win-rate threshold in fewer episodes on every stage where seeds cross it ($122$ episodes on Level~1, $2{,}544$ on Level~4, and $877$ on Level~6) without requiring a $\beta$ mixing parameter. Although Hybrid Linear attains a higher Macro-Avg Blind WR ($40.25\%$ vs.\ $38.50\%$) via higher procedural scores on Levels~2 and~3 ($56.4\%$ vs.\ $38.6\%$ and $53.8\%$ vs.\ $48.6\%$), it shows higher Blind WR standard deviation on Level~1 ($35.4\%$ vs.\ $0.0\%$) and Level~3 ($22.8\%$ vs.\ $9.8\%$) and records $0.0\%$ Canonical WR on Levels~2, 3, and~6. Meanwhile, Hybrid Hazard-Gated records $28.18\%$ Macro-Avg Blind WR ($18.6\%$ on Level~2 and $30.5\%$ on Level~3). Based on these Stage~1 metrics, Hybrid Expected advances to Stage~2.
 
-[TODO — Khanh: Neutrally report the 100-seed blind evaluation across Levels~1--7 (plus Level~8 results) alongside the deterministic Weighted A* solvability and step-count baseline (addressing RQ3). Include 1 compact comparison table and 1--2 curated figures.]
+\begin{table}[htbp]
+\caption{Controlled 3-hybrid architecture comparison in Separate mode with Balanced reward and ghost-stage $\epsilon_{\text{rewarm}} = 0.45$ ($n=8$ seeds: $42$--$49$, $40$ runs per variant across Levels~1, 2, 3, 4, and~6). Values are mean $\pm$ SD. Note that \textit{Eps to $\ge 80\%$ Win} on Levels~4 and~6 measures early reverse-spawn training rather than full-map clears (cf.\ DNC in \autoref{tab:curriculum_master} and \autoref{tab:separate_master}).}
+\label{tab:hybrid_arch_comp}
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Level} & \textbf{Variant} & \textbf{Canon.\ Train WR} & \textbf{100-Seed Blind WR} & \textbf{Blind Avg Prog.} & \textbf{Last-100 Train WR} & \textbf{Eps to $\ge 80\%$ Win ($k/8$)} \\
+\midrule
+Level 1 & Hybrid Expected      & \textbf{100.0 $\pm$ 0.0\%} & \textbf{100.0 $\pm$ 0.0\%} & \textbf{100.0 $\pm$ 0.0\%} & 100.0 $\pm$ 0.0\% & \textbf{122 $\pm$ 10} (8/8) \\
+Level 1 & Hybrid Linear        & 87.5 $\pm$ 35.4\%  & 87.5 $\pm$ 35.4\%  & 91.6 $\pm$ 23.6\%  & 100.0 $\pm$ 0.0\% & 127 $\pm$ 10 (8/8) \\
+Level 1 & Hybrid Hazard-Gated  & 87.5 $\pm$ 35.4\%  & 87.5 $\pm$ 35.4\%  & 91.6 $\pm$ 23.6\%  & 100.0 $\pm$ 0.0\% & 127 $\pm$ 10 (8/8) \\
+\midrule
+Level 2 & Hybrid Expected      & 12.5 $\pm$ 35.4\%  & 38.6 $\pm$ 46.9\%  & 56.6 $\pm$ 34.8\%  & \textbf{20.4 $\pm$ 5.3\%}  & DNC (0/8) \\
+Level 2 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & \textbf{56.4 $\pm$ 34.2\%}  & \textbf{74.1 $\pm$ 26.1\%}  & 19.0 $\pm$ 7.8\%  & DNC (0/8) \\
+Level 2 & Hybrid Hazard-Gated  & \textbf{25.0 $\pm$ 46.3\%}  & 18.6 $\pm$ 30.6\%  & 46.1 $\pm$ 24.0\%  & 15.4 $\pm$ 8.6\%  & 4{,}617 $\pm$ 0 (1/8) \\
+\midrule
+Level 3 & Hybrid Expected      & \textbf{12.5 $\pm$ 35.4\%}  & 48.6 $\pm$ 9.8\%   & 71.9 $\pm$ 6.4\%   & \textbf{17.5 $\pm$ 11.5\%} & DNC (0/8) \\
+Level 3 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & \textbf{53.8 $\pm$ 22.8\%}  & \textbf{74.8 $\pm$ 13.5\%}  & 8.5 $\pm$ 6.8\%   & DNC (0/8) \\
+Level 3 & Hybrid Hazard-Gated  & 0.0 $\pm$ 0.0\%    & 30.5 $\pm$ 32.3\%  & 53.2 $\pm$ 27.1\%  & 4.4 $\pm$ 2.4\%   & DNC (0/8) \\
+\midrule
+Level 4 & Hybrid Expected      & 0.0 $\pm$ 0.0\%    & 2.1 $\pm$ 2.5\%    & 32.8 $\pm$ 7.5\%   & 0.0 $\pm$ 0.0\%   & \textbf{2{,}544 $\pm$ 608} (7/8) \\
+Level 4 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & 2.2 $\pm$ 2.5\%    & 31.0 $\pm$ 7.7\%   & 0.0 $\pm$ 0.0\%   & 2{,}660 $\pm$ 669 (7/8) \\
+Level 4 & Hybrid Hazard-Gated  & 0.0 $\pm$ 0.0\%    & \textbf{2.5 $\pm$ 2.2\%}    & \textbf{32.8 $\pm$ 4.7\%}   & 0.0 $\pm$ 0.0\%   & 2{,}656 $\pm$ 670 (7/8) \\
+\midrule
+Level 6 & Hybrid Expected      & \textbf{12.5 $\pm$ 35.4\%}  & \textbf{3.1 $\pm$ 2.4\%}    & \textbf{31.0 $\pm$ 2.3\%}   & 22.5 $\pm$ 28.5\% & \textbf{877 $\pm$ 468} (8/8) \\
+Level 6 & Hybrid Linear        & 0.0 $\pm$ 0.0\%    & 1.4 $\pm$ 1.1\%    & 27.5 $\pm$ 1.9\%   & 20.6 $\pm$ 26.9\% & 910 $\pm$ 405 (8/8) \\
+Level 6 & Hybrid Hazard-Gated  & 0.0 $\pm$ 0.0\%    & 1.8 $\pm$ 3.0\%    & 28.6 $\pm$ 3.9\%   & \textbf{31.4 $\pm$ 31.4\%} & 968 $\pm$ 453 (8/8) \\
+\midrule
+Macro-Avg & Hybrid Expected    & \textbf{27.50\%} & 38.50\% & 58.45\% & --- & --- \\
+Macro-Avg & Hybrid Linear      & 17.50\% & \textbf{40.25\%} & \textbf{59.79\%} & --- & --- \\
+Macro-Avg & Hybrid Hazard-Gated & 22.50\% & 28.18\% & 50.46\% & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Complete Benchmark: Curriculum versus Separate Training}
+\label{subsec:res_curriculum_separate}
+
+Across the $672$ Stage~2 runs (\autoref{tab:curriculum_master} and \autoref{tab:separate_master}), the three reward profiles produce distinct performance patterns across Levels~1--7. Under Sparse reward, agents reach $50.0\%$--$87.5\%$ Canon.\ WR ($37.8\%$--$75.8\%$ Blind WR) on Level~1, then record $0.0\%$ Canon.\ WR and $0.0\%$--$0.1\%$ Blind WR across Levels~2--7. Dense shaping matches Balanced on Level~1 ($87.5\%$--$100.0\%$ Canon.\ WR) and attains higher Blind WR on Level~2 Tabular Curriculum ($47.4\%$ vs.\ $27.6\%$) and Level~3 Tabular Curriculum ($16.8\%$ vs.\ $13.6\%$). In Separate mode, however, Dense trails Balanced on Level~2 ($37.5\%$ vs.\ $75.0\%$ Tabular Canon.\ WR; $42.4\%$ vs.\ $58.2\%$ Blind WR) and Level~3 ($12.5\%$ vs.\ $25.0\%$ Tabular Canon.\ WR; $18.9\%$ vs.\ $25.9\%$ Blind WR). Across both regimes on Levels~4--7, Dense records $+53.6$ to $+678.7$ Trained R at $0.0\%$ Canon.\ WR. Overall, Balanced shaping achieves the highest or tied-highest peak (best-configuration) Canon.\ WR and Blind WR on every level, including $1.6\%$--$2.1\%$ Blind WR on Level~4 (peak $2.1\%$), $0.0\%$--$0.4\%$ on Level~5 (tying Dense at $0.4\%$), $1.0\%$--$1.2\%$ on Level~6, and $0.0\%$ on Level~7.
+
+Across training regimes under Balanced shaping, Expected SARSA reaches $100.0\%$ Canon.\ and Blind WR on Level~1 in both modes, while Tabular Q-Learning records $87.5\%$ Canon.\ WR ($83.1\%$ Blind WR) in Curriculum versus $100.0\%$ in Separate ($3/4$ Balanced settings reach $100.0\%$ on Level~1). On Levels~2--3 Balanced, Separate outperforms Curriculum across both agents: Tabular Q-Learning reaches $75.0\%$ Canon.\ WR ($58.2\%$ Blind WR) in Separate versus $25.0\%$ ($27.6\%$) in Curriculum on Level~2, and $25.0\%$ ($25.9\%$) versus $12.5\%$ ($13.6\%$) on Level~3. Similarly, Expected SARSA reaches $37.5\%$ Canon.\ WR ($29.6\%$ Blind WR) in Separate versus $12.5\%$ ($19.8\%$) in Curriculum on Level~2, and $12.5\%$ ($10.6\%$) versus $0.8\%$ ($7.4\%$) on Level~3. On Levels~4--7, both regimes record $0.0\%$ Canon.\ WR and $13.7\%$--$32.9\%$ Balanced Blind Progress.
+
+Comparing the two agents under Balanced shaping, Expected SARSA leads Level~1 Curriculum ($100.0\%$ vs.\ $87.5\%$ Canon.\ WR; $100.0\%$ vs.\ $83.1\%$ Blind WR) and ties Tabular Q-Learning at $100.0\%$ in Level~1 Separate. On Levels~2--3, Tabular Q-Learning records higher win rates in both regimes, reaching $75.0\%$ vs.\ $37.5\%$ Canon.\ WR ($58.2\%$ vs.\ $29.6\%$ Blind WR) on Level~2 Separate and $25.0\%$ vs.\ $12.5\%$ ($25.9\%$ vs.\ $10.6\%$) on Level~3 Separate.
+
+\begin{table}[p]
+\caption{Complete Stage~2 benchmark under \textbf{Curriculum} training across Levels~1--7 ($336$ runs: $7$ levels $\times$ $3$ rewards $\times$ $2$ agents $\times$ $8$ seeds $42$--$49$; mean $\pm$ SD). \texttt{Canon.\ WR} and \texttt{Trained R} evaluate $50$ canonical-map episodes ($\epsilon = 0.0$); \texttt{Steps} reports winning-episode length over $k/8$ converging seeds (\texttt{DNC} = Did Not Converge); \texttt{Blind WR} and \texttt{Blind Prog.} evaluate $100$ unseen procedural seeds ($0$--$99$).}
+\label{tab:curriculum_master}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcccccc}
+\toprule
+\textbf{Lvl (Eps)} & \textbf{Rew} & \textbf{Agent} & \textbf{Canon.\ WR (\%)} & \textbf{Steps ($k/8$)} & \textbf{Trained R} & \textbf{Blind WR (\%)} & \textbf{Blind Prog.\ (\%)} & \textbf{Visited States} \\
+\midrule
+L1 (1k) & Bal. & Tabular & 87.5 $\pm$ 35.4 & 198.3 $\pm$ 41.8 (7/8) & +868.0 $\pm$ 395.2 & 83.1 $\pm$ 34.1 & 86.5 $\pm$ 33.0 & 123 $\pm$ 2 \\
+ &  & Expected & 100.0 $\pm$ 0.0 & 198.6 $\pm$ 13.2 (8/8) & +1002.2 $\pm$ 4.6 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 118 $\pm$ 3 \\
+ & Dense & Tabular & 87.5 $\pm$ 35.4 & 216.6 $\pm$ 45.3 (7/8) & +981.5 $\pm$ 425.1 & 81.6 $\pm$ 36.9 & 85.5 $\pm$ 33.4 & 124 $\pm$ 2 \\
+ &  & Expected & 100.0 $\pm$ 0.0 & 204.0 $\pm$ 20.4 (8/8) & +1134.8 $\pm$ 3.4 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 119 $\pm$ 2 \\
+ & Sparse & Tabular & 50.0 $\pm$ 53.5 & 407.2 $\pm$ 179.0 (4/8) & +50.0 $\pm$ 53.5 & 37.8 $\pm$ 46.5 & 48.3 $\pm$ 47.5 & 125 $\pm$ 2 \\
+ &  & Expected & 87.5 $\pm$ 35.4 & 401.0 $\pm$ 147.5 (7/8) & +87.5 $\pm$ 35.4 & 75.8 $\pm$ 44.9 & 88.5 $\pm$ 21.6 & 123 $\pm$ 3 \\
+\midrule
+L2 (8k) & Bal. & Tabular & 25.0 $\pm$ 46.3 & 239.5 $\pm$ 7.8 (2/8) & +620.2 $\pm$ 387.4 & 27.6 $\pm$ 20.0 & 57.6 $\pm$ 13.7 & 243 $\pm$ 4 \\
+ &  & Expected & 12.5 $\pm$ 35.4 & 236.0 $\pm$ 0.0 (1/8) & +464.7 $\pm$ 329.0 & 19.8 $\pm$ 21.2 & 47.6 $\pm$ 17.9 & 239 $\pm$ 4 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +697.6 $\pm$ 134.6 & 47.4 $\pm$ 26.2 & 69.6 $\pm$ 18.8 & 240 $\pm$ 5 \\
+ &  & Expected & 12.5 $\pm$ 35.4 & 304.0 $\pm$ 0.0 (1/8) & +624.7 $\pm$ 362.5 & 27.9 $\pm$ 29.1 & 54.5 $\pm$ 21.5 & 234 $\pm$ 4 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 15.7 $\pm$ 0.1 & 234 $\pm$ 5 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.1 $\pm$ 0.1 & 227 $\pm$ 9 \\
+\midrule
+L3 (10k) & Bal. & Tabular & 12.5 $\pm$ 35.4 & 389.0 $\pm$ 0.0 (1/8) & +536.3 $\pm$ 385.0 & 13.6 $\pm$ 10.8 & 44.9 $\pm$ 10.4 & 633 $\pm$ 20 \\
+ &  & Expected & 0.8 $\pm$ 2.1 & 334.7 $\pm$ 0.0 (1/8) & +485.8 $\pm$ 176.1 & 7.4 $\pm$ 9.6 & 35.0 $\pm$ 11.3 & 616 $\pm$ 22 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +519.3 $\pm$ 175.2 & 16.8 $\pm$ 12.1 & 46.6 $\pm$ 11.9 & 622 $\pm$ 22 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +565.4 $\pm$ 182.3 & 6.6 $\pm$ 11.4 & 34.4 $\pm$ 11.3 & 593 $\pm$ 22 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +5.0 $\pm$ 5.3 & 0.1 $\pm$ 0.3 & 8.4 $\pm$ 6.4 & 461 $\pm$ 43 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +2.5 $\pm$ 4.6 & 0.0 $\pm$ 0.0 & 2.9 $\pm$ 5.4 & 395 $\pm$ 32 \\
+\midrule
+L4 (20k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +699.0 $\pm$ 337.8 & 1.8 $\pm$ 1.6 & 32.9 $\pm$ 4.2 & 2,740 $\pm$ 129 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +688.6 $\pm$ 358.6 & 1.6 $\pm$ 2.0 & 29.5 $\pm$ 6.0 & 2,717 $\pm$ 123 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +576.5 $\pm$ 423.7 & 1.0 $\pm$ 1.4 & 28.0 $\pm$ 6.1 & 2,560 $\pm$ 91 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +53.6 $\pm$ 1173.8 & 0.9 $\pm$ 1.2 & 26.4 $\pm$ 5.3 & 2,452 $\pm$ 75 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +3.8 $\pm$ 5.2 & 0.0 $\pm$ 0.0 & 9.1 $\pm$ 4.9 & 2,940 $\pm$ 171 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.1 & 2,992 $\pm$ 183 \\
+\midrule
+L5 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +370.4 $\pm$ 182.7 & 0.2 $\pm$ 0.5 & 22.7 $\pm$ 1.3 & 10,522 $\pm$ 183 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +310.8 $\pm$ 90.4 & 0.4 $\pm$ 0.5 & 23.8 $\pm$ 1.5 & 10,475 $\pm$ 472 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +339.4 $\pm$ 67.8 & 0.2 $\pm$ 0.5 & 21.9 $\pm$ 2.0 & 8,978 $\pm$ 819 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +386.2 $\pm$ 53.8 & 0.0 $\pm$ 0.0 & 22.7 $\pm$ 2.4 & 9,012 $\pm$ 420 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & -43.8 $\pm$ 5.2 & 0.0 $\pm$ 0.0 & 8.1 $\pm$ 5.4 & 16,819 $\pm$ 1,541 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & -12.5 $\pm$ 23.1 & 0.0 $\pm$ 0.0 & 1.1 $\pm$ 3.2 & 17,138 $\pm$ 1,504 \\
+\midrule
+L6 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +364.7 $\pm$ 225.1 & 1.0 $\pm$ 2.1 & 26.7 $\pm$ 4.6 & 6,897 $\pm$ 457 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +388.8 $\pm$ 123.1 & 1.2 $\pm$ 0.9 & 26.4 $\pm$ 1.8 & 6,535 $\pm$ 247 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +545.5 $\pm$ 265.5 & 0.4 $\pm$ 0.7 & 26.1 $\pm$ 1.6 & 6,324 $\pm$ 270 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +592.0 $\pm$ 210.5 & 0.1 $\pm$ 0.3 & 24.3 $\pm$ 2.2 & 5,778 $\pm$ 494 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +6.2 $\pm$ 5.2 & 0.0 $\pm$ 0.0 & 11.3 $\pm$ 4.8 & 8,376 $\pm$ 1,042 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +2.5 $\pm$ 4.6 & 0.0 $\pm$ 0.0 & 3.5 $\pm$ 6.6 & 7,431 $\pm$ 847 \\
+\midrule
+L7 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +468.2 $\pm$ 176.1 & 0.0 $\pm$ 0.0 & 14.6 $\pm$ 1.7 & 10,509 $\pm$ 830 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +613.6 $\pm$ 353.5 & 0.0 $\pm$ 0.0 & 15.1 $\pm$ 2.5 & 10,536 $\pm$ 745 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +678.7 $\pm$ 248.3 & 0.0 $\pm$ 0.0 & 15.2 $\pm$ 1.5 & 9,178 $\pm$ 581 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +551.0 $\pm$ 246.5 & 0.0 $\pm$ 0.0 & 14.2 $\pm$ 1.8 & 8,840 $\pm$ 437 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +6.2 $\pm$ 5.2 & 0.0 $\pm$ 0.0 & 3.4 $\pm$ 3.1 & 13,992 $\pm$ 1,242 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.1 $\pm$ 0.1 & 14,320 $\pm$ 1,209 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[p]
+\caption{Complete Stage~2 benchmark under \textbf{Separate} training across Levels~1--7 ($336$ runs: $7$ levels $\times$ $3$ rewards $\times$ $2$ agents $\times$ $8$ seeds $42$--$49$; mean $\pm$ SD). Column definitions match \autoref{tab:curriculum_master}.}
+\label{tab:separate_master}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcccccc}
+\toprule
+\textbf{Lvl (Eps)} & \textbf{Rew} & \textbf{Agent} & \textbf{Canon.\ WR (\%)} & \textbf{Steps ($k/8$)} & \textbf{Trained R} & \textbf{Blind WR (\%)} & \textbf{Blind Prog.\ (\%)} & \textbf{Visited States} \\
+\midrule
+L1 (1k) & Bal. & Tabular & 100.0 $\pm$ 0.0 & 199.4 $\pm$ 41.9 (8/8) & +1007.3 $\pm$ 5.8 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 123 $\pm$ 2 \\
+ &  & Expected & 100.0 $\pm$ 0.0 & 207.0 $\pm$ 0.0 (8/8) & +999.0 $\pm$ 0.8 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 119 $\pm$ 2 \\
+ & Dense & Tabular & 100.0 $\pm$ 0.0 & 243.9 $\pm$ 38.8 (8/8) & +1132.5 $\pm$ 2.8 & 94.1 $\pm$ 11.4 & 98.2 $\pm$ 3.5 & 123 $\pm$ 2 \\
+ &  & Expected & 100.0 $\pm$ 0.0 & 207.0 $\pm$ 0.0 (8/8) & +1134.5 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 100.0 $\pm$ 0.0 & 117 $\pm$ 2 \\
+ & Sparse & Tabular & 75.0 $\pm$ 46.3 & 270.2 $\pm$ 56.4 (6/8) & +75.0 $\pm$ 46.3 & 53.1 $\pm$ 50.8 & 65.7 $\pm$ 40.6 & 126 $\pm$ 2 \\
+ &  & Expected & 62.5 $\pm$ 51.8 & 327.8 $\pm$ 101.5 (5/8) & +62.5 $\pm$ 51.8 & 51.0 $\pm$ 42.8 & 63.3 $\pm$ 42.1 & 125 $\pm$ 2 \\
+\midrule
+L2 (8k) & Bal. & Tabular & 75.0 $\pm$ 46.3 & 245.5 $\pm$ 7.7 (6/8) & +1006.0 $\pm$ 370.3 & 58.2 $\pm$ 28.1 & 74.5 $\pm$ 20.3 & 239 $\pm$ 3 \\
+ &  & Expected & 37.5 $\pm$ 51.8 & 228.7 $\pm$ 1.5 (3/8) & +736.0 $\pm$ 403.6 & 29.6 $\pm$ 38.0 & 52.7 $\pm$ 28.7 & 237 $\pm$ 3 \\
+ & Dense & Tabular & 37.5 $\pm$ 51.8 & 247.0 $\pm$ 6.2 (3/8) & +928.6 $\pm$ 388.4 & 42.4 $\pm$ 28.6 & 63.2 $\pm$ 20.8 & 239 $\pm$ 5 \\
+ &  & Expected & 25.0 $\pm$ 46.3 & 276.5 $\pm$ 65.8 (2/8) & +707.2 $\pm$ 439.8 & 17.6 $\pm$ 23.1 & 45.5 $\pm$ 19.6 & 229 $\pm$ 3 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 15.7 $\pm$ 0.1 & 234 $\pm$ 5 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.1 $\pm$ 0.1 & 227 $\pm$ 9 \\
+\midrule
+L3 (10k) & Bal. & Tabular & 25.0 $\pm$ 46.3 & 325.5 $\pm$ 14.8 (2/8) & +729.8 $\pm$ 426.1 & 25.9 $\pm$ 16.2 & 53.7 $\pm$ 15.8 & 642 $\pm$ 22 \\
+ &  & Expected & 12.5 $\pm$ 35.4 & 361.0 $\pm$ 0.0 (1/8) & +606.7 $\pm$ 355.7 & 10.6 $\pm$ 6.1 & 38.8 $\pm$ 8.5 & 634 $\pm$ 18 \\
+ & Dense & Tabular & 12.5 $\pm$ 35.4 & 323.0 $\pm$ 0.0 (1/8) & +765.5 $\pm$ 378.4 & 18.9 $\pm$ 14.3 & 48.4 $\pm$ 15.6 & 626 $\pm$ 15 \\
+ &  & Expected & 12.5 $\pm$ 35.4 & 351.0 $\pm$ 0.0 (1/8) & +770.4 $\pm$ 418.5 & 6.6 $\pm$ 8.5 & 34.5 $\pm$ 8.9 & 604 $\pm$ 18 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +5.0 $\pm$ 5.3 & 0.1 $\pm$ 0.3 & 8.4 $\pm$ 6.4 & 461 $\pm$ 43 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +2.5 $\pm$ 4.6 & 0.0 $\pm$ 0.0 & 2.9 $\pm$ 5.4 & 395 $\pm$ 32 \\
+\midrule
+L4 (20k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +655.2 $\pm$ 459.0 & 1.8 $\pm$ 1.7 & 30.4 $\pm$ 6.9 & 2,748 $\pm$ 135 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +664.2 $\pm$ 194.2 & 2.1 $\pm$ 2.0 & 29.9 $\pm$ 4.7 & 2,718 $\pm$ 142 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +433.2 $\pm$ 150.6 & 1.2 $\pm$ 1.0 & 27.0 $\pm$ 4.7 & 2,570 $\pm$ 141 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +598.7 $\pm$ 304.1 & 1.6 $\pm$ 1.1 & 29.9 $\pm$ 4.0 & 2,472 $\pm$ 108 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & -1.2 $\pm$ 12.5 & 0.0 $\pm$ 0.0 & 9.5 $\pm$ 6.8 & 3,001 $\pm$ 123 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 1.9 $\pm$ 3.5 & 3,108 $\pm$ 113 \\
+\midrule
+L5 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +237.4 $\pm$ 86.2 & 0.1 $\pm$ 0.3 & 23.5 $\pm$ 2.2 & 11,236 $\pm$ 403 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +257.1 $\pm$ 73.8 & 0.0 $\pm$ 0.0 & 23.5 $\pm$ 1.7 & 11,232 $\pm$ 478 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +325.6 $\pm$ 39.7 & 0.4 $\pm$ 0.5 & 21.7 $\pm$ 1.9 & 9,883 $\pm$ 353 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +357.3 $\pm$ 55.5 & 0.1 $\pm$ 0.3 & 22.1 $\pm$ 1.1 & 9,149 $\pm$ 406 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & -31.2 $\pm$ 19.6 & 0.0 $\pm$ 0.0 & 6.2 $\pm$ 5.6 & 17,798 $\pm$ 894 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & -25.0 $\pm$ 26.7 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.1 & 17,850 $\pm$ 891 \\
+\midrule
+L6 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +324.2 $\pm$ 324.8 & 1.1 $\pm$ 1.0 & 27.8 $\pm$ 2.7 & 6,169 $\pm$ 300 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +342.7 $\pm$ 229.3 & 1.1 $\pm$ 1.4 & 28.1 $\pm$ 2.8 & 5,948 $\pm$ 319 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +500.9 $\pm$ 208.1 & 0.4 $\pm$ 0.7 & 25.3 $\pm$ 3.0 & 5,546 $\pm$ 212 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +412.3 $\pm$ 268.1 & 0.5 $\pm$ 0.9 & 25.9 $\pm$ 2.7 & 5,363 $\pm$ 307 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +5.0 $\pm$ 5.3 & 0.0 $\pm$ 0.0 & 8.6 $\pm$ 5.2 & 8,051 $\pm$ 1,127 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +2.5 $\pm$ 4.6 & 0.0 $\pm$ 0.0 & 3.5 $\pm$ 6.6 & 7,479 $\pm$ 1,193 \\
+\midrule
+L7 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +481.6 $\pm$ 165.8 & 0.0 $\pm$ 0.0 & 13.7 $\pm$ 1.2 & 10,252 $\pm$ 621 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +347.9 $\pm$ 170.2 & 0.0 $\pm$ 0.0 & 15.0 $\pm$ 1.5 & 10,264 $\pm$ 641 \\
+ & Dense & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +644.3 $\pm$ 205.3 & 0.0 $\pm$ 0.0 & 14.7 $\pm$ 1.2 & 8,752 $\pm$ 692 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +420.8 $\pm$ 136.2 & 0.0 $\pm$ 0.0 & 14.0 $\pm$ 2.0 & 8,431 $\pm$ 282 \\
+ & Sparse & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +6.2 $\pm$ 5.2 & 0.0 $\pm$ 0.0 & 3.3 $\pm$ 2.4 & 14,453 $\pm$ 1,494 \\
+ &  & Expected & 0.0 $\pm$ 0.0 & DNC (0/8) & +0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.2 $\pm$ 0.5 & 14,169 $\pm$ 1,129 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Learning Dynamics, State-Space Growth, and Procedural Generalization}
+\label{subsec:res_dynamics_generalization}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_reward_trajectories.pdf}
+\caption{Smoothed training return trajectories (mean $\pm$ 1 SD across seeds $42$--$49$) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}
+\label{fig:reward_trajectories}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_spotlight_l3_l4_l6.pdf}
+\caption{Within-level Balanced-reward 50-episode rolling training win rate (\texttt{Win50}) and exploration rate $\epsilon$ on Level~3 ($10\text{k}$ episodes), Level~4 ($20\text{k}$ episodes), and Level~6 ($100\text{k}$ episodes) for Curriculum (top) and Separate (bottom).}
+\label{fig:spotlight_l3_l4_l6}
+\end{figure}
+
+\autoref{fig:reward_trajectories} plots smoothed training return curves across Levels~1--7, and \autoref{fig:spotlight_l3_l4_l6} tracks within-level Balanced 50-episode rolling training win rate (\texttt{Win50}) dynamics on Levels~3, 4, and~6. In \autoref{fig:reward_trajectories}, Sparse returns on Levels~3--7 remain between $-50$ and $+10$ outside brief reverse-spawn peaks on Level~5 and Level~6 Separate, whereas Dense returns climb up to $+1{,}240$ on Level~6 Separate with $0.0\%$ Canon.\ WR. Under Balanced reward (\autoref{fig:spotlight_l3_l4_l6}), Level~3 displays $500$-episode $\epsilon$ sawtooth spikes, with Separate reaching higher training \texttt{Win50} peaks ($20.2\%$ Tabular / $11.8\%$ Expected) than Curriculum ($4.8\%$ / $7.2\%$). On Level~4 ($200$-episode rotations, $0.9997$ decay), Separate $\epsilon$ stays within $[0.235, 0.250]$, and \texttt{Win50} in both regimes drops to $0.0\%$--$0.2\%$ after reverse spawns end. On Level~6 Separate, \texttt{Win50} reaches $98.8\%$ (Tabular) and $99.0\%$ (Expected) during the $75\%$ reverse-spawn phase ($0$--$18\text{k}$ episodes), then drops at each $5{,}000$-episode map rotation and at the $18\text{k}$, $36\text{k}$, and $54\text{k}$ reverse-spawn transitions. By the end of training, \texttt{Win50} finishes at $4.0\%$ (Tabular) and $18.0\%$ (Expected) on rotated maps, while Canon.\ WR stays at $0.0\%$.
+
+Across completion-step metrics in \autoref{tab:curriculum_master} and \autoref{tab:separate_master}, $31/32$ Level~1 Balanced runs converge ($7/8$ Tabular Curriculum; $8/8$ in the other three settings) in $198.3$--$207.0$ steps with $+868.0$ to $+1{,}007.3$ Trained R. On Level~2 Balanced, converging seeds ($1/8$ to $6/8$) clear in $228.7$--$245.5$ steps; on Level~3 Balanced ($1/8$ to $2/8$), clearing takes $325.5$--$389.0$ steps. On Levels~4--7, $0/8$ seeds converge (\texttt{DNC}) across all configurations, while Balanced Blind Avg Progress spans $29.5\%$--$32.9\%$ on Level~4, $22.7\%$--$23.8\%$ on Level~5, $26.4\%$--$28.1\%$ on Level~6, and $13.7\%$--$15.1\%$ on Level~7.
+
+Visited Q-table states expand by up to $150\times$ from Level~1 ($117$--$126$) to Level~5 ($8{,}978$--$17{,}850$ overall; $10{,}475$--$11{,}236$ under Balanced, or $88\times$--$95\times$). Sparse training visits the largest state counts on complex stages, reaching $17{,}850$ states on Level~5 Separate (Expected) and $14{,}453$ on Level~7 Separate (Tabular).
+
+Finally, on Levels~2--7 under Sparse reward in \autoref{tab:curriculum_master} and \autoref{tab:separate_master}, Tabular Q-Learning attains $3.3\%$--$15.7\%$ Blind Avg Progress ($15.7\%$ on Level~2, $8.4\%$ on Level~3, $9.1\%$--$9.5\%$ on Level~4, $6.2\%$--$8.1\%$ on Level~5, $8.6\%$--$11.3\%$ on Level~6, and $3.3\%$--$3.4\%$ on Level~7). By contrast, Expected SARSA remains at $0.0\%$--$3.5\%$ ($0.1\%$ on Level~2, $2.9\%$ on Level~3, $0.0\%$--$1.9\%$ on Level~4, $0.0\%$--$1.1\%$ on Level~5, $3.5\%$ on Level~6, and $0.1\%$--$0.2\%$ on Level~7).
