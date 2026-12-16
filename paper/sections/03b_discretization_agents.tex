@@ -1,43 +1,134 @@
 % =========================================================================
 % OWNER: Ninh Hoang Quan (10423097)
 % BUDGET: ~1.9 pages total (3.2: ~0.8 p | 3.3: ~1.1 p)
-% INCLUDE:
-%   - 3.2: Compact mathematical definition of the 15-tuple egocentric state
-%          space (|S| = 8,847,360), spatial-invariance justification, sparse
-%          defaultdict storage, uniform random tie-breaking.
-%   - 3.3: Formal Bellman updates for Tabular Q-Learning & Hybrid Expected
-%          Q-SARSA (Expected, Linear beta-blending, Hazard-Gated switching)
-%          + Algorithm 1 (one compact unified pseudocode block).
 % =========================================================================
 
 \subsection{Egocentric State Discretization}
 \label{subsec:discretization}
 
-[TODO — Quan: Condense Section 5.2 of the report. Define the 40-field raw egocentric observation \texttt{RawState} and its mapping $\phi: \mathcal{S}_{\text{raw}} \to \mathcal{S}$ into an immutable 15-tuple of discrete bins yielding exactly:
+Continuous pixel coordinates cannot be used directly in a lookup table, and absolute screen positions $(x, y)$ prevent a learned policy from transferring to new procedural layouts. To solve both issues, we define a deterministic discretizer $\phi: \mathcal{S}_{\text{raw}} \to \mathcal{S}$ that converts the 40-field continuous \texttt{RawState} observation $\mathbf{s}_{\text{raw}}$ into an immutable, hashable 15-tuple of discrete bins:
+\begin{equation}
+\label{eq:state_tuple}
+\begin{aligned}
+s = \phi(\mathbf{s}_{\text{raw}}) = \langle & g_{\text{nd}}, v_y, d_{\text{obs}}, h_{\text{obs}}, d_{\text{pit}}, d_{\text{gh}}, a_{\text{gh}}, b_{\text{las}}, \\
+& b_{\text{wisp}}, b_{\text{cr}}, b_{\text{dj}}, b_{\text{mon}}, w_{\text{pit}}, v_{x,\text{gh}}, v_x \rangle.
+\end{aligned}
+\end{equation}
+\autoref{tab:state_discretization} lists all 15 dimensions, their bin values, and their physical thresholds. Together, these features cover three aspects of local perception: (i)~\emph{player kinematics and posture} ($g_{\text{nd}}, v_y, b_{\text{cr}}, b_{\text{dj}}, v_x$), which describe ground contact, motion direction, crouching, and double-jump readiness; (ii)~\emph{terrain and pit geometry} ($d_{\text{obs}}, h_{\text{obs}}, d_{\text{pit}}, w_{\text{pit}}$), which encode nearby tombstones, pit widths, and fire-pit timing; and (iii)~\emph{dynamic hazards} ($d_{\text{gh}}, a_{\text{gh}}, v_{x,\text{gh}}, b_{\text{las}}, b_{\text{wisp}}, b_{\text{mon}}$), which capture hovering ghosts, rotating laser sweep windows (with an 8-tick lookahead), incoming or charging wisps, and grave monsters.
+
+\begin{table}[htbp]
+\caption{Egocentric 15-tuple discrete state representation $\mathcal{S} = \prod_{i=1}^{15} \mathcal{S}_i$ implemented in \texttt{MarioStateDiscretizer}.}
+\label{tab:state_discretization}
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{cllcX}
+\toprule
+\textbf{\#} & \textbf{Feature (Symbol)} & \textbf{Domain} & $|\mathcal{S}_i|$ & \textbf{Physical Semantics and Discretization Thresholds} \\
+\midrule
+1  & Grounded ($g_{\text{nd}}$)        & $\{0,1\}$          & 2 & $0$: airborne; $1$: feet on ground or tombstone \\
+2  & Vert.\ vel.\ ($v_y$)              & $\{-1,0,1\}$       & 3 & $-1$: falling ($v_y>0.1$); $0$: flat; $1$: ascending ($v_y<-0.1$) \\
+3  & Obstacle dist.\ ($d_{\text{obs}}$) & $\{0..3\}$        & 4 & $0$: $>80\text{ px}$/cleared; $1$: $45$--$80$; $2$: $15$--$45$; $3$: $<15\text{ px}$ \\
+4  & Obstacle height ($h_{\text{obs}}$) & $\{0,1\}$         & 2 & $0$: low ($\le 50\text{ px}$) or cleared; $1$: high ($>50\text{ px}$) \\
+5  & Pit proximity ($d_{\text{pit}}$)  & $\{0..3\}$         & 4 & $0$: $>100\text{ px}$; $1$: far; $2$: immed.\ safe; $3$: immed./imminent fire \\
+6  & Ghost proximity ($d_{\text{gh}}$) & $\{0..3\}$         & 4 & $0$: $>80\text{ px}$; $1$: $35$--$80$; $2$: $0$--$35$; $3$: overlap ($0\text{ px}$) \\
+7  & Ghost altitude ($a_{\text{gh}}$)  & $\{0,1\}$          & 2 & $0$: low/none (jump over); $1$: high overhead ($\ge 4\text{ px}$ clearance) \\
+8  & Laser hazard ($b_{\text{las}}$)   & $\{0..3\}$         & 4 & $0$: $>75\text{ px}$; $1$: overhead safe; $2$: sweep/blocking; $3$: closing \\
+9  & Wisp hazard ($b_{\text{wisp}}$)   & $\{0..4\}$         & 5 & $0$: $>65\text{ px}$; $1$: low; $2$: chasing behind; $3$: high; $4$: charging \\
+10 & Crouch ($b_{\text{cr}}$)          & $\{0,1\}$          & 2 & $0$: standing; $1$: crouching/sliding (reduced hitbox) \\
+11 & Double jump ($b_{\text{dj}}$)     & $\{0,1\}$          & 2 & $0$: spent/unavailable; $1$: mid-air double jump armed \\
+12 & Monster ($b_{\text{mon}}$)        & $\{0..3\}$         & 4 & $0$: $>75\text{ px}$; $1$: airborne hop; $2$: paused/emerging; $3$: sprint \\
+13 & Pit width ($w_{\text{pit}}$)      & $\{0,1\}$          & 2 & $0$: none/narrow ($\le 70\text{ px}$); $1$: wide chasm ($>70\text{ px}$) \\
+14 & Ghost vel.\ ($v_{x,\text{gh}}$)   & $\{0,1,2\}$        & 3 & $0$: stationary ($|v_x|\le 0.05$); $1$: advancing ($<0$); $2$: retreating \\
+15 & Player vel.\ ($v_x$)              & $\{-1,0,1\}$       & 3 & $-1$: moving left ($<-0.5$); $0$: stationary; $1$: moving right ($>0.5$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Multiplying the cardinalities of all 15 bins gives the exact theoretical state-space size:
 \begin{equation}
 \label{eq:state_space}
-|\mathcal{S}| = 8{,}847{,}360.
+|\mathcal{S}| = 2 \times 3 \times 4 \times 2 \times 4 \times 4 \times 2 \times 4 \times 5 \times 2 \times 2 \times 4 \times 2 \times 3 \times 3 = 8{,}847{,}360.
 \end{equation}
-Explain why relative distances to nearest obstacles, pits, fire phases, and aerial/ground threats ensure translation invariance across unseen procedural seeds, and briefly note lazy \texttt{defaultdict} allocation and uniform random tie-breaking among equal-value greedy actions.]
+Because every spatial feature is measured relative to the player rather than in global screen coordinates, the same local obstacle or hazard pattern produces the same discrete state anywhere in a level. This translation invariance enables zero-shot transfer to unseen procedural seeds. To keep memory usage low, the action-value table $Q: \mathcal{S} \times \mathcal{A} \to \mathbb{R}$ is stored as a lazy sparse hash map (\texttt{defaultdict}) that allocates a zero vector $\mathbf{0} \in \mathbb{R}^{6}$ only when a state is first visited; unreachable hazard combinations never occupy memory. Finally, when choosing greedy actions, standard \texttt{argmax} always breaks ties in favor of action~0 (\texttt{STAY}). To avoid this bias on unvisited states, the agent samples uniformly from all tied optimal actions $\mathcal{A}^*(s) = \{a \in \mathcal{A} \mid Q(s, a) = \max_{a' \in \mathcal{A}} Q(s, a')\}$.
 
 \subsection{Learning Algorithms and Hybrid Target Formulations}
 \label{subsec:algorithms}
 
-[TODO — Quan: Condense Section 5.3 of the report. Present the standard off-policy Tabular Q-Learning TD target~\cite{watkins1992q}, the on-policy Expected SARSA target~\cite{van2009theoretical}, and the three Hybrid Q-SARSA formulations evaluated in this work: (i) Expected SARSA, (ii) Linear $\beta$-blended target $y = (1-\beta) y_{\text{Q}} + \beta y_{\text{ExpSARSA}}$, and (iii) Hazard-Gated dynamic switching.]
+All evaluated agents use the same $\epsilon$-greedy action-selection policy with uniform random tie-breaking, multiplicative per-episode exploration decay $\epsilon \leftarrow \max(\epsilon_{\min}, \epsilon \cdot \lambda_{\text{decay}})$, and unified one-step TD update:
+\begin{equation}
+\label{eq:unified_td}
+Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \Bigl(r_{t+1} + \gamma (1 - d_{t+1})\, y_{\text{mode}} - Q(s_t, a_t)\Bigr),
+\end{equation}
+where $\alpha \in (0, 1]$ is the learning rate, $\gamma \in [0, 1)$ is the discount factor, $d_{t+1} \in \{0, 1\}$ indicates episode termination, and $y_{\text{mode}}$ is the next-state bootstrap estimate selected by mode $m \in \{\text{Q}, \text{Expected}, \text{Linear}, \text{HazardGated}\}$. During random exploration in the hybrid agents, if the player is airborne near a detected pit ($g_{\text{nd}} = 0$ and $d_{\text{pit}} \neq 0$), random actions are restricted to $\{\texttt{RIGHT}, \texttt{RIGHT\_JUMP}, \texttt{JUMP}, \texttt{STAY}\}$ to avoid suicidal mid-air reversals.
 
-% Algorithm 1: Unified compact pseudocode (adjust lines to match final equations)
+\paragraph{Tabular Q-Learning (\texttt{Q}).}
+Standard off-policy Q-Learning~\cite{watkins1992q} bootstraps from the greedy maximum action value in the next state:
+\begin{equation}
+\label{eq:target_q}
+y_{\text{Q}} = \max_{a' \in \mathcal{A}} Q(s_{t+1}, a').
+\end{equation}
+Although~\eqref{eq:target_q} converges almost surely to $Q^*$ in finite MDPs, maximizing over noisy estimates introduces upward bias and overlooks exploratory deaths near hazards.
+
+\paragraph{Expected SARSA (\texttt{Expected}).}
+Expected SARSA~\cite{van2009theoretical} replaces the single sampled action of SARSA with the exact expected value under the $\epsilon$-greedy policy $\pi_\epsilon(\cdot \mid s_{t+1})$. Under uniform tie-breaking over $\mathcal{A}^*(s_{t+1})$, the tie count $|\mathcal{A}^*(s_{t+1})|$ cancels out, giving the closed-form target:
+\begin{equation}
+\label{eq:target_expected}
+\begin{aligned}
+y_{\text{Exp}} &= \sum_{a' \in \mathcal{A}} \pi_\epsilon(a' \mid s_{t+1}) Q(s_{t+1}, a') \\
+&= (1 - \epsilon) \max_{a' \in \mathcal{A}} Q(s_{t+1}, a') + \frac{\epsilon}{|\mathcal{A}|} \sum_{a' \in \mathcal{A}} Q(s_{t+1}, a').
+\end{aligned}
+\end{equation}
+During training ($\epsilon > 0$), the mean action-value term accounts for exploratory risk near lethal hazards while achieving strictly lower update variance than standard SARSA~\cite{van2009theoretical}. During greedy evaluation ($\epsilon = 0$), \eqref{eq:target_expected} reduces identically to $y_{\text{Q}}$.
+
+\paragraph{Linear $Q(\sigma)$ Blending (\texttt{Linear}).}
+Following the $Q(\sigma)$~\cite{de2018multi} and QARSA~\cite{ahmed2025combining} frameworks, the linear hybrid mode takes a weighted average of the sampled on-policy value $Q(s_{t+1}, a_{t+1})$ and the off-policy maximum using a mixing weight $\beta \in [0, 1]$ (default $\beta = 0.25$):
+\begin{equation}
+\label{eq:target_linear}
+y_{\text{Lin}} = \beta\, Q(s_{t+1}, a_{t+1}) + (1 - \beta) \max_{a' \in \mathcal{A}} Q(s_{t+1}, a').
+\end{equation}
+This formulation recovers pure Q-Learning when $\beta = 0$ and pure SARSA when $\beta = 1$, allowing a direct trade-off between aggressive exploitation and on-policy caution.
+
+\paragraph{Hazard-Gated Switching (\texttt{HazardGated}).}
+Platformer control is asymmetric: open corridors allow cautious on-policy updates, whereas lethal hazards require decisive jumps without cliff-edge hesitation. We therefore define a binary 5-hazard indicator directly on the discrete state $s$:
+\begin{equation}
+\label{eq:hazard_predicate}
+\ell_{\text{haz}}(s) = \mathbb{I}\!\left[d_{\text{pit}}(s) \ge 1 \lor d_{\text{gh}}(s) \ge 1 \lor b_{\text{las}}(s) \ge 1 \lor b_{\text{wisp}}(s) \ge 1 \lor b_{\text{mon}}(s) \ge 1\right],
+\end{equation}
+and set the state-dependent weight $\sigma(s) = \beta \bigl(1 - \ell_{\text{haz}}(s)\bigr) \in \{0, \beta\}$:
+\begin{equation}
+\label{eq:target_gated}
+y_{\text{Gate}} = \sigma(s_{t+1})\, Q(s_{t+1}, a_{t+1}) + \bigl(1 - \sigma(s_{t+1})\bigr) \max_{a' \in \mathcal{A}} Q(s_{t+1}, a').
+\end{equation}
+Whenever any lethal hazard is nearby ($\ell_{\text{haz}}(s_{t+1}) = 1$), $\sigma = 0$ switches to pure Q-Learning to encourage decisive evasion; in safe corridors ($\ell_{\text{haz}}(s_{t+1}) = 0$), $\sigma = \beta$ restores linear blending. Because $\ell_{\text{haz}}(s)$ depends only on the current discrete state $s$, it adds no extra state dimensions~\cite{alshiekh2017safe}, and all three hybrid targets retain almost-sure convergence to $Q^*$ under GLIE schedules~\cite{singh2000convergence,van2009theoretical,de2018multi}. \autoref{alg:unified_td} summarizes the unified training loop across all four modes.
+
 \begin{algorithm}[htbp]
-\caption{Unified Tabular Q-Learning and Hybrid Expected SARSA Training Step}
+\caption{Unified Tabular Q-Learning and Hybrid Expected SARSA Training Episode}
 \label{alg:unified_td}
+\footnotesize
 \begin{algorithmic}[1]
-\Require State discretizer $\phi$, learning rate $\alpha$, discount $\gamma$, exploration $\epsilon$, mode $m \in \{\text{Q}, \text{Expected}, \text{Linear}, \text{HazardGated}\}$
-\State Observe initial raw state $s_{\text{raw}}$; compute $s \gets \phi(s_{\text{raw}})$
-\While{episode not terminated}
-    \State Select action $a$ via $\epsilon$-greedy policy with uniform random tie-breaking
-    \State Execute $a$, observe $(s'_{\text{raw}}, r, \text{done})$ and compute $s' \gets \phi(s'_{\text{raw}})$
-    \State Compute target $y$ according to mode $m$ (max-$Q$, Expected SARSA, $\beta$-blend, or hazard gate)
-    \State $Q(s, a) \gets Q(s, a) + \alpha \bigl(r + \gamma (1 - \text{done})\, y - Q(s, a)\bigr)$
-    \State $s \gets s'$
+\Require Discretizer $\phi$, lazy table $Q$, parameters $(\alpha, \gamma, \epsilon, \epsilon_{\min}, \lambda_{\text{decay}}, \beta)$, mode $m \in \{\text{Q}, \text{Expected}, \text{Linear}, \text{HazardGated}\}$
+\State Reset environment; observe $\mathbf{s}_{\text{raw}}$, set $s \gets \phi(\mathbf{s}_{\text{raw}})$, $d \gets 0$
+\State Sample initial action $a \sim \pi_{\epsilon}(Q, s)$ via $\epsilon$-greedy with uniform tie-breaking
+\While{$d = 0$}
+    \State Execute $a$, observe $(\mathbf{s}'_{\text{raw}}, r, d)$, and compute $s' \gets \phi(\mathbf{s}'_{\text{raw}})$
+    \If{$d = 1$}
+        \State $y \gets 0$; \quad $a' \gets \varnothing$
+    \Else
+        \State $q_{\max} \gets \max_{\tilde{a} \in \mathcal{A}} Q[s'][\tilde{a}]$
+        \State Sample $a' \sim \pi_{\epsilon}(Q, s')$ via $\epsilon$-greedy with uniform tie-breaking
+        \If{$m = \text{Q}$}
+            \State $y \gets q_{\max}$ \Comment{\autoref{eq:target_q}}
+        \ElsIf{$m = \text{Expected}$}
+            \State $y \gets (1 - \epsilon)\, q_{\max} + \frac{\epsilon}{|\mathcal{A}|} \sum_{\tilde{a} \in \mathcal{A}} Q[s'][\tilde{a}]$ \Comment{\autoref{eq:target_expected}}
+        \ElsIf{$m = \text{Linear}$}
+            \State $y \gets \beta\, Q[s'][a'] + (1 - \beta)\, q_{\max}$ \Comment{\autoref{eq:target_linear}}
+        \Else \Comment{$m = \text{HazardGated}$}
+            \State $\sigma \gets \beta \bigl(1 - \ell_{\text{haz}}(s')\bigr)$; \quad $y \gets \sigma\, Q[s'][a'] + (1 - \sigma)\, q_{\max}$ \Comment{\autoref{eq:target_gated}}
+        \EndIf
+    \EndIf
+    \State $Q[s][a] \gets Q[s][a] + \alpha \bigl(r + \gamma (1 - d)\, y - Q[s][a]\bigr)$ \Comment{\autoref{eq:unified_td}}
+    \State $s \gets s'$; \quad $a \gets a'$
 \EndWhile
+\State $\epsilon \gets \max(\epsilon_{\min}, \epsilon \cdot \lambda_{\text{decay}})$
 \end{algorithmic}
 \end{algorithm}
