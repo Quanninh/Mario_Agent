@@ -15,12 +15,20 @@
 \subsection{Synthesis of Findings for Research Questions}
 \label{subsec:disc_rqs}
 
-[TODO — Khoi: Synthesize direct, evidence-backed answers to \textbf{RQ1} (Hybrid Expected SARSA vs.\ Tabular Q), \textbf{RQ2} (Balanced shaping and Curriculum vs.\ Separate trade-offs), and \textbf{RQ3} (100-seed zero-shot generalization vs.\ Weighted A*).]
+% TODO (sync with Section 4): verify if Khanh adds statistical p-values or per-level Weighted A* step counts.
+\paragraph{RQ1 (Algorithmic Target Formulation).}
+In the 120-run ablation (\autoref{sec:results}), Expected SARSA led canonical reliability ($27.50\%$ macro canonical win rate vs.\ $17.50\%$ Linear and $22.50\%$ Hazard-Gated; $8/8$ seeds on Level~1) without tuning $\beta$. In the 672-run suite, it beat Tabular Q-Learning on Level~1 Curriculum ($100.0\%$ vs.\ $87.5\%$ canonical; $100.0\%$ vs.\ $83.1\%$ blind), but Tabular Q-Learning won on rotating Levels~2--3 ($75.0\%$ vs.\ $37.5\%$ canonical and $58.2\%$ vs.\ $29.6\%$ blind on Level~2 Separate; $25.0\%$ vs.\ $12.5\%$ and $25.9\%$ vs.\ $10.6\%$ on Level~3 Separate) because $\max$ updates adapt faster between 150--500-episode map rotations.
+
+\paragraph{RQ2 (Reward Shaping and Curriculum Transfer).}
+Balanced reward outperformed Sparse ($0.0\%$ canonical past Level~1) and Dense ($37.5\%$ vs.\ $75.0\%$ on Level~2 Separate, which rushed into hazards). On Levels~2--3, Separate beat Curriculum ($75.0\%$ vs.\ $25.0\%$ Tabular on Level~2; $25.0\%$ vs.\ $12.5\%$ on Level~3) because winning-path replay overfit the shared $Q$-table to short-lived layouts before map changes.
+
+\paragraph{RQ3 (Generalization versus Heuristic Search).}
+The 15-tuple state space reached $100.0\%$ 100-seed blind win rate on Level~1 (3/4 Balanced runs) and transferred partially on Levels~2--3 (up to $58.2\%$ and $25.9\%$ blind win rate; $74.5\%$ and $53.7\%$ progress), then fell to $0.0\%$ canonical win rate on Levels~4--7 ($13.7\%$--$32.9\%$ progress; up to $17{,}850$ states on Level~5) where Weighted A* still verified solvability.
 
 \subsection{Comparison with Prior Literature}
 \label{subsec:disc_literature}
 
-[TODO — Khoi: Interpret why our empirical trends align with or diverge from prior theory---e.g., Expected SARSA variance reduction~\cite{van2009theoretical}, off-policy risk in hazard-dense zones~\cite{watkins1992q,alshiekh2017safe}, reward-shaping sensitivity~\cite{ng1999policy}, and catastrophic interference vs.\ positive transfer in curriculum RL~\cite{bengio2009curriculum,narvekar2020curriculum,rolnick2019experience}.]
+Expected SARSA's low Level~1 variance supports van Seijen et al.~\cite{van2009theoretical}, while faster Q-Learning recovery on rotating Levels~2--3 reflects off-policy adaptation~\cite{watkins1992q,sutton2018reinforcement} under frequent $\epsilon$ re-warming. Hazard-Gated switching trailed Expected SARSA ($28.18\%$ vs.\ $38.50\%$ macro blind win rate) because reverting to $\max$ inside hazards removed $\epsilon$-risk caution—unlike hard shields~\cite{alshiekh2017safe}—highlighting the sensitivity of hybrid $Q(\sigma)$/QARSA updates~\cite{de2018multi,ahmed2025combining}. The reward gap matches shaping theory~\cite{ng1999policy,randlov1998learning}, and replay overfitting under map rotation~\cite{cobbe2020leveraging} shows why standard curriculum replay~\cite{bengio2009curriculum,narvekar2020curriculum,rolnick2019experience,isele2018selective} struggles in dynamic environments~\cite{ray2024dynamic}.
 
 \subsection{Failure Modes, Search Trade-Offs, and Limitations}
 \label{subsec:disc_limitations}

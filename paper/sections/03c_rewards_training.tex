@@ -10,6 +10,35 @@
 \subsection{Reward Shaping and Curriculum Training Protocol}
 \label{subsec:rewards_training}
 
-[TODO — Khoi: Condense Section 5.4 of the report. Define the three reward functions---Sparse (terminal goal/death only), Dense (continuous forward-progress shaping plus hazard penalties), and Balanced (calibrated progress, garlic-collection bonus, mild step cost, and terminal signals)---and link the design to potential-based shaping theory~\cite{ng1999policy}.]
+\paragraph{Modular Reward Shaping.}
+Through \texttt{BaseRewardStrategy}, agents run under three pluggable reward profiles—\textbf{Sparse}, \textbf{Dense}, and \textbf{Balanced}—without changing simulator physics. The \textbf{Sparse} baseline triggers only on terminal outcomes and item pickups:
+\begin{equation}
+\label{eq:reward_sparse}
+r^{\text{sparse}}_{t+1} =
+\begin{cases}
++100.0, & \text{if } \mathbb{I}_{\text{win}} = 1, \\
+-50.0, & \text{else if } \mathbb{I}_{\text{death}} = 1, \\
++10.0, & \text{else if } \mathbb{I}_{\text{item}} = 1, \\
+0.0, & \text{otherwise,}
+\end{cases}
+\end{equation}
+where $\mathbb{I}_{\text{death}}$ covers all six lethal hazards. Free of shaping bias, \eqref{eq:reward_sparse} offers no gradient between hazards. The \textbf{Dense} baseline adds continuous goal-distance shaping plus bump, jump, idle, and timeout penalties:
+\begin{equation}
+\label{eq:reward_dense}
+\begin{aligned}
+r^{\text{dense}}_{t+1} &= 1.2\,(d_{\text{goal},t} - d_{\text{goal},t+1}) + 150\,\mathbb{I}_{\text{win}} - 60\,\mathbb{I}_{\text{death}} + 30\,\mathbb{I}_{\text{item}} \\
+&\quad - 2\,\mathbb{I}_{\text{hit}} - 0.75\,\mathbb{I}_{\text{jump}} - 0.15\,\mathbb{I}_{|\Delta x| < 0.05} - 40\,\mathbb{I}_{\text{timeout}}.
+\end{aligned}
+\end{equation}
+Dense shaping speeds up early rightward movement, yet its unconditional jump cost and strong forward pull can push agents blindly into hazards. Our primary \textbf{Balanced} strategy fixes this via horizontal progress shaping, a unified death penalty, takeoff-only jump regulation, and timing cues:
+\begin{equation}
+\label{eq:reward_balanced}
+\begin{aligned}
+r^{\text{bal}}_{t+1} &= r_{\text{prog}}(\Delta x) + 200\,\mathbb{I}_{\text{win}} - 75\,\mathbb{I}_{\text{death}} + 30\,\mathbb{I}_{\text{item}} \\
+&\quad - 3\,\mathbb{I}_{\text{hit}} - 0.1 + r_{\text{jump}} + r_{\text{timing}} - 100\,\mathbb{I}_{\text{timeout}},
+\end{aligned}
+\end{equation}
+where $r_{\text{prog}}(\Delta x) = w_{\text{prog}}\Delta x$ for $\Delta x > 0$ and $-w_{\text{reg}}|\Delta x|$ for $\Delta x \le 0$ ($w_{\text{prog}} = 1.0$, default $w_{\text{reg}} = 1.0$, optional asymmetric $w_{\text{reg}} = 1.5$). The jump penalty $r_{\text{jump}} = -1.5$ applies only on grounded takeoffs with no nearby threat (never mid-air). On Levels~4--7, $r_{\text{timing}}$ gives $-3.0$ for rushing into active hazards and $+1.5$ for timely leaps over threats or wide pits ($>70\text{ px}$). Unlike potential-based shaping~\cite{ng1999policy}, Balanced uses bounded non-potential terms that still keep every closed forward--backward loop strictly negative—preventing dithering cycles~\cite{randlov1998learning} (including discounted two-step loops when $w_{\text{reg}} = 1.5$ and $\gamma > 2/3$).
 
-[TODO — Khoi: Describe the two training regimes evaluated across Levels~1--7: (1) \textbf{Separate Training} (independent Q-table initialized per level) and (2) \textbf{Curriculum Training} (sequential Q-table transfer from Level~1 to Level~7 with $\epsilon$-rewarming at stage transitions~\cite{bengio2009curriculum,narvekar2020curriculum}, periodic procedural map-seed rotation to prevent memorization, and elite trajectory replay~\cite{rolnick2019experience}).]
+\paragraph{Curriculum versus Separate Training Protocol.}
+Across Levels~1--7, \textbf{Separate Training} starts each level with a fresh $Q$-table ($\epsilon_0 = 1.0$) and no transfer or replay, using fixed reverse spawns at $75\%$, $50\%$, and $25\%$ of goal distance on Levels~4--7 ($18\%$, $36\%$, $54\%$ of budget) before full starts ($x = 50$). \textbf{Curriculum Training}~\cite{bengio2009curriculum,narvekar2020curriculum} transfers one shared $Q$-table from Level~1 to~7, runs 50-episode zero-shot probes before Levels~3 and~5, and re-warms $\epsilon$ at stage transitions ($0.30$ on L2--3; $0.35$ on L4--7). It pairs backward replay from a five-path winning buffer~\cite{rolnick2019experience}, round-robin greedy prior-stage rehearsal (prob.\ $0.50$) to limit forgetting~\cite{isele2018selective}, and performance-gated reverse spawns at $80\%$, $60\%$, $40\%$, and $20\%$ on Levels~4--7 ($\lambda_{\text{decay}} = 0.985$). Both regimes decay $\alpha$ linearly ($0.20 \to 0.05$) and rotate procedural map seeds every $M$ episodes—mixing the canonical map every third block, re-warming $\epsilon \ge 0.25$, and flushing stale winning paths in Curriculum mode.
