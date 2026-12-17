@@ -15,14 +15,13 @@
 \subsection{Synthesis of Findings for Research Questions}
 \label{subsec:disc_rqs}
 
-% TODO (sync with Section 4): verify if Khanh adds statistical p-values or per-level Weighted A* step counts.
 \paragraph{RQ1 (Algorithmic Target Formulation).}
 In the 120-run ablation (\autoref{sec:results}), Expected SARSA led canonical reliability ($27.50\%$ macro canonical win rate vs.\ $17.50\%$ Linear and $22.50\%$ Hazard-Gated; $8/8$ seeds on Level~1) without tuning $\beta$. In the 672-run suite, it beat Tabular Q-Learning on Level~1 Curriculum ($100.0\%$ vs.\ $87.5\%$ canonical; $100.0\%$ vs.\ $83.1\%$ blind), but Tabular Q-Learning won on rotating Levels~2--3 ($75.0\%$ vs.\ $37.5\%$ canonical and $58.2\%$ vs.\ $29.6\%$ blind on Level~2 Separate; $25.0\%$ vs.\ $12.5\%$ and $25.9\%$ vs.\ $10.6\%$ on Level~3 Separate) because $\max$ updates adapt faster between 150--500-episode map rotations.
 
 \paragraph{RQ2 (Reward Shaping and Curriculum Transfer).}
 Balanced reward outperformed Sparse ($0.0\%$ canonical past Level~1) and Dense ($37.5\%$ vs.\ $75.0\%$ on Level~2 Separate, which rushed into hazards). On Levels~2--3, Separate beat Curriculum ($75.0\%$ vs.\ $25.0\%$ Tabular on Level~2; $25.0\%$ vs.\ $12.5\%$ on Level~3) because winning-path replay overfit the shared $Q$-table to short-lived layouts before map changes.
 
-\paragraph{RQ3 (Generalization versus Heuristic Search).}
+\paragraph{RQ3 (Zero-Shot Generalization).}
 The 15-tuple state space reached $100.0\%$ 100-seed blind win rate on Level~1 (3/4 Balanced runs) and transferred partially on Levels~2--3 (up to $58.2\%$ and $25.9\%$ blind win rate; $74.5\%$ and $53.7\%$ progress), then fell to $0.0\%$ canonical win rate on Levels~4--7 ($13.7\%$--$32.9\%$ progress; up to $17{,}850$ states on Level~5) where Weighted A* still verified solvability.
 
 \subsection{Comparison with Prior Literature}
