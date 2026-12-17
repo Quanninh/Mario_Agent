@@ -13,9 +13,9 @@
 \subsection{Experimental Setup and Evaluation Protocol}
 \label{subsec:exp_setup}
 
-All experiments run across Levels~1--7 over $8$ random seeds ($42$--$49$), while Level~8 is excluded from automated evaluation as a fixed showcase stage. The evaluation follows a two-stage protocol using the hyperparameter schedule summarized in \autoref{tab:hyperparams}. In Stage~1, a standalone $120$-run ablation compares the three hybrid target formulations across Levels~1, 2, 3, 4, and~6 ($5$ levels $\times$ $3$ variants $\times$ $8$ seeds) in Separate mode under Balanced reward with $\epsilon_{\text{rewarm}} = 0.45$ on stages containing moving ghosts. Levels~5 and~7 are omitted from Stage~1, where all Stage~2 configurations record $0.0\%$ Canonical Trained Win Rate (\texttt{Canon.\ WR}) on both stages; Stage~1 metrics are compared strictly within \autoref{tab:hybrid_arch_comp}.
+All experiments evaluate Levels~1--7 across $8$ random seeds ($42$--$49$) using the hyperparameter schedule in \autoref{tab:hyperparams}. Stage~1 runs a $120$-run ablation of the three hybrid target formulations on Levels~1, 2, 3, 4, and~6 ($5$ levels $\times$ $3$ variants $\times$ $8$ seeds) in Separate mode under Balanced reward with $\epsilon_{\text{rewarm}} = 0.45$ on moving-ghost stages; Levels~5 and~7 are omitted from Stage~1, and all Stage~2 runs on both stages record $0.0\%$ Canonical Trained Win Rate (\texttt{Canon.\ WR}). Stage~1 results appear in \autoref{tab:hybrid_arch_comp}.
 
-In Stage~2, the full factorial benchmark evaluates all $84$ configurations ($7$ levels $\times$ $2$ agents $\times$ $2$ training regimes $\times$ $3$ rewards $\times$ $8$ seeds), with all $672$ runs completing $8$ seeds ($336$ Curriculum runs and $336$ Separate runs). At stage completion, policies are evaluated greedily ($\epsilon = 0.0$) using four primary metrics: \textbf{Canonical Trained Win Rate} (\texttt{Canon.\ WR (\%)}, win rate over $50$ canonical-map episodes), \textbf{Steps to Clear} (\texttt{Steps ($k/8$)}, mean winning-episode step count over the $k/8$ converging seeds, or \texttt{DNC ($0/8$)} for \textit{Did Not Converge} when $k = 0$), \textbf{100-Seed Blind Win Rate} (\texttt{Blind WR (\%)}, win rate over $100$ unseen procedural seeds $0$--$99$), and \textbf{Blind Average Progress} (\texttt{Blind Prog.\ (\%)}, mean fraction of level distance traversed across seeds $0$--$99$). We also report canonical mean episode return (\textbf{Trained R}) and the count of lazily allocated \textbf{Visited States}.
+Stage~2 evaluates all $84$ configurations ($7$ levels $\times$ $2$ agents $\times$ $2$ training regimes $\times$ $3$ rewards $\times$ $8$ seeds), totaling $672$ runs ($336$ Curriculum and $336$ Separate). After training, greedy policies ($\epsilon = 0.0$) are measured using four primary metrics: \textbf{Canonical Trained Win Rate} (\texttt{Canon.\ WR (\%)}) over $50$ canonical-map episodes; \textbf{Steps to Clear} (\texttt{Steps ($k/8$)}), the mean winning steps across $k/8$ converging seeds or \texttt{DNC ($0/8$)} (\textit{Did Not Converge}) when $k = 0$; \textbf{100-Seed Blind Win Rate} (\texttt{Blind WR (\%)}) over $100$ unseen procedural seeds ($0$--$99$); and \textbf{Blind Average Progress} (\texttt{Blind Prog.\ (\%)}) over the same $100$ unseen seeds. We also report canonical mean return (\textbf{Trained R}) and lazily allocated \textbf{Visited States}.
 
 \begin{table}[htbp]
 \caption{Training setup and hyperparameters across Levels~1--7 ($8$ seeds: $42$--$49$; action repeat $1$).}
@@ -41,9 +41,7 @@ Evaluation protocol ($\epsilon = 0.0$) & $50$ canonical-map episodes; $100$ unse
 \subsection{Hybrid Target Variant Selection}
 \label{subsec:res_hybrid_variants}
 
-\autoref{tab:hybrid_arch_comp} reports the Stage~1 comparison across \textbf{Hybrid Expected}, \textbf{Hybrid Linear} ($\beta = 0.25$), and \textbf{Hybrid Hazard-Gated} ($\beta = 0.25$) over $120$ runs. Among the three formulations, Hybrid Expected achieves the highest Macro-Avg Canonical Trained WR at $27.50\%$, compared with $17.50\%$ for Hybrid Linear and $22.50\%$ for Hybrid Hazard-Gated. On Level~1, Hybrid Expected solves $8/8$ seeds with $100.0 \pm 0.0\%$ Canonical and Blind WR, whereas both alternative variants reach $87.5 \pm 35.4\%$. On Levels~3 and~6, Hybrid Expected is the only variant with non-zero canonical clears ($12.5\%$ on both levels) and records the highest Level~6 Blind WR ($3.1\%$ vs.\ $1.4\%$ and $1.8\%$).
-
-Across episode-threshold metrics, Hybrid Expected reaches the $\ge 80\%$ training win-rate threshold in fewer episodes on every stage where seeds cross it ($122$ episodes on Level~1, $2{,}544$ on Level~4, and $877$ on Level~6) without requiring a $\beta$ mixing parameter. Although Hybrid Linear attains a higher Macro-Avg Blind WR ($40.25\%$ vs.\ $38.50\%$) via higher procedural scores on Levels~2 and~3 ($56.4\%$ vs.\ $38.6\%$ and $53.8\%$ vs.\ $48.6\%$), it shows higher Blind WR standard deviation on Level~1 ($35.4\%$ vs.\ $0.0\%$) and Level~3 ($22.8\%$ vs.\ $9.8\%$) and records $0.0\%$ Canonical WR on Levels~2, 3, and~6. Meanwhile, Hybrid Hazard-Gated records $28.18\%$ Macro-Avg Blind WR ($18.6\%$ on Level~2 and $30.5\%$ on Level~3). Based on these Stage~1 metrics, Hybrid Expected advances to Stage~2.
+\autoref{tab:hybrid_arch_comp} summarizes the $120$-run Stage~1 comparison of Hybrid Expected, Hybrid Linear ($\beta = 0.25$), and Hybrid Hazard-Gated ($\beta = 0.25$). Hybrid Expected achieves the highest Macro-Avg Canonical Trained WR at $27.50\%$ (vs.\ $17.50\%$ for Hybrid Linear and $22.50\%$ for Hybrid Hazard-Gated), solves $8/8$ Level~1 seeds at $100.0 \pm 0.0\%$ Canon.\ and Blind WR, and is the only variant with non-zero Canon.\ WR on Levels~3 and~6 ($12.5 \pm 35.4\%$ on both). It also reaches the $\ge 80\%$ training win-rate threshold in fewer episodes on Levels~1, 4, and~6 ($122 \pm 10$, $2{,}544 \pm 608$, and $877 \pm 468$) without tuning $\beta$. Hybrid Linear posts a higher Macro-Avg Blind WR ($40.25\%$ vs.\ $38.50\%$) on Levels~2--3 procedural maps, while recording $0.0\%$ Canon.\ WR on Levels~2, 3, and~6 and higher Blind WR SD on Level~1 ($35.4\%$ vs.\ $0.0\%$) and Level~3 ($22.8\%$ vs.\ $9.8\%$). Based on these Stage~1 metrics, Hybrid Expected advances to Stage~2.
 
 \begin{table}[htbp]
 \caption{Controlled 3-hybrid architecture comparison in Separate mode with Balanced reward and ghost-stage $\epsilon_{\text{rewarm}} = 0.45$ ($n=8$ seeds: $42$--$49$, $40$ runs per variant across Levels~1, 2, 3, 4, and~6). Values are mean $\pm$ SD. Note that \textit{Eps to $\ge 80\%$ Win} on Levels~4 and~6 measures early reverse-spawn training rather than full-map clears (cf.\ DNC in \autoref{tab:curriculum_master} and \autoref{tab:separate_master}).}
@@ -86,18 +84,19 @@ Macro-Avg & Hybrid Hazard-Gated & 22.50\% & 28.18\% & 50.46\% & --- & --- \\
 \subsection{Complete Benchmark: Curriculum versus Separate Training}
 \label{subsec:res_curriculum_separate}
 
-Across the $672$ Stage~2 runs (\autoref{tab:curriculum_master} and \autoref{tab:separate_master}), the three reward profiles produce distinct performance patterns across Levels~1--7. Under Sparse reward, agents reach $50.0\%$--$87.5\%$ Canon.\ WR ($37.8\%$--$75.8\%$ Blind WR) on Level~1, then record $0.0\%$ Canon.\ WR and $0.0\%$--$0.1\%$ Blind WR across Levels~2--7. Dense shaping matches Balanced on Level~1 ($87.5\%$--$100.0\%$ Canon.\ WR) and attains higher Blind WR on Level~2 Tabular Curriculum ($47.4\%$ vs.\ $27.6\%$) and Level~3 Tabular Curriculum ($16.8\%$ vs.\ $13.6\%$). In Separate mode, however, Dense trails Balanced on Level~2 ($37.5\%$ vs.\ $75.0\%$ Tabular Canon.\ WR; $42.4\%$ vs.\ $58.2\%$ Blind WR) and Level~3 ($12.5\%$ vs.\ $25.0\%$ Tabular Canon.\ WR; $18.9\%$ vs.\ $25.9\%$ Blind WR). Across both regimes on Levels~4--7, Dense records $+53.6$ to $+678.7$ Trained R at $0.0\%$ Canon.\ WR. Overall, Balanced shaping achieves the highest or tied-highest peak (best-configuration) Canon.\ WR and Blind WR on every level, including $1.6\%$--$2.1\%$ Blind WR on Level~4 (peak $2.1\%$), $0.0\%$--$0.4\%$ on Level~5 (tying Dense at $0.4\%$), $1.0\%$--$1.2\%$ on Level~6, and $0.0\%$ on Level~7.
+Across the $672$ Stage~2 runs (\autoref{tab:curriculum_master} and \autoref{tab:separate_master}), reward choice strongly separates performance. Sparse reward reaches $50.0\%$--$87.5\%$ Canon.\ WR ($37.8\%$--$75.8\%$ Blind WR) on Level~1, then drops to $0.0\%$ Canon.\ WR and $0.0\%$--$0.1\%$ Blind WR on Levels~2--7. Dense shaping matches Balanced on Level~1 ($87.5\%$--$100.0\%$ Canon.\ WR) and attains higher Blind WR on Level~2 ($47.4\%$ vs.\ $27.6\%$) and Level~3 ($16.8\%$ vs.\ $13.6\%$) Tabular Curriculum, yet trails Balanced in Separate mode on Levels~2--3 ($37.5\%$ vs.\ $75.0\%$ and $12.5\%$ vs.\ $25.0\%$ Tabular Canon.\ WR) and records $+53.6$ to $+678.7$ Trained R at $0.0\%$ Canon.\ WR on Levels~4--7. Overall, Balanced shaping achieves the highest or tied-highest peak Canon.\ WR and Blind WR on every level, reaching up to $2.1\%$, $0.4\%$ (tied with Dense), $1.2\%$, and $0.0\%$ Blind WR on Levels~4--7.
 
-Across training regimes under Balanced shaping, Expected SARSA reaches $100.0\%$ Canon.\ and Blind WR on Level~1 in both modes, while Tabular Q-Learning records $87.5\%$ Canon.\ WR ($83.1\%$ Blind WR) in Curriculum versus $100.0\%$ in Separate ($3/4$ Balanced settings reach $100.0\%$ on Level~1). On Levels~2--3 Balanced, Separate outperforms Curriculum across both agents: Tabular Q-Learning reaches $75.0\%$ Canon.\ WR ($58.2\%$ Blind WR) in Separate versus $25.0\%$ ($27.6\%$) in Curriculum on Level~2, and $25.0\%$ ($25.9\%$) versus $12.5\%$ ($13.6\%$) on Level~3. Similarly, Expected SARSA reaches $37.5\%$ Canon.\ WR ($29.6\%$ Blind WR) in Separate versus $12.5\%$ ($19.8\%$) in Curriculum on Level~2, and $12.5\%$ ($10.6\%$) versus $0.8\%$ ($7.4\%$) on Level~3. On Levels~4--7, both regimes record $0.0\%$ Canon.\ WR and $13.7\%$--$32.9\%$ Balanced Blind Progress.
+Under Balanced shaping, three of four Level~1 settings reach $100.0\%$ Canon.\ and Blind WR, while Tabular Curriculum records $87.5\%$ Canon.\ WR ($83.1\%$ Blind WR). On Levels~2--3, Separate training outperforms Curriculum for both agents: Tabular Q-Learning reaches $75.0\%$ Canon.\ WR ($58.2\%$ Blind WR) in Separate versus $25.0\%$ ($27.6\%$) in Curriculum on Level~2, and $25.0\%$ ($25.9\%$) versus $12.5\%$ ($13.6\%$) on Level~3, while Expected SARSA rises from $12.5\%$ to $37.5\%$ Canon.\ WR on Level~2 and from $0.8\%$ to $12.5\%$ on Level~3. Across agents, Expected SARSA leads Level~1 Curriculum ($100.0\%$ vs.\ $87.5\%$ Canon.\ WR), whereas Tabular Q-Learning leads Levels~2--3 in both regimes, achieving peak Balanced scores of $75.0\%$ Canon.\ / $58.2\%$ Blind WR on Level~2 and $25.0\%$ / $25.9\%$ on Level~3. On Levels~4--7, all configurations record $0.0\%$ Canon.\ WR, with Balanced Blind Prog.\ spanning $13.7\%$--$32.9\%$.
 
-Comparing the two agents under Balanced shaping, Expected SARSA leads Level~1 Curriculum ($100.0\%$ vs.\ $87.5\%$ Canon.\ WR; $100.0\%$ vs.\ $83.1\%$ Blind WR) and ties Tabular Q-Learning at $100.0\%$ in Level~1 Separate. On Levels~2--3, Tabular Q-Learning records higher win rates in both regimes, reaching $75.0\%$ vs.\ $37.5\%$ Canon.\ WR ($58.2\%$ vs.\ $29.6\%$ Blind WR) on Level~2 Separate and $25.0\%$ vs.\ $12.5\%$ ($25.9\%$ vs.\ $10.6\%$) on Level~3 Separate.
-
-\begin{table}[p]
-\caption{Complete Stage~2 benchmark under \textbf{Curriculum} training across Levels~1--7 ($336$ runs: $7$ levels $\times$ $3$ rewards $\times$ $2$ agents $\times$ $8$ seeds $42$--$49$; mean $\pm$ SD). \texttt{Canon.\ WR} and \texttt{Trained R} evaluate $50$ canonical-map episodes ($\epsilon = 0.0$); \texttt{Steps} reports winning-episode length over $k/8$ converging seeds (\texttt{DNC} = Did Not Converge); \texttt{Blind WR} and \texttt{Blind Prog.} evaluate $100$ unseen procedural seeds ($0$--$99$).}
+\begin{table}[!t]
+\caption{Stage~2 \textbf{Curriculum} benchmark across Levels~1--7 ($336$ runs, $8$ seeds $42$--$49$; mean $\pm$ SD). \texttt{Canon.\ WR}/\texttt{Trained R}: $50$ canonical episodes ($\epsilon=0$); \texttt{Steps}: clear steps over $k/8$ converging seeds (\texttt{DNC}: $0/8$); \texttt{Blind WR}/\texttt{Prog.}: $100$ unseen seeds ($0$--$99$).}
 \label{tab:curriculum_master}
 \centering
 \scriptsize
-\renewcommand{\arraystretch}{0.86}
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\aboverulesep}{1.0pt}
+\setlength{\belowrulesep}{1.0pt}
+\renewcommand{\arraystretch}{0.76}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllcccccc}
 \toprule
@@ -156,12 +155,15 @@ L7 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +468.2 $\pm$ 176.1 & 0.
 }
 \end{table}
 
-\begin{table}[p]
-\caption{Complete Stage~2 benchmark under \textbf{Separate} training across Levels~1--7 ($336$ runs: $7$ levels $\times$ $3$ rewards $\times$ $2$ agents $\times$ $8$ seeds $42$--$49$; mean $\pm$ SD). Column definitions match \autoref{tab:curriculum_master}.}
+\begin{table}[!t]
+\caption{Stage~2 \textbf{Separate} benchmark across Levels~1--7 ($336$ runs, $8$ seeds $42$--$49$; mean $\pm$ SD). Column definitions match \autoref{tab:curriculum_master}.}
 \label{tab:separate_master}
 \centering
 \scriptsize
-\renewcommand{\arraystretch}{0.86}
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\aboverulesep}{1.0pt}
+\setlength{\belowrulesep}{1.0pt}
+\renewcommand{\arraystretch}{0.76}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllcccccc}
 \toprule
@@ -223,24 +225,22 @@ L7 (100k) & Bal. & Tabular & 0.0 $\pm$ 0.0 & DNC (0/8) & +481.6 $\pm$ 165.8 & 0.
 \subsection{Learning Dynamics, State-Space Growth, and Procedural Generalization}
 \label{subsec:res_dynamics_generalization}
 
-\begin{figure}[t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_reward_trajectories.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig1_reward_trajectories.pdf}
 \caption{Smoothed training return trajectories (mean $\pm$ 1 SD across seeds $42$--$49$) for Sparse (top), Balanced (middle), and Dense (bottom) rewards under Curriculum (left) and Separate (right) training across Levels~1--7.}
 \label{fig:reward_trajectories}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig3_spotlight_l3_l4_l6.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig3_spotlight_l3_l4_l6.pdf}
 \caption{Within-level Balanced-reward 50-episode rolling training win rate (\texttt{Win50}) and exploration rate $\epsilon$ on Level~3 ($10\text{k}$ episodes), Level~4 ($20\text{k}$ episodes), and Level~6 ($100\text{k}$ episodes) for Curriculum (top) and Separate (bottom).}
 \label{fig:spotlight_l3_l4_l6}
 \end{figure}
 
-\autoref{fig:reward_trajectories} plots smoothed training return curves across Levels~1--7, and \autoref{fig:spotlight_l3_l4_l6} tracks within-level Balanced 50-episode rolling training win rate (\texttt{Win50}) dynamics on Levels~3, 4, and~6. In \autoref{fig:reward_trajectories}, Sparse returns on Levels~3--7 remain between $-50$ and $+10$ outside brief reverse-spawn peaks on Level~5 and Level~6 Separate, whereas Dense returns climb up to $+1{,}240$ on Level~6 Separate with $0.0\%$ Canon.\ WR. Under Balanced reward (\autoref{fig:spotlight_l3_l4_l6}), Level~3 displays $500$-episode $\epsilon$ sawtooth spikes, with Separate reaching higher training \texttt{Win50} peaks ($20.2\%$ Tabular / $11.8\%$ Expected) than Curriculum ($4.8\%$ / $7.2\%$). On Level~4 ($200$-episode rotations, $0.9997$ decay), Separate $\epsilon$ stays within $[0.235, 0.250]$, and \texttt{Win50} in both regimes drops to $0.0\%$--$0.2\%$ after reverse spawns end. On Level~6 Separate, \texttt{Win50} reaches $98.8\%$ (Tabular) and $99.0\%$ (Expected) during the $75\%$ reverse-spawn phase ($0$--$18\text{k}$ episodes), then drops at each $5{,}000$-episode map rotation and at the $18\text{k}$, $36\text{k}$, and $54\text{k}$ reverse-spawn transitions. By the end of training, \texttt{Win50} finishes at $4.0\%$ (Tabular) and $18.0\%$ (Expected) on rotated maps, while Canon.\ WR stays at $0.0\%$.
+\autoref{fig:reward_trajectories} and \autoref{fig:spotlight_l3_l4_l6} show training return trajectories and Balanced 50-episode rolling training win rates (\texttt{Win50}) across levels. In \autoref{fig:reward_trajectories}, Sparse returns remain within $[-50, +10]$ on Levels~3--7 outside brief reverse-spawn peaks on Levels~5--6 Separate, whereas Dense returns climb up to $+1{,}240$ on Level~6 Separate at $0.0\%$ Canon.\ WR. In \autoref{fig:spotlight_l3_l4_l6}, Level~3 displays periodic $\epsilon$ sawtooth spikes, with Separate reaching higher \texttt{Win50} peaks ($20.2\%$ Tabular / $11.8\%$ Expected) than Curriculum ($4.8\%$ / $7.2\%$). On Level~4 Separate, $\epsilon$ stays within $[0.235, 0.250]$, and \texttt{Win50} in both regimes falls to $0.0\%$--$0.2\%$ after reverse spawns end. On Level~6 Separate, \texttt{Win50} peaks at $98.8\%$ (Tabular) and $99.0\%$ (Expected) under early reverse spawns, then drops across map rotations and reverse-spawn transitions to $4.0\%$ and $18.0\%$ at training end with $0.0\%$ Canon.\ WR.
 
-Across completion-step metrics in \autoref{tab:curriculum_master} and \autoref{tab:separate_master}, $31/32$ Level~1 Balanced runs converge ($7/8$ Tabular Curriculum; $8/8$ in the other three settings) in $198.3$--$207.0$ steps with $+868.0$ to $+1{,}007.3$ Trained R. On Level~2 Balanced, converging seeds ($1/8$ to $6/8$) clear in $228.7$--$245.5$ steps; on Level~3 Balanced ($1/8$ to $2/8$), clearing takes $325.5$--$389.0$ steps. On Levels~4--7, $0/8$ seeds converge (\texttt{DNC}) across all configurations, while Balanced Blind Avg Progress spans $29.5\%$--$32.9\%$ on Level~4, $22.7\%$--$23.8\%$ on Level~5, $26.4\%$--$28.1\%$ on Level~6, and $13.7\%$--$15.1\%$ on Level~7.
+In \autoref{tab:curriculum_master} and \autoref{tab:separate_master}, $31/32$ Level~1 Balanced runs clear in $198.3$--$207.0$ steps, while converging Balanced seeds finish Level~2 in $228.7$--$245.5$ steps and Level~3 in $325.5$--$389.0$ steps before all configurations record \texttt{DNC} on Levels~4--7. Across Levels~2--7 under Sparse reward, Tabular Q-Learning attains $3.3\%$--$15.7\%$ Blind Prog., compared with $0.0\%$--$3.5\%$ for Expected SARSA.
 
-Visited Q-table states expand by up to $150\times$ from Level~1 ($117$--$126$) to Level~5 ($8{,}978$--$17{,}850$ overall; $10{,}475$--$11{,}236$ under Balanced, or $88\times$--$95\times$). Sparse training visits the largest state counts on complex stages, reaching $17{,}850$ states on Level~5 Separate (Expected) and $14{,}453$ on Level~7 Separate (Tabular).
-
-Finally, on Levels~2--7 under Sparse reward in \autoref{tab:curriculum_master} and \autoref{tab:separate_master}, Tabular Q-Learning attains $3.3\%$--$15.7\%$ Blind Avg Progress ($15.7\%$ on Level~2, $8.4\%$ on Level~3, $9.1\%$--$9.5\%$ on Level~4, $6.2\%$--$8.1\%$ on Level~5, $8.6\%$--$11.3\%$ on Level~6, and $3.3\%$--$3.4\%$ on Level~7). By contrast, Expected SARSA remains at $0.0\%$--$3.5\%$ ($0.1\%$ on Level~2, $2.9\%$ on Level~3, $0.0\%$--$1.9\%$ on Level~4, $0.0\%$--$1.1\%$ on Level~5, $3.5\%$ on Level~6, and $0.1\%$--$0.2\%$ on Level~7).
+Visited Q-table states expand by up to $150\times$ from Level~1 ($117$--$126$) to Level~5 ($8{,}978$--$17{,}850$ overall; $10{,}475$--$11{,}236$ Balanced). Sparse runs allocate the largest tables on complex stages, peaking at $17{,}850$ visited states on Level~5 Separate (Expected) and $14{,}453$ on Level~7 Separate (Tabular).
